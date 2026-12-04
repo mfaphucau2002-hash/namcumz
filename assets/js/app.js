@@ -2448,19 +2448,22 @@ window.viewOrderCredentials = async function(orderId) {
     let modal = document.getElementById('viewCredModal');
     if (!modal) {
         const mHtml = `
-            <div class="modal-overlay" id="viewCredModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;">
+            <div class="modal-overlay" id="viewCredModal" role="dialog" aria-modal="true" aria-labelledby="viewCredModalTitle" style="z-index:9999;">
                 <div class="modal-content" style="background:#18181b;border:1px solid #3f3f46;border-radius:14px;max-width:480px;width:90%;padding:24px;position:relative;color:#fff;">
-                    <button class="modal-close" onclick="document.getElementById('viewCredModal').style.display='none'" style="position:absolute;top:16px;right:16px;background:none;border:none;color:#a1a1aa;font-size:20px;cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
-                    <h3 style="margin-top:0;margin-bottom:16px;color:#f59e0b;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-key"></i> Thông Tin Tài Khoản Nạp</h3>
+                    <button type="button" class="modal-close" aria-label="Đóng hộp thoại" onclick="document.getElementById('viewCredModal').classList.remove('active')" style="position:absolute;top:16px;right:16px;background:none;border:none;color:#a1a1aa;font-size:20px;cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+                    <h3 id="viewCredModalTitle" style="margin-top:0;margin-bottom:16px;color:#f59e0b;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-key"></i> Thông Tin Tài Khoản Nạp</h3>
                     <div id="viewCredModalBody">Đang tải...</div>
                 </div>
             </div>`;
         document.body.insertAdjacentHTML('beforeend', mHtml);
         modal = document.getElementById('viewCredModal');
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('active');
+        });
     }
     const body = document.getElementById('viewCredModalBody');
     body.innerHTML = '<div style="text-align:center;padding:20px;color:#a1a1aa;"><i class="fa-solid fa-spinner fa-spin"></i> Đang tải thông tin bảo mật...</div>';
-    modal.style.display = 'flex';
+    modal.classList.add('active');
     try {
         const { data: credentialRows, error } = await supabaseClient.rpc('get_order_credentials', { p_order_id: orderId });
         const data = credentialRows?.[0] || null;

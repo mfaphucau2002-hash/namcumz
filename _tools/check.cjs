@@ -110,6 +110,7 @@ check('credential viewer uses encrypted RPC only',()=>{
  assert.ok(app.includes("rpc('get_order_credentials'"));
  assert.ok(!admin.includes("from('order_credentials')"));
  assert.ok(!app.includes("from('order_credentials')"));
+ assert.ok(app.includes("modal.classList.add('active')") && !app.includes("id=\"viewCredModal\" style=\"display:none"), 'dashboard viewCredModal must toggle .active class so .modal-overlay opacity becomes 1');
  assert.ok(migration.includes('account_password_ciphertext'));
  assert.ok(migration.includes('DROP COLUMN account_password'));
  assert.ok(migration.includes("vault.decrypted_secrets"));
