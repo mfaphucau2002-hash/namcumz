@@ -205,8 +205,34 @@ check('CSP removes unpkg, allows Turnstile, uses local Supabase fallback, and re
  assert.ok(vercel.includes('https://challenges.cloudflare.com'), 'vercel.json CSP must allow Cloudflare Turnstile');
  assert.ok(vercel.includes('"Access-Control-Allow-Origin"') && vercel.includes('https://namcumz.io.vn'), 'vercel.json must restrict ACAO to production domain');
  assert.ok(!source.includes('unpkg.com'), 'app.js must not load unpkg.com without SRI');
- assert.ok(source.includes('/assets/vendor/supabase.min.js'), 'app.js must use local vendor supabase fallback');
+assert.ok(source.includes('/assets/vendor/supabase.min.js'), 'app.js must use local vendor supabase fallback');
  assert.ok(fs.existsSync(path.join(root,'assets/vendor/supabase.min.js')), 'local vendor supabase bundle must exist');
+});
+check('G2 emblem, webp assets, CSS pruning, and theme-settings border-active fix',()=>{
+ const webpLimits = [
+  ['assets/images/logo-emblem.webp', 80 * 1024],
+  ['assets/images/homepage-hero.webp', 350 * 1024],
+  ['assets/images/store/nap_zzz.webp', 80 * 1024],
+  ...['welkin','bp_pearl','bp_hymn','crystals_60','crystals_300','crystals_980','crystals_1980','crystals_3280','crystals_6480','crystals_all']
+   .map(n => [`assets/images/games/genshin_${n}_pkg.webp`, 100 * 1024])
+ ];
+ for (const [rel, maxBytes] of webpLimits) {
+  const full = path.join(root, rel);
+  assert.ok(fs.existsSync(full), `${rel} must exist`);
+  const size = fs.statSync(full).size;
+  assert.ok(size < maxBytes, `${rel} must be under ${Math.round(maxBytes/1024)}KB (got ${size} bytes)`);
+ }
+ const tsJs = fs.readFileSync(path.join(root,'assets/js/theme-settings.js'),'utf8');
+ assert.ok(!tsJs.includes("replace('#', 'rgba(')"), 'theme-settings.js must not produce invalid hex rgba()');
+ const idxHtml = fs.readFileSync(path.join(root,'index.html'),'utf8');
+ assert.ok(idxHtml.includes('nc-emblem') && idxHtml.includes('homepage-hero.webp') && idxHtml.includes('nap_zzz.webp'), 'index.html must use nc-emblem and optimized webp assets');
+ assert.ok(idxHtml.includes('Be+Vietnam+Pro:wght@400;500;600;700;800'), 'index.html must load Be Vietnam Pro 800 weight');
+ assert.ok(!idxHtml.includes('—'), 'index.html must not contain decorative em-dashes');
+ assert.ok(!idxHtml.includes('Nhà Lữ Hành'), 'index.html must not contain generic Nhà Lữ Hành filler');
+ const homeCss = fs.readFileSync(path.join(root,'assets/css/home-page.css'),'utf8');
+ for (const dead of ['vip5ShimmerGold', 'duckModalPulse', 'vwmGlowPulse', 'vluMythicFlameBox', 'ncRainbowTextFlow', 'ncRainbowFloatFlow']) {
+  assert.ok(!homeCss.includes(dead), `home-page.css must not contain dead/rainbow keyframe ${dead}`);
+ }
 });
 console.log(`${checks} checks passed; browser/staging/DB permissions are NOT covered.`);
 

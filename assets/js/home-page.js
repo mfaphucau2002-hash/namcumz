@@ -6,6 +6,9 @@
 (function() {
     'use strict';
 
+    // Set by initAnimeParticles so Eco Mode can resume the canvas loop when switched off.
+    let restartAnimeParticles = null;
+
     /* ================= 1. CANVAS AMBIENT PARTICLES ================= */
     function initAnimeParticles() {
         const canvas = document.getElementById('anime-particles');
@@ -62,6 +65,7 @@
                 lastFrameTime = timestamp - (elapsed % targetInterval);
 
                 ctx.clearRect(0, 0, width, height);
+                ctx.shadowBlur = isMobile ? 0 : 8;
                 for (let i = 0; i < particles.length; i++) {
                     const p = particles[i];
                     p.x += p.vx;
@@ -76,7 +80,6 @@
                     ctx.fillStyle = p.color + p.alpha + ')';
                     // Tắt shadowBlur trên mobile để tối ưu GPU fill-rate vượt bậc
                     if (!isMobile) {
-                        ctx.shadowBlur = 8;
                         ctx.shadowColor = p.color + '0.8)';
                     }
                     ctx.fill();
@@ -95,6 +98,7 @@
 
         function stopLoop() {
             isRunning = false;
+            ctx.clearRect(0, 0, width, height);
             if (rafId) {
                 cancelAnimationFrame(rafId);
                 rafId = 0;
@@ -110,6 +114,7 @@
             }
         });
 
+        restartAnimeParticles = startLoop;
         startLoop();
     }
 
@@ -126,6 +131,7 @@
                 b.setAttribute('aria-pressed', String(isEco));
                 b.classList.toggle('active', isEco);
             });
+            if (!isEco && typeof restartAnimeParticles === 'function') restartAnimeParticles();
             return isEco;
         };
     }
@@ -181,6 +187,7 @@
         }
 
         function nextSlide() {
+            if (document.hidden || document.body.classList.contains('perf-eco-mode')) return;
             currentIndex = (currentIndex + 1) % slides.length;
             goToSlide(currentIndex);
         }
@@ -191,6 +198,13 @@
         }
 
         resetInterval();
+
+        // Stop autoplay while the tab is hidden or the user prefers reduced motion.
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) clearInterval(slideInterval);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) clearInterval(slideInterval);
+            else if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) resetInterval();
+        });
 
         // Pause on mouse hover
         const wrapper = track.parentElement;
@@ -272,14 +286,14 @@
         }
         const safeName = String(serviceName || 'Dịch vụ này').replace(/[<>]/g, '');
         toast.innerHTML =
-            '<div class="nc-maint-toast-icon"><i class="fas fa-screwdriver-wrench"></i></div>' +
+            '<div class="nc-maint-toast-icon"><i class="fas fa-pause-circle"></i></div>' +
             '<div class="nc-maint-toast-body">' +
-                '<strong>' + safeName + ' — ĐANG BẢO TRÌ</strong>' +
-                '<span>Hiện tại shop đang mở nhận đơn chính thức cho <b>Genshin Impact</b> (Cày Thuê &amp; Nạp Login). Các game khác đang bảo trì cập nhật bảng giá!</span>' +
+                '<strong>' + safeName + ': tạm ngưng nhận đơn</strong>' +
+                '<span>Shop hiện chỉ mở đơn cho <b>Genshin Impact</b> (nạp qua Login và cày thuê). Các tựa game khác sẽ mở lại sau khi chốt bảng giá mới.</span>' +
                 '<div class="nc-maint-toast-actions">' +
-                    '<a href="/caythue.html?game=genshin" class="nc-maint-toast-btn primary"><i class="fas fa-gamepad"></i> Cày Thuê Genshin</a>' +
+                    '<a href="/caythue.html?game=genshin" class="nc-maint-toast-btn primary"><i class="fas fa-compass"></i> Cày thuê Genshin</a>' +
                     '<a href="/napgame-detail.html?game=genshin&type=login" class="nc-maint-toast-btn secondary"><i class="fas fa-gem"></i> Nạp Genshin</a>' +
-                    '<a href="https://zalo.me/0763550673" target="_blank" rel="noopener noreferrer" class="nc-maint-toast-btn secondary"><i class="fas fa-comment-dots"></i> Zalo CSKH</a>' +
+                    '<a href="https://zalo.me/0763550673" target="_blank" rel="noopener noreferrer" class="nc-maint-toast-btn secondary"><i class="fas fa-comment-dots"></i> Zalo 0763.550.673</a>' +
                 '</div>' +
             '</div>' +
             '<button type="button" class="nc-maint-toast-close" aria-label="Đóng thông báo">&times;</button>';

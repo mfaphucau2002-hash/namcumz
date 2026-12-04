@@ -654,3 +654,91 @@
   color: #cbd5e1;
 }
 
+
+
+/* ────────────────────────────────────────────────────────────────
+   Namcumz animated emblem (ported from genshin-explainer-3d
+   ShimmerEmblem + BrandHeader). GPU-only: transform + opacity.
+   ──────────────────────────────────────────────────────────────── */
+.nc-emblem {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  vertical-align: middle;
+  filter: drop-shadow(0 3px 12px rgba(56, 189, 248, 0.52)) drop-shadow(0 0 20px rgba(139, 92, 246, 0.25));
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+.nc-emblem--nav { width: 136px; height: 56px; }
+.nc-emblem--subnav { width: 122px; height: 50px; }
+.nc-emblem--intro { width: min(300px, 78vw); aspect-ratio: 640 / 264; height: auto; }
+.nc-emblem--footer { width: min(240px, 72vw); aspect-ratio: 640 / 264; height: auto; }
+@media (max-width: 480px) {
+  .nc-emblem--nav { width: 112px; height: 46px; }
+  .nc-emblem--subnav { width: 104px; height: 43px; }
+}
+.nc-emblem .nc-emblem-img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  display: block !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.nc-emblem-shimmer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: url('/assets/images/logo-emblem.webp');
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-image: url('/assets/images/logo-emblem.webp');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+.nc-emblem-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: -25% -40%;
+  background: linear-gradient(115deg, transparent 35%, rgba(186, 230, 253, 0.65) 45%, rgba(255, 255, 255, 0.95) 50%, rgba(168, 85, 247, 0.52) 55%, transparent 65%);
+  transform: translate3d(-120%, 0, 0);
+  will-change: transform;
+  animation: ncEmblemShimmer 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes ncEmblemShimmer {
+  0% { transform: translate3d(-120%, 0, 0); }
+  28%, 100% { transform: translate3d(120%, 0, 0); }
+}
+.nc-emblem-star {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: ncStarTwinkle 2.8s ease-in-out infinite;
+}
+.nc-emblem-star.s1 { width: 11px; height: 11px; top: 6%; left: 4%; fill: #e0f2fe; animation-delay: 0s; }
+.nc-emblem-star.s2 { width: 12px; height: 12px; top: 10%; right: 3%; fill: #fde047; animation-delay: 0.95s; }
+.nc-emblem-star.s3 { width: 9px; height: 9px; bottom: 4%; left: 58%; fill: #bae6fd; animation-delay: 1.9s; }
+.nc-emblem--intro .nc-emblem-star.s1, .nc-emblem--footer .nc-emblem-star.s1 { width: 15px; height: 15px; }
+.nc-emblem--intro .nc-emblem-star.s2, .nc-emblem--footer .nc-emblem-star.s2 { width: 16px; height: 16px; }
+.nc-emblem--intro .nc-emblem-star.s3, .nc-emblem--footer .nc-emblem-star.s3 { width: 13px; height: 13px; }
+@keyframes ncStarTwinkle {
+  0%, 100% { opacity: 0.12; transform: scale(0.62); }
+  50% { opacity: 0.95; transform: scale(1.12); }
+}
+a:hover .nc-emblem, a:focus-visible .nc-emblem {
+  transform: translate3d(0, -1.5px, 0) scale(1.035);
+  filter: drop-shadow(0 4px 16px rgba(56, 189, 248, 0.78)) drop-shadow(0 0 26px rgba(168, 85, 247, 0.45));
+}
+body.perf-eco-mode .nc-emblem-shimmer::after,
+body.perf-eco-mode .nc-emblem-star { animation: none !important; opacity: 0 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .nc-emblem-shimmer::after, .nc-emblem-star { animation: none !important; opacity: 0 !important; }
+}

@@ -107,12 +107,12 @@
     root.style.setProperty('--ui-accent', c.value);
     root.style.setProperty('--brand-cyan', c.value);
     root.style.setProperty('--brand-cyan-glow', c.glow);
-    root.style.setProperty('--border-active', c.value.replace('#', 'rgba(') + ',0.36)');
+    const { r, g, b } = hexToRgb(c.value);
+    root.style.setProperty('--border-active', `rgba(${r},${g},${b},0.36)`);
     root.style.setProperty('--accent', c.value);
     root.style.setProperty('--primary', c.value);
     root.style.setProperty('--primary-light', c.value);
     // Surface glass border dùng màu accent
-    const { r, g, b } = hexToRgb(c.value);
     root.style.setProperty('--surface-glass-border', `rgba(${r},${g},${b},0.22)`);
   }
 

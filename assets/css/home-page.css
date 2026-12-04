@@ -191,23 +191,21 @@ p, span, label, td, th {
 .text-center { text-align: center; }
 
 .section-title {
-    font-size: clamp(2.7rem, 4.2vw, 3.6rem);
+    font-size: clamp(2.1rem, 3.6vw, 2.8rem);
     text-align: center;
     position: relative;
     display: block;
     width: 100%;
-    letter-spacing: 1.5px;
+    letter-spacing: -0.02em;
     margin: 0 0 16px 0;
-    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
     font-weight: 800;
-    text-transform: uppercase;
+    text-transform: none;
     background: none;
     color: #f8fafc;
     -webkit-text-fill-color: #f8fafc;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45), 0 0 18px rgba(0, 242, 254, 0.45), 0 0 34px rgba(0, 242, 254, 0.22);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
     filter: none;
-    animation: sectionTitleSlowFloat 5.5s ease-in-out infinite;
-    will-change: transform, text-shadow;
 }
 
 .section-title .title-highlight {
@@ -2880,11 +2878,6 @@ body.perf-eco-mode .feature-visual {
     justify-content: center;
     font-size: 2.5rem;
     color: var(--modal-color, var(--neon-cyan));
-    animation: duckModalPulse 2s infinite ease-in-out;
-}
-@keyframes duckModalPulse {
-    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px var(--modal-color, var(--neon-cyan))); }
-    50% { transform: scale(1.06); filter: drop-shadow(0 0 18px var(--modal-color, var(--neon-cyan))); }
 }
 .duck-modal-tag {
     display: inline-block;
@@ -3135,7 +3128,7 @@ body.perf-eco-mode .feature-visual {
         .intro-logo-wrap {
             position: relative; margin-bottom: 25px;
             animation: intro-float 2.2s ease-in-out infinite;
-            filter: drop-shadow(0 0 18px rgba(244,114,182,0.6));
+            filter: none;
         }
         .intro-logo-wrap img {
             max-width: 320px; width: 80vw; display: block;
@@ -3186,986 +3179,6 @@ body.perf-eco-mode .feature-visual {
         #lp-intro-screen.intro-mobile .intro-center { position: relative; transform: none; top: 0; left: 0; }
         #lp-intro-screen.intro-mobile.intro-exit-mobile { opacity: 0; filter: blur(6px); }
     
-
-/* --- HTML Style Block 1 --- */
-
-/* 1. DẢI BĂNG VINH DANH 24H (TOP MARQUEE / HEADER BANNER) */
-.vip5-hof-banner {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 10000;
-    background: linear-gradient(90deg, #78350f 0%, #b45309 25%, #f59e0b 50%, #b45309 75%, #78350f 100%);
-    background-size: 200% auto;
-    animation: vip5ShimmerGold 6s linear infinite;
-    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.45), 0 0 40px rgba(217, 119, 6, 0.3);
-    border-bottom: 1.5px solid #fde047;
-    height: 40px;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Chakra Petch', sans-serif;
-    color: #fff;
-    font-size: 0.88rem;
-    overflow: hidden;
-    transition: all 0.3s ease;
-}
-
-@keyframes vip5ShimmerGold {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 200% 50%; }
-}
-
-body.has-vip5-honor-banner .glass-nav {
-    top: 40px !important;
-}
-body.has-vip5-honor-banner .main-content {
-    padding-top: calc(110px + 40px) !important;
-}
-
-.vip5-hof-inner {
-    width: 100%;
-    max-width: 1400px;
-    padding: 0 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.vip5-hof-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-    flex: 1;
-}
-
-.vip5-hof-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: #451a03;
-    color: #fde047;
-    padding: 3px 10px;
-    border-radius: 20px;
-    font-weight: 800;
-    font-size: 0.76rem;
-    letter-spacing: 0.5px;
-    border: 1px solid #facc15;
-    text-transform: uppercase;
-    box-shadow: 0 0 10px rgba(250, 204, 21, 0.4);
-    flex-shrink: 0;
-}
-
-.vip5-hof-user-box {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-}
-
-.vip5-hof-avatar-wrap {
-    position: relative;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 1.5px solid #fef08a;
-    box-shadow: 0 0 8px rgba(254, 240, 138, 0.8);
-    flex-shrink: 0;
-    overflow: hidden;
-    background: #000;
-}
-
-.vip5-hof-avatar-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.vip5-hof-txt {
-    color: #fff;
-    font-size: 0.86rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
-}
-
-.vip5-hof-txt b {
-    color: #fef08a;
-    font-weight: 700;
-}
-
-.vip5-hof-right {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
-}
-
-.vip5-hof-timer {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: rgba(0, 0, 0, 0.35);
-    padding: 2px 8px;
-    border-radius: 6px;
-    font-size: 0.78rem;
-    color: #fef08a;
-    font-weight: 600;
-    font-family: monospace;
-    border: 1px solid rgba(254, 240, 138, 0.3);
-}
-
-.vip5-hof-close {
-    background: transparent;
-    border: none;
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 1.25rem;
-    cursor: pointer;
-    line-height: 1;
-    padding: 0 4px;
-    transition: all 0.2s;
-}
-.vip5-hof-close:hover {
-    color: #fff;
-    transform: scale(1.15);
-}
-
-/* 2. POPUP TOÀN SERVER KHI VỪA CÓ NGƯỜI LÊN VIP 5 (REALTIME CELEBRATION MODAL) */
-.vip5-modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 100000;
-    background: rgba(5, 5, 10, 0.85);
-    backdrop-filter: blur(12px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.vip5-modal-overlay.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-.vip5-modal-card {
-    position: relative;
-    max-width: 580px;
-    width: 92%;
-    max-height: 92vh;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-    background: linear-gradient(145deg, #181308 0%, #0d0c14 100%);
-    border: 2px solid #eab308;
-    border-radius: 28px;
-    padding: 38px 30px 30px;
-    text-align: center;
-    box-shadow: 0 0 60px rgba(234, 179, 8, 0.4), inset 0 0 30px rgba(234, 179, 8, 0.15);
-    transform: scale(0.85);
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.vip5-modal-card::-webkit-scrollbar {
-    width: 5px;
-}
-.vip5-modal-card::-webkit-scrollbar-thumb {
-    background: rgba(234, 179, 8, 0.4);
-    border-radius: 10px;
-}
-
-.vip5-modal-close-icon {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #fff;
-    font-size: 1.35rem;
-    line-height: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 10;
-    transition: all 0.2s;
-}
-.vip5-modal-close-icon:hover {
-    background: rgba(234, 179, 8, 0.25);
-    border-color: #facc15;
-    color: #fef08a;
-    transform: scale(1.08);
-}
-
-.vip5-modal-overlay.active .vip5-modal-card {
-    transform: scale(1);
-}
-
-/* Hiệu ứng ánh sáng hào quang xoay vòng sau thẻ */
-.vip5-card-halo {
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(234, 179, 8, 0.18) 0%, transparent 60%);
-    animation: vip5RotateHalo 15s linear infinite;
-    pointer-events: none;
-    z-index: 0;
-}
-
-@keyframes vip5RotateHalo {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-.vip5-modal-content {
-    position: relative;
-    z-index: 1;
-}
-
-.vip5-crown-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 68px;
-    height: 68px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #fde047, #ca8a04);
-    color: #000;
-    font-size: 2.2rem;
-    box-shadow: 0 0 30px rgba(250, 204, 21, 0.8);
-    margin-bottom: 18px;
-    animation: vip5PulseCrown 2s infinite alternate;
-}
-
-@keyframes vip5PulseCrown {
-    0% { transform: scale(1); box-shadow: 0 0 25px rgba(250, 204, 21, 0.7); }
-    100% { transform: scale(1.1); box-shadow: 0 0 45px rgba(250, 204, 21, 1); }
-}
-
-.vip5-modal-title {
-    font-family: 'Chakra Petch', sans-serif;
-    color: #fde047;
-    font-size: 1.45rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin: 0 0 8px;
-    text-shadow: 0 0 15px rgba(250, 204, 21, 0.6);
-}
-
-.vip5-modal-sub {
-    color: #cbd5e1;
-    font-size: 0.95rem;
-    margin: 0 0 24px;
-}
-
-.vip5-user-showcase {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    background: rgba(0, 0, 0, 0.45);
-    border: 1.5px solid rgba(234, 179, 8, 0.4);
-    border-radius: 20px;
-    padding: 22px;
-    margin-bottom: 24px;
-}
-
-.vip5-showcase-avatar-box {
-    position: relative;
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    border: 3px solid #facc15;
-    box-shadow: 0 0 30px rgba(250, 204, 21, 0.85);
-    background: #000;
-}
-
-.vip5-showcase-avatar-box img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.vip5-showcase-crown {
-    position: absolute;
-    top: -16px;
-    right: -10px;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #facc15, #b45309);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-    border: 2px solid #fef08a;
-    box-shadow: 0 0 15px rgba(250, 204, 21, 0.9);
-}
-
-.vip5-showcase-name {
-    font-size: 1.4rem;
-    font-weight: 800;
-    color: #fff;
-    font-family: 'Chakra Petch', sans-serif;
-    letter-spacing: 0.5px;
-}
-
-.vip5-showcase-tier {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 16px;
-    border-radius: 30px;
-    background: linear-gradient(135deg, rgba(234, 179, 8, 0.25), rgba(217, 119, 6, 0.15));
-    border: 1.5px solid #facc15;
-    color: #fde047;
-    font-weight: 800;
-    font-size: 0.88rem;
-    letter-spacing: 1px;
-}
-
-.vip5-modal-btn {
-    background: linear-gradient(135deg, #facc15, #eab308);
-    color: #000;
-    font-weight: 800;
-    font-family: 'Chakra Petch', sans-serif;
-    font-size: 1rem;
-    padding: 12px 32px;
-    border-radius: 14px;
-    border: none;
-    cursor: pointer;
-    box-shadow: 0 0 25px rgba(234, 179, 8, 0.6);
-    transition: all 0.25s ease;
-}
-
-.vip5-modal-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 35px rgba(234, 179, 8, 0.9);
-}
-
-.vip5-text-desktop { display: inline; }
-.vip5-text-mobile { display: none; }
-.vip5-badge-full { display: inline; }
-
-@media (max-width: 768px) {
-    .vip5-hof-banner { height: 42px; }
-    body.has-vip5-honor-banner .glass-nav { top: 42px !important; }
-    body.has-vip5-honor-banner .main-content { padding-top: calc(110px + 42px) !important; }
-    body.has-vip5-honor-banner .nav-links { top: 42px; height: calc(100vh - 42px); }
-    .vip5-hof-inner { padding: 0 10px; gap: 8px; }
-    .vip5-hof-left { gap: 8px; }
-    .vip5-badge-full { display: none; }
-    .vip5-hof-badge { font-size: 0.72rem; padding: 2px 8px; gap: 4px; }
-    .vip5-text-desktop { display: none; }
-    .vip5-text-mobile { display: inline; }
-    .vip5-hof-txt { font-size: 0.82rem; }
-    .vip5-hof-timer { display: none; }
-    .vip5-hof-close {
-        width: 34px;
-        height: 34px;
-        min-width: 34px;
-        min-height: 34px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.35rem;
-    }
-}
-
-@media (max-width: 576px) {
-    .vip5-modal-card {
-        padding: 24px 16px 20px;
-        border-radius: 20px;
-        width: 94%;
-    }
-    .vip5-crown-badge {
-        width: 52px;
-        height: 52px;
-        font-size: 1.55rem;
-        margin-bottom: 12px;
-    }
-    .vip5-modal-title {
-        font-size: 1.15rem;
-        letter-spacing: 0.8px;
-        margin: 0 0 6px;
-    }
-    .vip5-modal-sub {
-        font-size: 0.8rem;
-        margin: 0 0 14px;
-    }
-    .vip5-user-showcase {
-        padding: 14px 10px;
-        margin-bottom: 14px;
-        border-radius: 16px;
-        gap: 10px;
-    }
-    .vip5-showcase-avatar-box {
-        width: 72px;
-        height: 72px;
-    }
-    .vip5-showcase-crown {
-        width: 30px;
-        height: 30px;
-        font-size: 0.9rem;
-        top: -10px;
-        right: -6px;
-    }
-    .vip5-showcase-name {
-        font-size: 1.15rem;
-    }
-    .vip5-showcase-tier {
-        font-size: 0.76rem;
-        padding: 4px 12px;
-    }
-    .vip5-modal-note {
-        font-size: 0.78rem !important;
-        margin-bottom: 16px !important;
-    }
-    .vip5-modal-btn {
-        width: 100%;
-        max-width: 280px;
-        padding: 10px 20px;
-        font-size: 0.92rem;
-    }
-}
-
-@media (max-width: 380px) {
-    .vip5-hof-avatar-wrap { width: 24px; height: 24px; }
-    .vip5-hof-badge { font-size: 0.68rem; padding: 2px 6px; }
-    .vip5-hof-txt { font-size: 0.76rem; }
-}
-
-
-/* --- HTML Style Block 2 --- */
-
-#duck-flash-sale-pill-widget,
-#nc-flash-sale-pill-widget {
-    position: fixed;
-    bottom: 22px;
-    left: 22px;
-    z-index: 9990;
-    font-family: 'Chakra Petch', sans-serif;
-    display: none;
-    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
-}
-
-#duck-flash-sale-pill-widget.active,
-#nc-flash-sale-pill-widget.active {
-    display: block;
-    animation: fswPopIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-@keyframes fswPopIn {
-    0% { transform: translateY(40px) scale(0.7); opacity: 0; }
-    100% { transform: translateY(0) scale(1); opacity: 1; }
-}
-
-/* 1. DẠNG MỞ RỘNG (EXPANDED PILL) */
-.fsw-pill-card {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: linear-gradient(135deg, rgba(185, 28, 28, 0.95) 0%, rgba(217, 119, 6, 0.95) 50%, rgba(180, 83, 9, 0.95) 100%);
-    background-size: 200% auto;
-    border: 1.5px solid #fde047;
-    border-radius: 30px;
-    height: 42px;
-    padding: 0 12px 0 10px;
-    box-shadow: 0 4px 20px rgba(220, 38, 38, 0.45), 0 0 25px rgba(245, 158, 11, 0.35);
-    color: #fff;
-    cursor: pointer;
-    user-select: none;
-    position: relative;
-    backdrop-filter: blur(12px);
-    transition: all 0.25s ease;
-    animation: fswGlowShift 4s linear infinite;
-}
-
-@keyframes fswGlowShift {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 200% 50%; }
-}
-
-.fsw-pill-card:hover {
-    transform: translateY(-2px) scale(1.03);
-    box-shadow: 0 6px 25px rgba(220, 38, 38, 0.65), 0 0 35px rgba(250, 204, 21, 0.5);
-    border-color: #fef08a;
-}
-
-.fsw-icon-wrap {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: #fde047;
-    color: #000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.9rem;
-    box-shadow: 0 0 10px rgba(254, 224, 71, 0.8);
-    animation: fswBoltPulse 1.4s ease-in-out infinite alternate;
-    flex-shrink: 0;
-}
-
-@keyframes fswBoltPulse {
-    0% { transform: scale(0.95); box-shadow: 0 0 8px rgba(254, 224, 71, 0.6); }
-    100% { transform: scale(1.1); box-shadow: 0 0 16px rgba(254, 224, 71, 1); }
-}
-
-.fsw-label-group {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    white-space: nowrap;
-}
-
-.fsw-title {
-    font-size: 0.82rem;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    color: #fef08a;
-}
-
-.fsw-badge-discount {
-    background: #000;
-    color: #facc15;
-    font-size: 0.76rem;
-    font-weight: 800;
-    padding: 1px 7px;
-    border-radius: 12px;
-    border: 1px solid #facc15;
-    box-shadow: 0 0 8px rgba(250, 204, 21, 0.4);
-}
-
-.fsw-timer-box {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: rgba(0, 0, 0, 0.4);
-    padding: 2px 8px;
-    border-radius: 8px;
-    font-family: monospace;
-    font-size: 0.86rem;
-    font-weight: 800;
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    letter-spacing: 0.5px;
-}
-
-.fsw-close-btn {
-    background: transparent;
-    border: none;
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 1.15rem;
-    line-height: 1;
-    cursor: pointer;
-    padding: 0 2px 0 4px;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.fsw-close-btn:hover {
-    color: #fff;
-    transform: scale(1.2);
-}
-
-/* 2. DẠNG THU NHỎ (MINIMIZED CIRCLE) */
-.fsw-mini-bubble {
-    display: none;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #ef4444, #f59e0b);
-    border: 2px solid #fde047;
-    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.6), 0 0 20px rgba(245, 158, 11, 0.5);
-    color: #fff;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    user-select: none;
-    position: relative;
-    transition: all 0.25s ease;
-    animation: fswMiniFloat 2s ease-in-out infinite alternate;
-}
-
-@keyframes fswMiniFloat {
-    0% { transform: translateY(0); }
-    100% { transform: translateY(-4px); }
-}
-
-.fsw-mini-bubble:hover {
-    transform: scale(1.15);
-}
-
-.fsw-mini-icon {
-    font-size: 1.25rem;
-    color: #fde047;
-    filter: drop-shadow(0 0 6px #facc15);
-}
-
-.fsw-mini-tag {
-    position: absolute;
-    bottom: -4px;
-    right: -4px;
-    background: #000;
-    color: #fde047;
-    font-size: 0.65rem;
-    font-weight: 800;
-    padding: 1px 4px;
-    border-radius: 8px;
-    border: 1px solid #fde047;
-}
-
-#duck-flash-sale-pill-widget.minimized .fsw-pill-card {
-    display: none;
-}
-#duck-flash-sale-pill-widget.minimized .fsw-mini-bubble {
-    display: flex;
-}
-
-/* 3. FLYOUT / POPOVER CHI TIẾT KHI BẤM VÀO */
-.fsw-popover {
-    position: absolute;
-    bottom: 52px;
-    left: 0;
-    width: 280px;
-    background: linear-gradient(145deg, #18120c 0%, #0d0c14 100%);
-    border: 1.5px solid #f59e0b;
-    border-radius: 18px;
-    padding: 18px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 25px rgba(245, 158, 11, 0.3);
-    color: #fff;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px) scale(0.95);
-    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    pointer-events: none;
-    z-index: 10;
-}
-
-.fsw-popover.open {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0) scale(1);
-    pointer-events: auto;
-}
-
-.fsw-popover-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.95rem;
-    font-weight: 800;
-    color: #fde047;
-    margin: 0 0 6px;
-    text-transform: uppercase;
-}
-
-.fsw-popover-desc {
-    font-size: 0.82rem;
-    color: #cbd5e1;
-    margin: 0 0 12px;
-    line-height: 1.4;
-}
-
-.fsw-popover-action {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 8px 14px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #facc15, #f59e0b);
-    color: #000;
-    font-weight: 800;
-    font-size: 0.84rem;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-    transition: 0.2s;
-    box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
-}
-.fsw-popover-action:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 20px rgba(250, 204, 21, 0.8);
-}
-
-/* TỐI ƯU CHO MOBILE */
-@media (max-width: 576px) {
-    #duck-flash-sale-pill-widget {
-        bottom: 16px;
-        left: 14px;
-    }
-    .fsw-pill-card {
-        height: 38px;
-        padding: 0 10px 0 8px;
-        gap: 6px;
-    }
-    .fsw-icon-wrap {
-        width: 22px;
-        height: 22px;
-        font-size: 0.8rem;
-    }
-    .fsw-title {
-        font-size: 0.74rem;
-    }
-    .fsw-badge-discount {
-        font-size: 0.7rem;
-        padding: 1px 5px;
-    }
-    .fsw-timer-box {
-        font-size: 0.78rem;
-        padding: 2px 6px;
-    }
-    .fsw-popover {
-        bottom: 48px;
-        left: 0;
-        width: 260px;
-    }
-}
-
-
-/* --- HTML Style Block 3 --- */
-
-                /* ================= NÚT DẤU HỎI THÔNG TIN THƯỞNG ================= */
-                .top-info-btn {
-                    position: absolute;
-                    top: 14px;
-                    right: 14px;
-                    width: 26px;
-                    height: 26px;
-                    border-radius: 50%;
-                    border: 1px solid rgba(45, 212, 191, 0.4);
-                    background: rgba(45, 212, 191, 0.08);
-                    color: var(--neon-cyan);
-                    font-size: 0.7rem;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    cursor: pointer;
-                    z-index: 5;
-                    transition: 0.3s;
-                    animation: info-btn-pulse 2.2s infinite;
-                }
-
-                .top-info-btn:hover {
-                    background: var(--neon-cyan);
-                    color: #000;
-                    transform: scale(1.15) rotate(10deg);
-                    box-shadow: 0 0 15px rgba(45, 212, 191, 0.7);
-                }
-
-                @keyframes info-btn-pulse {
-
-                    0%,
-                    100% {
-                        box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.5);
-                    }
-
-                    50% {
-                        box-shadow: 0 0 0 6px rgba(45, 212, 191, 0);
-                    }
-                }
-
-                /* ================= MODAL THƯỞNG TOP CHI TIÊU ================= */
-                .reward-modal {
-                    width: 90%;
-                    max-width: 420px;
-                    padding: 35px 28px;
-                    position: relative;
-                    border-top: 3px solid #fbbf24 !important;
-                    text-align: center;
-                    margin: auto;
-                    max-height: 85vh;
-                    overflow-y: auto;
-                    animation: reward-modal-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-                }
-
-                @keyframes reward-modal-in {
-                    from {
-                        transform: translateY(-40px) scale(0.9);
-                        opacity: 0;
-                    }
-
-                    to {
-                        transform: translateY(0) scale(1);
-                        opacity: 1;
-                    }
-                }
-
-                .reward-modal-header {
-                    margin-bottom: 18px;
-                }
-
-                .reward-modal-icon {
-                    width: 60px;
-                    height: 60px;
-                    border-radius: 50%;
-                    background: linear-gradient(135deg, #f59e0b, #fbbf24);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    font-size: 1.6rem;
-                    color: #000;
-                    margin: 0 auto 14px;
-                    box-shadow: 0 0 25px rgba(245, 158, 11, 0.6);
-                    animation: reward-icon-float 2.2s ease-in-out infinite;
-                }
-
-                @keyframes reward-icon-float {
-
-                    0%,
-                    100% {
-                        transform: translateY(0) rotate(-6deg);
-                    }
-
-                    50% {
-                        transform: translateY(-6px) rotate(6deg);
-                    }
-                }
-
-                .reward-modal-header h3 {
-                    font-family: var(--font-heading);
-                    color: #fff;
-                    font-size: 1.2rem;
-                    letter-spacing: 0.5px;
-                    margin: 0 0 6px;
-                    text-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
-                }
-
-                .reward-modal-subtitle {
-                    color: var(--text-muted);
-                    font-size: 0.85rem;
-                    margin: 0;
-                }
-
-                .reward-modal-desc {
-                    color: #ddd;
-                    font-size: 0.9rem;
-                    line-height: 1.6;
-                    margin-bottom: 22px;
-                }
-
-                .reward-tier-list {
-                    display: flex;
-                    flex-direction: column;
-                    gap: 12px;
-                    margin-bottom: 22px;
-                }
-
-                .reward-tier {
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                    padding: 12px 16px;
-                    border-radius: 12px;
-                    background: rgba(0, 0, 0, 0.55);
-                    border: 1px solid rgba(255, 255, 255, 0.08);
-                    transition: 0.3s;
-                }
-
-                .reward-tier:hover {
-                    transform: translateX(4px);
-                }
-
-                .reward-tier-badge {
-                    display: flex;
-                    align-items: center;
-                    gap: 8px;
-                    font-family: var(--font-heading);
-                    font-weight: 700;
-                    font-size: 0.95rem;
-                }
-
-                .reward-tier-amount {
-                    font-weight: 700;
-                    font-size: 0.95rem;
-                }
-
-                .rank-gold {
-                    border-color: rgba(251, 191, 36, 0.4);
-                    box-shadow: 0 0 15px rgba(251, 191, 36, 0.15);
-                }
-
-                .rank-gold .reward-tier-badge,
-                .rank-gold .reward-tier-amount {
-                    color: #fbbf24;
-                }
-
-                .rank-gold i {
-                    color: #fbbf24;
-                }
-
-                .rank-silver {
-                    border-color: rgba(203, 213, 225, 0.35);
-                }
-
-                .rank-silver .reward-tier-badge,
-                .rank-silver .reward-tier-amount {
-                    color: #cbd5e1;
-                }
-
-                .rank-silver i {
-                    color: #cbd5e1;
-                }
-
-                .rank-bronze {
-                    border-color: rgba(217, 119, 6, 0.35);
-                }
-
-                .rank-bronze .reward-tier-badge,
-                .rank-bronze .reward-tier-amount {
-                    color: #d97706;
-                }
-
-                .rank-bronze i {
-                    color: #d97706;
-                }
-
-                .reward-modal-note {
-                    display: flex;
-                    align-items: flex-start;
-                    gap: 10px;
-                    background: rgba(239, 68, 68, 0.08);
-                    border: 1px solid rgba(239, 68, 68, 0.25);
-                    border-radius: 10px;
-                    padding: 12px 14px;
-                    text-align: left;
-                    color: #fca5a5;
-                    font-size: 0.82rem;
-                    line-height: 1.5;
-                }
-
-                .reward-modal-note i {
-                    margin-top: 2px;
-                    color: #ef4444;
-                }
-
-                @media (max-width: 480px) {
-                    .reward-modal {
-                        padding: 28px 20px;
-                    }
-                }
-            
 
 /* --- HTML Style Block 4 --- */
 
@@ -4451,75 +3464,7 @@ body.has-vip5-honor-banner .main-content {
                 }
             
 
-/* --- HTML Style Block 5 --- */
-
-/* ================= CSS CHO NAMCUMZ FLOATING SUPPORT WIDGET ================= */
-@media (prefers-reduced-motion: reduce) {
-    *, ::before, ::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-}
-
-#duck-ai-widget-wrapper {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 99999;
-    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
-}
-
-/* Nút kích hoạt */
-#duck-ai-trigger {
-    position: relative;
-    cursor: pointer;
-    user-select: none;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-#duck-ai-trigger:hover {
-    transform: scale(1.08);
-}
-.duck-ai-trigger-inner {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #f59e0b, #ef4444);
-    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.45), 0 0 0 3px rgba(255, 255, 255, 0.15);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: visible;
-}
-.duck-ai-avatar {
-    width: 48px;
-    height: 48px;
-    object-fit: cover;
-    border-radius: 50%;
-    background: #1e1e24;
-    border: 2px solid #fff;
-}
-.duck-ai-pulse-dot {
-    position: absolute;
-    bottom: 2px;
-    right: 2px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: #10b981;
-    border: 2px solid #18181b;
-    box-shadow: 0 0 10px #10b981;
-    animation: duckPulse 2s infinite;
-}
-@keyframes duckPulse {
-    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-    70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-}
-.duck-ai-badge,
+/* --- AI Floating Button Badge & Tooltip --- */
 .nc-ai-badge {
     position: absolute;
     top: -4px;
@@ -4532,9 +3477,6 @@ body.has-vip5-honor-banner .main-content {
     border-radius: 10px;
     border: 2px solid #18181b;
 }
-
-/* Tooltip */
-.duck-ai-tooltip,
 .nc-ai-tooltip {
     position: absolute;
     bottom: 72px;
@@ -4549,12 +3491,11 @@ body.has-vip5-honor-banner .main-content {
     border: 1px solid rgba(245, 158, 11, 0.4);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     display: flex;
     align-items: center;
     gap: 8px;
-    animation: duckSlideIn 0.3s ease;
 }
-.duck-tooltip-close,
 .nc-tooltip-close {
     background: none;
     border: none;
@@ -4564,1234 +3505,7 @@ body.has-vip5-honor-banner .main-content {
     padding: 0 2px;
     line-height: 1;
 }
-.duck-tooltip-close:hover { color: #fff; }
-
-/* Cửa sổ Chat chuẩn */
-.duck-ai-window {
-    position: absolute;
-    bottom: 75px;
-    right: 0;
-    width: 380px;
-    height: 560px;
-    max-height: calc(100vh - 110px);
-    max-width: calc(100vw - 30px);
-    background: #141419;
-    border-radius: 18px;
-    border: 1px solid rgba(245, 158, 11, 0.3);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(245, 158, 11, 0.15);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    animation: duckPopUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1), bottom 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.3s ease;
-}
-
-/* Chế độ Phóng To Cỡ Lớn / Toàn Màn Hình cho Laptop & PC */
-.duck-ai-window.is-expanded {
-    width: min(940px, calc(100vw - 40px)) !important;
-    height: min(85vh, 850px) !important;
-    max-width: calc(100vw - 40px) !important;
-    max-height: calc(100vh - 40px) !important;
-    bottom: 0 !important;
-    right: 0 !important;
-    border-radius: 20px !important;
-    border: 1px solid rgba(245, 158, 11, 0.5) !important;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(245, 158, 11, 0.25) !important;
-}
-
-@keyframes duckPopUp {
-    from { opacity: 0; transform: translateY(20px) scale(0.95); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-/* Header */
-.duck-ai-header {
-    background: linear-gradient(135deg, #1f1f28, #2a1e17);
-    padding: 12px 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-shrink: 0;
-}
-.duck-ai-header-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-.duck-ai-header-avatar-wrap {
-    position: relative;
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-}
-.duck-ai-header-avatar-wrap img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    border: 1.5px solid #f59e0b;
-    object-fit: cover;
-}
-.duck-ai-online-status {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 10px;
-    height: 10px;
-    background: #10b981;
-    border-radius: 50%;
-    border: 2px solid #1f1f28;
-}
-.duck-ai-title {
-    color: #fff;
-    font-size: 14px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-.duck-ai-tag {
-    background: rgba(245, 158, 11, 0.2);
-    color: #fbbf24;
-    font-size: 10px;
-    padding: 2px 6px;
-    border-radius: 6px;
-    border: 1px solid rgba(245, 158, 11, 0.3);
-}
-.duck-ai-status-text {
-    color: #9ca3af;
-    font-size: 11px;
-    margin-top: 1px;
-}
-.duck-ai-header-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-.duck-ai-btn-human {
-    background: rgba(239, 68, 68, 0.15);
-    color: #fca5a5;
-    border: 1px solid rgba(239, 68, 68, 0.3);
-    padding: 5px 10px;
-    border-radius: 6px;
-    font-size: 11px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    transition: 0.2s;
-}
-.duck-ai-btn-human:hover {
-    background: #ef4444;
-    color: #fff;
-}
-.duck-ai-btn-icon {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #e5e7eb;
-    width: 30px;
-    height: 30px;
-    border-radius: 6px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    transition: all 0.2s;
-}
-.duck-ai-btn-icon:hover {
-    background: rgba(245, 158, 11, 0.25);
-    border-color: #f59e0b;
-    color: #fbbf24;
-    transform: scale(1.05);
-}
-.duck-ai-btn-close {
-    background: none;
-    border: none;
-    color: #9ca3af;
-    font-size: 16px;
-    cursor: pointer;
-    padding: 4px 8px;
-    border-radius: 6px;
-    transition: 0.2s;
-}
-.duck-ai-btn-close:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.1);
-}
-
-/* Gợi ý câu hỏi nhanh (Chips) */
-.duck-ai-quick-chips {
-    padding: 8px 12px;
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    background: rgba(18, 18, 23, 0.8);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    scrollbar-width: none;
-    flex-shrink: 0;
-}
-.duck-ai-quick-chips::-webkit-scrollbar { display: none; }
-.duck-ai-quick-chips button {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #d1d5db;
-    padding: 4px 10px;
-    border-radius: 14px;
-    font-size: 11.5px;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-.duck-ai-quick-chips button:hover {
-    background: rgba(245, 158, 11, 0.2);
-    border-color: #f59e0b;
-    color: #fbbf24;
-}
-
-/* Messages Body */
-.duck-ai-messages {
-    flex: 1;
-    overflow-y: auto;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    background: #121216;
-}
-.duck-msg-row {
-    display: flex;
-    gap: 8px;
-    max-width: 88%;
-}
-.duck-msg-user {
-    align-self: flex-end;
-    flex-direction: row-reverse;
-}
-.duck-msg-staff {
-    align-self: flex-start;
-}
-.duck-msg-avatar {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    object-fit: cover;
-    flex-shrink: 0;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-}
-.duck-msg-user .duck-msg-avatar {
-    border-color: #f59e0b;
-}
-.duck-msg-bubble {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-.duck-msg-sender {
-    font-size: 10px;
-    color: #9ca3af;
-    padding: 0 4px;
-}
-.duck-msg-user .duck-msg-sender {
-    text-align: right;
-    color: #f59e0b;
-}
-.duck-msg-content {
-    padding: 10px 14px;
-    border-radius: 14px;
-    font-size: 13px;
-    line-height: 1.5;
-    word-break: break-word;
-}
-.duck-msg-user .duck-msg-content {
-    background: linear-gradient(135deg, #d97706, #b45309);
-    color: #fff;
-    border-bottom-right-radius: 3px;
-}
-.duck-msg-staff .duck-msg-content {
-    background: #1e1e26;
-    color: #f3f4f6;
-    border-bottom-left-radius: 3px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* Thẻ dịch vụ tương tác (Action Card) */
-.duck-action-card {
-    background: #16161d;
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-top: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-}
-.duck-action-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 600;
-    font-size: 12.5px;
-    color: #fff;
-}
-.duck-action-card-price {
-    color: #f59e0b;
-    font-weight: 700;
-    font-size: 13px;
-}
-.duck-action-card-btn {
-    display: block;
-    text-align: center;
-    background: #f59e0b;
-    color: #000;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 12px;
-    padding: 6px 0;
-    border-radius: 6px;
-    transition: 0.2s;
-}
-.duck-action-card-btn:hover {
-    background: #fbbf24;
-    color: #000;
-    box-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
-}
-
-/* Typing Bar */
-.duck-ai-typing-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    background: #121216;
-    flex-shrink: 0;
-}
-.duck-typing-avatar {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-.duck-typing-bubble {
-    background: #1c1c24;
-    color: #9ca3af;
-    padding: 6px 12px;
-    border-radius: 12px;
-    font-size: 12px;
-    border: 1px dashed rgba(245, 158, 11, 0.3);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-.duck-typing-dots span {
-    animation: duckBlink 1.4s infinite both;
-    font-weight: bold;
-    color: #f59e0b;
-}
-.duck-typing-dots span:nth-child(2) { animation-delay: 0.2s; }
-.duck-typing-dots span:nth-child(3) { animation-delay: 0.4s; }
-@keyframes duckBlink {
-    0%, 80%, 100% { opacity: 0; }
-    40% { opacity: 1; }
-}
-
-/* Footer & Input */
-.duck-ai-footer {
-    padding: 10px 14px;
-    background: #1a1a22;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    flex-shrink: 0;
-}
-.duck-ai-input-form {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: #121216;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 22px;
-    padding: 4px 6px 4px 14px;
-    transition: border-color 0.2s;
-}
-.duck-ai-input-form:focus-within {
-    border-color: #f59e0b;
-    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
-}
-#duck-ai-input {
-    flex: 1;
-    background: transparent;
-    border: none;
-    color: #fff;
-    font-size: 13px;
-    outline: none;
-}
-#duck-ai-input::placeholder {
-    color: #6b7280;
-}
-#duck-ai-send-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: #f59e0b;
-    color: #000;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    transition: 0.2s;
-}
-#duck-ai-send-btn:hover {
-    background: #fbbf24;
-    transform: scale(1.06);
-}
-.duck-ai-footer-sub {
-    font-size: 10px;
-    color: #6b7280;
-    text-align: center;
-    margin-top: 6px;
-}
-
-/* Mobile Responsive */
-@media (max-width: 640px) {
-    .duck-ai-window.is-expanded,
-    .duck-ai-window {
-        position: fixed !important;
-        top: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
-        bottom: 0 !important;
-        width: 100vw !important;
-        height: 100% !important;
-        max-width: 100vw !important;
-        max-height: 100% !important;
-        border-radius: 0 !important;
-        z-index: 1000000 !important;
-    }
-    #duck-ai-btn-expand {
-        display: none !important;
-    }
-}
-
-
-/* --- HTML Style Block 6 --- */
-
-/* ==========================================================================
-   CSS MÀN CHÀO MỪNG VIP 3+ (VIP WELCOME SCREEN)
-   ========================================================================== */
-.vip-welcome-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.4s ease;
-}
-
-.vip-welcome-overlay.active {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.vwm-backdrop {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at center, rgba(13, 17, 30, 0.94) 0%, rgba(5, 7, 15, 0.98) 100%);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-}
-
-.vwm-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-}
-
-.vwm-modal-box {
-    position: relative;
-    z-index: 2;
-    max-width: 560px;
-    width: 100%;
-    background: linear-gradient(135deg, rgba(20, 26, 48, 0.95) 0%, rgba(10, 13, 26, 0.98) 100%);
-    border-radius: 24px;
-    padding: 36px 30px 28px;
-    text-align: center;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(245, 158, 11, 0.35);
-    border: 1px solid rgba(251, 191, 36, 0.4);
-    transform: scale(0.85) translateY(20px);
-    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-    overflow: hidden;
-}
-
-.vip-welcome-overlay.active .vwm-modal-box {
-    transform: scale(1) translateY(0);
-}
-
-/* Nút đóng */
-.vwm-close-btn {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #94a3b8;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    transition: all 0.25s ease;
-    z-index: 10;
-}
-.vwm-close-btn:hover {
-    background: rgba(239, 68, 68, 0.25);
-    color: #ef4444;
-    border-color: #ef4444;
-    transform: rotate(90deg);
-}
-
-/* Hào quang nền phía sau avatar */
-.vwm-halo-glow {
-    position: absolute;
-    top: 60px;
-    left: 50%;
-    transform: translateX(-50%) translateZ(0);
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(251, 191, 36, 0.35) 0%, rgba(255, 8, 68, 0.15) 45%, transparent 70%);
-    pointer-events: none;
-    will-change: transform, opacity;
-    animation: vwmGlowPulse 3s infinite alternate ease-in-out;
-}
-
-@keyframes vwmGlowPulse {
-    0% { transform: translateX(-50%) scale(0.9); opacity: 0.7; }
-    100% { transform: translateX(-50%) scale(1.2); opacity: 1; }
-}
-
-/* Top Pill */
-.vwm-top-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 18px;
-    border-radius: 9999px;
-    background: linear-gradient(135deg, rgba(251, 191, 36, 0.2) 0%, rgba(245, 158, 11, 0.1) 100%);
-    border: 1px solid rgba(251, 191, 36, 0.5);
-    color: #fde047;
-    font-size: 0.8rem;
-    font-weight: 800;
-    font-family: var(--font-hud, 'Orbitron', sans-serif);
-    letter-spacing: 1px;
-    margin-bottom: 22px;
-    box-shadow: 0 0 16px rgba(251, 191, 36, 0.3);
-}
-
-/* Avatar Wrapper */
-.vwm-avatar-section {
-    margin-bottom: 18px;
-    position: relative;
-}
-
-/* Lời chào & Tên */
-.vwm-subhead {
-    font-size: 0.8rem;
-    color: #cbd5e1;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin: 0 0 6px;
-    font-weight: 700;
-}
-
-.vwm-username {
-    font-size: 1.75rem;
-    font-weight: 900;
-    color: #fff;
-    margin: 0 0 10px;
-    font-family: var(--font-heading, 'Chakra Petch', sans-serif);
-    text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
-}
-
-/* Tag cấp bậc VIP */
-.vwm-tier-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 20px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #fde047 0%, #eab308 100%);
-    color: #000;
-    font-weight: 900;
-    box-shadow: 0 0 25px rgba(234, 179, 8, 0.6);
-    margin-bottom: 24px;
-}
-
-.vwm-badge-text {
-    font-size: 0.95rem;
-    letter-spacing: 0.5px;
-}
-
-.vwm-title-text {
-    font-size: 0.85rem;
-    padding-left: 8px;
-    border-left: 2px solid rgba(0, 0, 0, 0.25);
-    letter-spacing: 1px;
-}
-
-/* Perks Grid */
-.vwm-perks-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.vwm-perk-card {
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    padding: 12px 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 6px;
-    transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-.vwm-perk-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(251, 191, 36, 0.4);
-}
-
-.vwm-perk-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-}
-
-.vwm-perk-content {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.25;
-}
-
-.vwm-perk-label {
-    font-size: 0.68rem;
-    color: #94a3b8;
-    font-weight: 700;
-    margin-bottom: 3px;
-    letter-spacing: 0.3px;
-}
-
-.vwm-perk-val {
-    font-size: 0.9rem;
-    font-weight: 900;
-    color: #fff;
-}
-
-.vwm-perk-content small {
-    font-size: 0.65rem;
-    color: #64748b;
-    margin-top: 2px;
-}
-
-/* Lời chúc */
-.vwm-footer-quote {
-    font-size: 0.8rem;
-    color: #cbd5e1;
-    font-style: italic;
-    background: rgba(255, 255, 255, 0.04);
-    border-radius: 10px;
-    padding: 10px 14px;
-    margin-bottom: 22px;
-    border-left: 3px solid #ffd700;
-    line-height: 1.5;
-}
-
-/* Actions */
-.vwm-actions {
-    display: flex;
-    gap: 12px;
-}
-
-.vwm-btn-primary {
-    flex: 1.5;
-    background: linear-gradient(135deg, #f59e0b 0%, #eab308 50%, #ca8a04 100%);
-    color: #000;
-    font-weight: 900;
-    font-size: 0.92rem;
-    font-family: var(--font-hud, 'Orbitron', sans-serif);
-    letter-spacing: 0.5px;
-    border: none;
-    border-radius: 14px;
-    padding: 14px 20px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    box-shadow: 0 8px 24px rgba(234, 179, 8, 0.4);
-    transition: all 0.25s ease;
-}
-
-.vwm-btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(234, 179, 8, 0.6);
-    filter: brightness(1.1);
-}
-
-.vwm-btn-secondary {
-    flex: 1;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #e2e8f0;
-    font-weight: 700;
-    font-size: 0.85rem;
-    border-radius: 14px;
-    padding: 14px 16px;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    transition: all 0.25s ease;
-}
-
-.vwm-btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.14);
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.3);
-}
-
-/* Mobile responsive */
-@media (max-width: 600px) {
-    .vwm-modal-box {
-        padding: 28px 18px 22px;
-    }
-    .modal-welcome-avatar-wrap.vip-frame-container {
-        width: 105px;
-        height: 105px;
-    }
-    .modal-welcome-avatar-wrap .vip-frame-crest {
-        top: -18px;
-        font-size: 24px;
-    }
-    .modal-welcome-avatar-wrap.frame-tier-5 .vip-frame-crest {
-        top: -24px;
-        font-size: 30px;
-    }
-    .vwm-username {
-        font-size: 1.35rem;
-    }
-    .vwm-perks-grid {
-        grid-template-columns: 1fr;
-        gap: 8px;
-    }
-    .vwm-perk-card {
-        flex-direction: row;
-        text-align: left;
-        padding: 10px 14px;
-        gap: 12px;
-    }
-    .vwm-actions {
-        flex-direction: column;
-    }
-}
-
-
-/* --- HTML Style Block 7 --- */
-
-/* ==========================================================================
-   CSS MÀN VINH DANH THĂNG HẠNG VIP MỚI (VIP LEVEL UP MODAL)
-   ========================================================================== */
-.vip-levelup-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 100000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.vip-levelup-overlay.active {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.vlu-backdrop {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at center, rgba(13, 17, 30, 0.94) 0%, rgba(4, 6, 14, 0.98) 100%);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-}
-
-.vlu-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-}
-
-.vlu-modal-box {
-    position: relative;
-    z-index: 2;
-    max-width: 580px;
-    width: 100%;
-    background: linear-gradient(135deg, rgba(17, 24, 44, 0.96) 0%, rgba(9, 12, 24, 0.98) 100%);
-    border-radius: 28px;
-    padding: 34px 28px 26px;
-    text-align: center;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
-    border: 1.5px solid rgba(255, 255, 255, 0.12);
-    transform: scale(0.85) translateY(20px);
-    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease, border-color 0.4s ease;
-    overflow: hidden;
-}
-
-.vip-levelup-overlay.active .vlu-modal-box {
-    transform: scale(1) translateY(0);
-}
-
-/* Nút đóng nhanh */
-.vlu-close-btn {
-    position: absolute;
-    top: 18px;
-    right: 18px;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #94a3b8;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-    transition: all 0.25s ease;
-    z-index: 10;
-}
-
-.vlu-close-btn:hover {
-    background: rgba(239, 68, 68, 0.2);
-    border-color: #ef4444;
-    color: #ef4444;
-    transform: rotate(90deg);
-}
-
-/* Hào quang nền xoay động */
-.vlu-ambient-glow {
-    position: absolute;
-    top: -80px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 420px;
-    height: 300px;
-    border-radius: 50%;
-    filter: blur(70px);
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.6;
-    transition: background 0.4s ease, opacity 0.4s ease;
-}
-
-/* 1. Dải băng biểu ngữ */
-.vlu-banner-ribbon {
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 18px;
-    border-radius: 30px;
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-    margin-bottom: 20px;
-    animation: vluRibbonShine 3s infinite linear;
-}
-
-/* 2. Avatar Showcase & Level Shift */
-.vlu-avatar-showcase {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 16px;
-}
-
-.modal-levelup-avatar-wrap {
-    width: 120px !important;
-    height: 120px !important;
-    position: relative;
-    z-index: 2;
-}
-
-.modal-levelup-avatar-wrap img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.modal-levelup-avatar-wrap .vip-frame-crest {
-    width: 32px;
-    height: 32px;
-    top: -12px;
-    font-size: 15px;
-}
-
-.vlu-level-shift {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: rgba(10, 14, 28, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    padding: 6px 14px;
-    border-radius: 20px;
-    margin-top: 14px;
-    font-family: var(--font-hud, monospace);
-    font-size: 0.85rem;
-    font-weight: 700;
-}
-
-.vlu-old-badge {
-    color: #94a3b8;
-}
-
-.vlu-shift-arrow {
-    color: #38bdf8;
-    font-size: 0.8rem;
-    animation: vluArrowMove 1.5s infinite ease-in-out;
-}
-
-@keyframes vluArrowMove {
-    0%, 100% { transform: translateX(0); opacity: 0.7; }
-    50% { transform: translateX(3px); opacity: 1; }
-}
-
-.vlu-new-badge {
-    font-weight: 900;
-    letter-spacing: 0.5px;
-}
-
-/* 3. Tiêu đề và Mô tả */
-.vlu-header-info {
-    position: relative;
-    z-index: 1;
-    margin-bottom: 20px;
-}
-
-.vlu-main-title {
-    font-size: 1.55rem;
-    font-weight: 900;
-    margin: 0 0 6px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-}
-
-.vlu-tier-flavor {
-    font-size: 0.88rem;
-    color: #cbd5e1;
-    margin: 0 auto;
-    max-width: 460px;
-    line-height: 1.45;
-}
-
-/* 4. Thẻ đặc quyền mở khóa */
-.vlu-unlocked-card {
-    position: relative;
-    z-index: 1;
-    background: rgba(14, 20, 38, 0.7);
-    border-radius: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 16px 18px;
-    margin-bottom: 22px;
-    text-align: left;
-}
-
-.vlu-unlocked-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.8rem;
-    font-weight: 800;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-    color: #94a3b8;
-}
-
-.vlu-perks-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-
-@media (max-width: 600px) {
-    .vlu-perks-list {
-        grid-template-columns: 1fr;
-    }
-    .vlu-modal-box {
-        padding: 26px 18px 20px;
-    }
-    .modal-levelup-avatar-wrap {
-        width: 100px !important;
-        height: 100px !important;
-    }
-    .vlu-main-title {
-        font-size: 1.3rem;
-    }
-}
-
-.vlu-perk-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 12px;
-    padding: 9px 12px;
-    font-size: 0.82rem;
-    color: #f1f5f9;
-}
-
-.vlu-perk-item i {
-    font-size: 1rem;
-    flex-shrink: 0;
-}
-
-.vlu-perk-item b {
-    color: #fff;
-    margin-left: 2px;
-}
-
-/* 5. Cụm nút bấm */
-.vlu-actions {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-}
-
-.vlu-replay-sound-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #e2e8f0;
-    padding: 12px 18px;
-    border-radius: 14px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.25s ease;
-}
-
-.vlu-replay-sound-btn:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: #38bdf8;
-    color: #38bdf8;
-    transform: scale(1.03);
-}
-
-.vlu-primary-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    flex: 1;
-    max-width: 320px;
-    padding: 13px 24px;
-    border-radius: 14px;
-    font-size: 0.92rem;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    border: none;
-    cursor: pointer;
-    color: #fff;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    transition: all 0.25s ease;
-}
-
-.vlu-primary-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-    filter: brightness(1.15);
-}
-
-/* ==========================================================================
-   THEMES ĐẶC BIỆT RIÊNG BIỆT CHO TỪNG CẤP VIP (1 -> 5)
-   ========================================================================== */
-
-/* --- TIER 1: 🥉 THÀNH VIÊN MỚI (EMERALD MINT) --- */
-.vlu-tier-1 .vlu-modal-box {
-    border-color: rgba(16, 185, 129, 0.4);
-    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 35px rgba(16, 185, 129, 0.3);
-}
-.vlu-tier-1 .vlu-ambient-glow {
-    background: radial-gradient(circle, rgba(16, 185, 129, 0.45) 0%, rgba(110, 231, 183, 0.2) 50%, transparent 70%);
-}
-.vlu-tier-1 .vlu-banner-ribbon {
-    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-    color: #ecfdf5;
-}
-.vlu-tier-1 .vlu-main-title {
-    color: #6ee7b7;
-    text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
-}
-.vlu-tier-1 .vlu-new-badge {
-    color: #10b981;
-}
-.vlu-tier-1 .vlu-primary-btn {
-    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
-}
-.vlu-tier-1 #vlu-unlock-icon { color: #10b981; }
-
-/* --- TIER 2: 🥈 THÀNH VIÊN BẠC (CYBER CYAN & SILVER) --- */
-.vlu-tier-2 .vlu-modal-box {
-    border-color: rgba(6, 182, 212, 0.45);
-    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 40px rgba(6, 182, 212, 0.35);
-}
-.vlu-tier-2 .vlu-ambient-glow {
-    background: radial-gradient(circle, rgba(6, 182, 212, 0.5) 0%, rgba(103, 232, 249, 0.25) 50%, transparent 70%);
-}
-.vlu-tier-2 .vlu-banner-ribbon {
-    background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
-    color: #cffafe;
-}
-.vlu-tier-2 .vlu-main-title {
-    color: #67e8f9;
-    text-shadow: 0 0 22px rgba(6, 182, 212, 0.6);
-}
-.vlu-tier-2 .vlu-new-badge {
-    color: #06b6d4;
-}
-.vlu-tier-2 .vlu-primary-btn {
-    background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
-    box-shadow: 0 8px 25px rgba(6, 182, 212, 0.45);
-}
-.vlu-tier-2 #vlu-unlock-icon { color: #06b6d4; }
-
-/* --- TIER 3: 🥇 THÀNH VIÊN VÀNG (ROYAL 24K GOLD) --- */
-.vlu-tier-3 .vlu-modal-box {
-    border-color: rgba(234, 179, 8, 0.55);
-    box-shadow: 0 25px 75px rgba(0, 0, 0, 0.85), 0 0 45px rgba(234, 179, 8, 0.4);
-}
-.vlu-tier-3 .vlu-ambient-glow {
-    background: radial-gradient(circle, rgba(234, 179, 8, 0.55) 0%, rgba(253, 224, 71, 0.3) 50%, transparent 70%);
-}
-.vlu-tier-3 .vlu-banner-ribbon {
-    background: linear-gradient(135deg, #ca8a04 0%, #eab308 50%, #fef08a 100%);
-    color: #422006;
-}
-.vlu-tier-3 .vlu-main-title {
-    color: #fde047;
-    text-shadow: 0 0 25px rgba(234, 179, 8, 0.7);
-}
-.vlu-tier-3 .vlu-new-badge {
-    color: #fde047;
-}
-.vlu-tier-3 .vlu-primary-btn {
-    background: linear-gradient(135deg, #d97706 0%, #eab308 100%);
-    box-shadow: 0 8px 25px rgba(234, 179, 8, 0.5);
-    color: #1a0f00;
-}
-.vlu-tier-3 #vlu-unlock-icon { color: #fde047; }
-
-/* --- TIER 4: 💎 THÀNH VIÊN KIM CƯƠNG (MYSTIC AMETHYST & COSMIC) --- */
-.vlu-tier-4 .vlu-modal-box {
-    border-color: rgba(168, 85, 247, 0.6);
-    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(168, 85, 247, 0.45);
-}
-.vlu-tier-4 .vlu-ambient-glow {
-    background: radial-gradient(circle, rgba(168, 85, 247, 0.6) 0%, rgba(236, 72, 153, 0.35) 50%, transparent 70%);
-}
-.vlu-tier-4 .vlu-banner-ribbon {
-    background: linear-gradient(135deg, #9333ea 0%, #c084fc 100%);
-    color: #faf5ff;
-}
-.vlu-tier-4 .vlu-main-title {
-    color: #e9d5ff;
-    text-shadow: 0 0 28px rgba(168, 85, 247, 0.8);
-}
-.vlu-tier-4 .vlu-new-badge {
-    color: #c084fc;
-}
-.vlu-tier-4 .vlu-primary-btn {
-    background: linear-gradient(135deg, #9333ea 0%, #c084fc 100%);
-    box-shadow: 0 8px 28px rgba(168, 85, 247, 0.55);
-}
-.vlu-tier-4 #vlu-unlock-icon { color: #c084fc; }
-
-/* --- TIER 5: 👑 THÀNH VIÊN HUYỀN THOẠI (MYTHIC CRIMSON FLAME & HOLOGRAM) --- */
-.vlu-tier-5 .vlu-modal-box {
-    border-color: rgba(255, 8, 68, 0.7);
-    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9), 0 0 60px rgba(255, 8, 68, 0.55), 0 0 30px rgba(251, 191, 36, 0.4);
-    animation: vluMythicFlameBox 2.5s infinite alternate ease-in-out;
-}
-@keyframes vluMythicFlameBox {
-    0% { border-color: rgba(255, 8, 68, 0.7); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9), 0 0 50px rgba(255, 8, 68, 0.5); }
-    100% { border-color: rgba(251, 191, 36, 0.85); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9), 0 0 70px rgba(255, 8, 68, 0.7), 0 0 40px rgba(251, 191, 36, 0.6); }
-}
-.vlu-tier-5 .vlu-ambient-glow {
-    background: radial-gradient(circle, rgba(255, 8, 68, 0.7) 0%, rgba(251, 191, 36, 0.4) 45%, transparent 70%);
-}
-.vlu-tier-5 .vlu-banner-ribbon {
-    background: linear-gradient(135deg, #e11d48 0%, #ff0844 50%, #fbbf24 100%);
-    color: #fff;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
-}
-.vlu-tier-5 .vlu-main-title {
-    background: linear-gradient(135deg, #ff0844 0%, #ffb199 40%, #ffd700 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 0 30px rgba(255, 8, 68, 0.6);
-}
-.vlu-tier-5 .vlu-new-badge {
-    color: #ff0844;
-}
-.vlu-tier-5 .vlu-primary-btn {
-    background: linear-gradient(135deg, #e11d48 0%, #ff0844 50%, #fbbf24 100%);
-    box-shadow: 0 10px 30px rgba(255, 8, 68, 0.6);
-    color: #fff;
-}
-.vlu-tier-5 #vlu-unlock-icon { color: #ff0844; }
-
+.nc-tooltip-close:hover { color: #fff; }
 
 /* ================= CUSTOM REFINEMENTS FOR 1:1 PIXEL MATCH ================= */
 .container {
@@ -6189,106 +3903,6 @@ body.has-vip5-honor-banner .main-content {
 @media (max-width: 480px) {
     .nc-ai-floating-btn { right:16px; bottom:16px; }
     .nc-ai-chat { right:-2px; bottom:72px; width:min(390px,calc(100vw - 24px)); height:min(600px,calc(100dvh - 105px)); min-height:300px; }
-}
-
-/* ================= TRUST COMMITMENT BADGES ================= */
-.trust-commitments-bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-top: 24px;
-    padding: 18px 22px;
-    background: rgba(10, 12, 24, 0.78);
-    border: 1px solid rgba(0, 242, 254, 0.16);
-    border-radius: 16px;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 242, 254, 0.03);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-.trust-commitments-bar:hover {
-    border-color: rgba(0, 242, 254, 0.35);
-    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65), 0 0 25px rgba(0, 242, 254, 0.12);
-}
-.trust-badge-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 6px 8px;
-    border-radius: 12px;
-    transition: transform 0.25s ease, background 0.25s ease;
-}
-.trust-badge-item:hover {
-    transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.03);
-}
-.trust-badge-icon {
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.25rem;
-    border: 1px solid;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-}
-.trust-badge-text {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
-}
-.trust-badge-title {
-    font-family: var(--font-hud, 'Chakra Petch', sans-serif);
-    font-size: 0.95rem;
-    font-weight: 800;
-    color: #fff;
-    margin: 0;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-}
-.trust-badge-desc {
-    font-size: 0.78rem;
-    color: var(--text-muted, #94a3b8);
-    margin: 0;
-    line-height: 1.4;
-}
-
-@media (max-width: 992px) {
-    .trust-commitments-bar {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-        padding: 16px;
-        margin-top: 20px;
-    }
-}
-@media (max-width: 480px) {
-    .trust-commitments-bar {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-        padding: 12px 10px;
-        border-radius: 14px;
-    }
-    .trust-badge-item {
-        gap: 10px;
-        padding: 4px;
-    }
-    .trust-badge-icon {
-        width: 36px;
-        height: 36px;
-        min-width: 36px;
-        font-size: 1rem;
-        border-radius: 10px;
-    }
-    .trust-badge-title {
-        font-size: 0.82rem;
-    }
-    .trust-badge-desc {
-        font-size: 0.7rem;
-        line-height: 1.35;
-    }
 }
 
 /* --- AI CHAT SECURITY TIP --- */
@@ -6726,25 +4340,6 @@ body.has-vip5-honor-banner .main-content {
     margin: 0 !important;
 }
 
-/* Trust Commitments Strip in Champagne Gold */
-.trust-commitments-bar {
-    margin-top: 16px !important;
-    gap: 14px !important;
-}
-
-.trust-badge-item {
-    background: rgba(18, 23, 38, 0.78) !important;
-    border: 1px solid var(--sd1-border) !important;
-    border-radius: 14px !important;
-    padding: 12px 16px !important;
-}
-
-.trust-badge-icon {
-    color: var(--sd1-gold-bright) !important;
-    background: rgba(226, 192, 125, 0.12) !important;
-    border-color: rgba(226, 192, 125, 0.28) !important;
-}
-
 /* Services Header & Filter Tabs */
 #services {
     padding-top: 18px !important;
@@ -7016,112 +4611,181 @@ body.has-vip5-honor-banner .main-content {
     }
 }
 
-/* === SUPERDESIGN M1 ENHANCEMENT: 7-COLOR FLOWING TEXT & ACTIVE SERVICE GLOW === */
-@keyframes ncRainbowTextFlow {
-    0% {
-        background-position: 0% 50%;
-    }
-    100% {
-        background-position: 300% 50%;
-    }
-}
-
-@keyframes ncRainbowFloatFlow {
-    0% {
-        background-position: 0% 50%;
-        transform: translate3d(0, 0, 0);
-    }
-    50% {
-        background-position: 150% 50%;
-        transform: translate3d(0, -4px, 0);
-    }
-    100% {
-        background-position: 300% 50%;
-        transform: translate3d(0, 0, 0);
-    }
-}
-
-@keyframes ncActiveCardPulse {
-    0%, 100% {
-        box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55), 0 0 22px rgba(16, 185, 129, 0.26), 0 0 38px rgba(245, 217, 150, 0.22), inset 0 0 18px rgba(245, 217, 150, 0.08);
-        border-color: rgba(245, 217, 150, 0.78);
-    }
-    50% {
-        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.62), 0 0 32px rgba(0, 242, 254, 0.36), 0 0 52px rgba(245, 217, 150, 0.38), inset 0 0 24px rgba(16, 185, 129, 0.14);
-        border-color: #70dce5;
-    }
+/* === PRO HOYOPLAY TYPOGRAPHY, SURFACE HIERARCHY & GPU MOTION === */
+@keyframes ncGpuGlowPulse {
+    0%, 100% { opacity: 0.16; }
+    50% { opacity: 0.72; }
 }
 
 @keyframes ncLiveDotPulse {
-    0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 0 8px #34d399, 0 0 16px #10b981;
-    }
-    50% {
-        transform: scale(1.3);
-        box-shadow: 0 0 14px #6ee7b7, 0 0 24px #10b981;
-    }
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.28); opacity: 0.65; }
 }
 
-/* Continuous 7-Color Flowing Rainbow Text Animation */
-.section-title,
-.section-title .title-highlight,
+@keyframes ncLiveDotBlink {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.25); opacity: 0.55; }
+}
+
+/* Global Vietnamese Typography Overrides */
+.lp-announcement-tag,
+.lp-announcement-text,
+.lp-announcement-link {
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+
+.lp-announcement-tag {
+    color: #f5d996;
+    background: rgba(226, 192, 125, 0.12);
+    border-color: rgba(226, 192, 125, 0.32);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.nav-links a,
+.nav-dropdown-toggle,
+.lp-eco-btn,
+.lp-header-cta {
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif !important;
+    text-transform: none !important;
+    letter-spacing: -0.005em !important;
+}
+
+.nav-links a,
+.nav-dropdown-toggle {
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+    color: #dbe4f0 !important;
+}
+
+.nav-links a:hover,
+.nav-dropdown-toggle:hover {
+    color: #ffffff !important;
+}
+
+.nav-links a::after {
+    height: 2px;
+    background: linear-gradient(90deg, #70dce5, #e2c07d);
+    box-shadow: none;
+}
+
+.custom-footer .footer-heading,
+.custom-footer .contact-label,
+.custom-footer .contact-value,
+.custom-footer .footer-trust-pill,
+.custom-footer .footer-bottom div {
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif !important;
+    text-transform: none !important;
+}
+
+.custom-footer .contact-value {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0 !important;
+}
+
+/* Section Headers & Kicker */
+.nc-sd1-kicker {
+    display: inline-block;
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #70dce5;
+    margin-bottom: 4px;
+}
+
 .nc-sd1-sec-heading,
-.nc-sd1-sec-heading span {
-    background: linear-gradient(
-        90deg,
-        #ff4d6d 0%,
-        #ff9e00 14%,
-        #ffee32 28%,
-        #2ec4b6 42%,
-        #00f2fe 57%,
-        #a855f7 71%,
-        #f72585 85%,
-        #ff4d6d 100%
-    ) !important;
-    background-size: 300% 100% !important;
+#services .section-title {
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.022em !important;
+    line-height: 1.22 !important;
+    text-transform: none !important;
+    background: none !important;
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55) !important;
+    filter: none !important;
+    animation: none !important;
+}
+
+.nc-sd1-sec-heading span,
+#services .section-title .title-highlight {
+    background: linear-gradient(120deg, #f8e3ad 0%, #e0b86b 100%) !important;
     -webkit-background-clip: text !important;
     background-clip: text !important;
     color: transparent !important;
     -webkit-text-fill-color: transparent !important;
     text-shadow: none !important;
-    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 14px rgba(0, 242, 254, 0.25)) !important;
-    animation: ncRainbowFloatFlow 6s linear infinite !important;
+    filter: none !important;
+    animation: none !important;
 }
 
-.nc-sd1-store-title,
-.nc-sd1-spotlight-body h3,
-.nc-sd1-spotlight-price,
-.nc-sd1-action-text strong,
-.trust-badge-title,
-#services .bento-game-card:not(.is-maintenance) h3 {
-    background: linear-gradient(
-        90deg,
-        #ff5d8f 0%,
-        #ffb703 16%,
-        #fde047 32%,
-        #34d399 48%,
-        #38bdf8 64%,
-        #c084fc 80%,
-        #ff5d8f 100%
-    ) !important;
-    background-size: 300% 100% !important;
-    -webkit-background-clip: text !important;
-    background-clip: text !important;
-    color: transparent !important;
-    -webkit-text-fill-color: transparent !important;
+/* Store Hub Card Typography */
+.nc-sd1-store-title {
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif !important;
+    font-size: 1.32rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+    text-transform: none !important;
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+    background: none !important;
     text-shadow: none !important;
-    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.55));
-    animation: ncRainbowTextFlow 5s linear infinite !important;
+    filter: none !important;
+    animation: none !important;
 }
 
-/* Make Active / Operating Services Pop Out Distinctly */
+.nc-sd1-hub-desc {
+    color: #cbd5e1 !important;
+    font-size: 0.85rem !important;
+    line-height: 1.55 !important;
+}
+
+.nc-sd1-status-pill {
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    letter-spacing: 0;
+}
+
+.nc-sd1-status-dot {
+    animation: ncLiveDotPulse 2s ease-in-out infinite;
+}
+
+.nc-sd1-action-text strong {
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #f8fafc;
+    background: none;
+    -webkit-text-fill-color: #f8fafc;
+    text-shadow: none;
+    animation: none;
+}
+
+.nc-sd1-action-btn.primary {
+    border: 1.5px solid rgba(245, 217, 150, 0.58) !important;
+    box-shadow: 0 0 18px rgba(226, 192, 125, 0.16) !important;
+}
+
+.nc-sd1-action-btn.primary .nc-sd1-action-text strong {
+    color: #f8e3ad;
+    -webkit-text-fill-color: #f8e3ad;
+}
+
+.nc-sd1-action-text small {
+    font-variant-numeric: tabular-nums;
+    color: #94a3b8;
+}
+
+/* Active Spotlight Cards */
 .nc-sd1-spotlight-card {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, rgba(22, 34, 58, 0.96) 0%, rgba(15, 23, 42, 0.96) 100%) !important;
-    border: 2px solid rgba(245, 217, 150, 0.8) !important;
-    animation: ncActiveCardPulse 4s ease-in-out infinite;
+    background: linear-gradient(145deg, rgba(19, 25, 42, 0.96) 0%, rgba(12, 16, 29, 0.97) 100%) !important;
+    border: 1px solid rgba(226, 192, 125, 0.42) !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5) !important;
 }
 
 .nc-sd1-spotlight-card::before {
@@ -7130,37 +4794,95 @@ body.has-vip5-honor-banner .main-content {
     top: 0;
     left: 0;
     right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #ff4d6d, #ff9e00, #ffee32, #34d399, #00f2fe, #a855f7, #ff4d6d);
-    background-size: 300% 100%;
-    animation: ncRainbowTextFlow 4s linear infinite;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(112, 220, 229, 0.85) 0%, rgba(226, 192, 125, 0.9) 52%, transparent 100%);
+    animation: none;
+}
+
+.nc-sd1-spotlight-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    border: 1px solid rgba(226, 192, 125, 0.55);
+    box-shadow: 0 0 26px rgba(226, 192, 125, 0.16);
+    opacity: 0.16;
+    will-change: opacity;
+    animation: ncGpuGlowPulse 4.5s ease-in-out infinite;
 }
 
 .nc-sd1-spotlight-thumb {
-    border: 2px solid rgba(245, 217, 150, 0.7) !important;
-    box-shadow: 0 0 20px rgba(245, 217, 150, 0.25) !important;
+    border: 1px solid rgba(226, 192, 125, 0.45) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45) !important;
 }
 
 .nc-sd1-spotlight-badge {
-    background: linear-gradient(90deg, rgba(16, 185, 129, 0.26), rgba(6, 182, 212, 0.22)) !important;
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    font-size: 0.73rem;
+    font-weight: 600 !important;
+    letter-spacing: 0;
+    text-transform: none;
     color: #6ee7b7 !important;
-    border: 1px solid rgba(52, 211, 153, 0.65) !important;
-    box-shadow: 0 0 16px rgba(16, 185, 129, 0.35) !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.4px;
+    background: rgba(16, 185, 129, 0.14) !important;
+    border: 1px solid rgba(52, 211, 153, 0.35) !important;
+    box-shadow: none !important;
 }
 
-.nc-sd1-status-dot {
-    animation: ncLiveDotPulse 2s ease-in-out infinite;
+.nc-sd1-spotlight-body h3 {
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    font-size: 1.22rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-transform: none !important;
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+    background: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    animation: none !important;
 }
 
-/* Active cards inside Category Grids vs Dimmed Maintenance Cards */
+.nc-sd1-spotlight-body p {
+    color: #cbd5e1;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.nc-sd1-spotlight-price {
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #f5d996 !important;
+    -webkit-text-fill-color: #f5d996 !important;
+    background: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    animation: none !important;
+}
+
+/* Active vs Muted Maintenance Bento Cards */
+#services .bento-game-card h3 {
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif !important;
+    font-size: 0.92rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+    text-transform: none !important;
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+    background: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    animation: none !important;
+}
+
 #services .bento-game-card:not(.is-maintenance) {
     position: relative !important;
     overflow: hidden !important;
-    border: 2px solid rgba(52, 211, 153, 0.75) !important;
-    background: linear-gradient(135deg, rgba(20, 38, 56, 0.96), rgba(16, 24, 42, 0.96)) !important;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 24px rgba(16, 185, 129, 0.32) !important;
+    border: 1px solid rgba(226, 192, 125, 0.48) !important;
+    background: linear-gradient(135deg, rgba(22, 29, 48, 0.96), rgba(14, 19, 34, 0.96)) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(226, 192, 125, 0.14) !important;
     transform: translateY(-2px);
 }
 
@@ -7170,32 +4892,51 @@ body.has-vip5-honor-banner .main-content {
     top: 0;
     left: 0;
     right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #ff4d6d, #ff9e00, #ffee32, #34d399, #00f2fe, #a855f7, #ff4d6d);
-    background-size: 300% 100%;
-    animation: ncRainbowTextFlow 4s linear infinite;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(112, 220, 229, 0.85) 0%, rgba(226, 192, 125, 0.9) 52%, transparent 100%);
+    animation: none;
 }
 
 #services .bento-game-card:not(.is-maintenance) .card-thumb-wrap {
-    border: 1.5px solid rgba(52, 211, 153, 0.65) !important;
-    box-shadow: 0 0 14px rgba(16, 185, 129, 0.3) !important;
+    border: 1px solid rgba(226, 192, 125, 0.45) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+}
+
+#services .bento-game-card:not(.is-maintenance) .card-price-anchor {
+    color: #f5d996 !important;
+    background: rgba(226, 192, 125, 0.12) !important;
+    border: 1px solid rgba(226, 192, 125, 0.28) !important;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600 !important;
+    text-shadow: none !important;
 }
 
 #services .bento-game-card.is-maintenance {
-    opacity: 0.58 !important;
-    border-color: rgba(255, 255, 255, 0.06) !important;
-    background: rgba(13, 16, 26, 0.68) !important;
+    opacity: 0.62 !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(12, 15, 25, 0.88) !important;
 }
 
 #services .bento-game-card.is-maintenance:hover {
-    opacity: 0.85 !important;
+    opacity: 0.86 !important;
 }
 
-.nc-sd1-action-btn.primary {
-    border: 1.5px solid rgba(245, 217, 150, 0.7) !important;
-    box-shadow: 0 0 20px rgba(226, 192, 125, 0.22) !important;
+#services .bento-game-card.is-maintenance h3 {
+    color: #cbd5e1 !important;
+    -webkit-text-fill-color: #cbd5e1 !important;
+    font-weight: 600 !important;
 }
 
+#services .bento-game-card.is-maintenance .card-price-anchor.maint {
+    color: #94a3b8 !important;
+    background: rgba(148, 163, 184, 0.09) !important;
+    border: 1px solid rgba(148, 163, 184, 0.16) !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    font-weight: 500 !important;
+}
 
 /* === NAMCUMZ LIVE ORDERS MARQUEE & AI QUICK CHIPS === */
 .nc-live-orders-bar {
@@ -7206,37 +4947,12 @@ body.has-vip5-honor-banner .main-content {
     padding: 10px 14px;
     margin-top: 4px;
     border-radius: 18px;
-    background: linear-gradient(135deg, rgba(13, 16, 28, 0.94) 0%, rgba(20, 24, 42, 0.92) 100%);
-    border: 1px solid rgba(232, 196, 118, 0.32);
-    box-shadow:
-        0 14px 34px rgba(0, 0, 0, 0.48),
-        0 0 24px rgba(232, 196, 118, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    background: rgba(12, 16, 28, 0.92);
+    border: 1px solid rgba(226, 192, 125, 0.24);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     overflow: hidden;
-}
-
-.nc-live-orders-bar::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(
-        90deg,
-        rgba(232, 196, 118, 0.55),
-        rgba(56, 189, 248, 0.45),
-        rgba(168, 85, 247, 0.45),
-        rgba(244, 63, 94, 0.45),
-        rgba(232, 196, 118, 0.55)
-    );
-    background-size: 300% 100%;
-    animation: ncRainbowTextFlow 8s linear infinite;
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
 }
 
 .nc-lo-badge {
@@ -7246,51 +4962,38 @@ body.has-vip5-honor-banner .main-content {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 9px 16px;
+    padding: 8px 14px;
     border-radius: 12px;
-    background: linear-gradient(135deg, rgba(42, 27, 62, 0.95) 0%, rgba(25, 18, 44, 0.95) 100%);
-    border: 1px solid rgba(232, 196, 118, 0.55);
-    box-shadow: 0 0 18px rgba(232, 196, 118, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    background: rgba(226, 192, 125, 0.12);
+    border: 1px solid rgba(226, 192, 125, 0.32);
+    box-shadow: none;
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
     font-size: 0.78rem;
-    font-weight: 900;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #f5d996;
 }
 
 .nc-lo-badge i {
-    color: #38bdf8;
-    filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.7));
+    color: #f5d996;
+    filter: none;
 }
 
 .nc-lo-badge > span:last-child {
-    background: linear-gradient(
-        90deg,
-        #ffe299 0%,
-        #5eead4 25%,
-        #38bdf8 50%,
-        #f472b6 75%,
-        #ffe299 100%
-    );
-    background-size: 250% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: ncRainbowTextFlow 5s linear infinite;
+    color: #f5d996;
+    background: none;
+    -webkit-text-fill-color: #f5d996;
+    animation: none;
 }
 
 .nc-lo-live-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #f43f5e;
-    box-shadow: 0 0 10px #f43f5e, 0 0 18px rgba(244, 63, 94, 0.8);
-    animation: ncLiveDotBlink 1.4s ease-in-out infinite;
-}
-
-@keyframes ncLiveDotBlink {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.28); opacity: 0.55; }
+    background: #34d399;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+    animation: ncLiveDotBlink 1.6s ease-in-out infinite;
 }
 
 .nc-lo-viewport {
@@ -7329,8 +5032,8 @@ body.has-vip5-honor-banner .main-content {
 }
 
 .nc-lo-card:hover {
-    background: rgba(232, 196, 118, 0.09);
-    border-color: rgba(232, 196, 118, 0.45);
+    background: rgba(226, 192, 125, 0.09);
+    border-color: rgba(226, 192, 125, 0.42);
     transform: translateY(-1px);
 }
 
@@ -7341,21 +5044,21 @@ body.has-vip5-honor-banner .main-content {
     padding: 4px 9px;
     border-radius: 8px;
     background: rgba(16, 24, 40, 0.85);
-    border: 1px solid rgba(56, 189, 248, 0.28);
+    border: 1px solid rgba(112, 220, 229, 0.26);
     color: #f8fafc;
     font-size: 0.78rem;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .nc-lo-user i {
-    color: #38bdf8;
+    color: #70dce5;
     font-size: 0.74rem;
 }
 
 .nc-lo-verb {
     color: #94a3b8;
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .nc-lo-service {
@@ -7363,18 +5066,17 @@ body.has-vip5-honor-banner .main-content {
     align-items: center;
     gap: 6px;
     color: #f8fafc;
-    font-size: 0.82rem;
-    font-weight: 700;
+    font-size: 0.81rem;
+    font-weight: 600;
 }
 
 .nc-lo-service i {
-    color: #38bdf8;
-    filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.45));
+    color: #70dce5;
 }
 
 .nc-lo-service strong {
-    color: #fde68a;
-    font-weight: 800;
+    color: #70dce5;
+    font-weight: 700;
 }
 
 .nc-lo-price {
@@ -7383,17 +5085,17 @@ body.has-vip5-honor-banner .main-content {
     gap: 5px;
     padding: 4px 10px;
     border-radius: 8px;
-    background: linear-gradient(135deg, rgba(244, 63, 94, 0.18), rgba(232, 196, 118, 0.2));
-    border: 1px solid rgba(244, 114, 182, 0.55);
-    box-shadow: 0 0 12px rgba(244, 63, 94, 0.2);
-    color: #fff;
-    font-size: 0.8rem;
-    font-weight: 900;
-    letter-spacing: 0.02em;
+    background: rgba(226, 192, 125, 0.12);
+    border: 1px solid rgba(226, 192, 125, 0.28);
+    box-shadow: none;
+    color: #f6dfa4;
+    font-size: 0.79rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
 }
 
 .nc-lo-price i {
-    color: #fbbf24;
+    color: #f5d996;
 }
 
 .nc-lo-time {
@@ -7405,13 +5107,12 @@ body.has-vip5-honor-banner .main-content {
     background: rgba(255, 255, 255, 0.05);
     color: #94a3b8;
     font-size: 0.73rem;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .nc-lo-star {
-    color: #38bdf8;
-    font-size: 0.78rem;
-    opacity: 0.75;
+    color: rgba(226, 192, 125, 0.55);
+    font-size: 0.74rem;
     margin: 0 2px;
 }
 
@@ -7431,7 +5132,7 @@ body.has-vip5-honor-banner .main-content {
     border-radius: 999px;
     padding: 5px 10px;
     font-size: 0.74rem;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
 }
@@ -7450,6 +5151,34 @@ body.has-vip5-honor-banner .main-content {
     }
     .nc-lo-badge {
         padding: 7px 11px;
-        font-size: 0.7rem;
+        font-size: 0.72rem;
+    }
+}
+
+/* === ECO MODE & REDUCED MOTION FINAL OVERRIDES (ZERO ANIMATION LEAK) === */
+body.perf-eco-mode .nc-sd1-spotlight-card::after,
+body.perf-eco-mode .nc-lo-live-dot,
+body.perf-eco-mode .nc-lo-track,
+body.perf-eco-mode .nc-sd1-status-dot,
+body.perf-eco-mode .cyber-ambient-bg::before,
+body.perf-eco-mode .cyber-ambient-bg::after {
+    animation: none !important;
+}
+body.perf-eco-mode .nc-live-orders-bar,
+body.perf-eco-mode .leaderboard-sidebar.nc-sd1-hub-card,
+body.perf-eco-mode .slider-dots,
+body.perf-eco-mode #namcumz-support-tooltip,
+body.perf-eco-mode .bento-game-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    .nc-sd1-spotlight-card::after,
+    .nc-lo-live-dot,
+    .nc-lo-track,
+    .nc-sd1-status-dot,
+    .cyber-ambient-bg::before,
+    .cyber-ambient-bg::after {
+        animation: none !important;
     }
 }
