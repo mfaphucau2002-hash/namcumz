@@ -162,6 +162,8 @@
         .btn-delete { background: var(--status-tam-dung); color: #fff; border: none; cursor: pointer; }
         .btn-cred { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); cursor: pointer; font-weight: 600; }
         .btn-pay { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); cursor: pointer; font-weight: 600; }
+        .btn-complete { background: rgba(16, 185, 129, 0.22); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.55); cursor: pointer; font-weight: 700; }
+        .btn-complete:hover { background: rgba(16, 185, 129, 0.34); }
         .btn-view { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); cursor: pointer; font-weight: 600; }
         .admin-toolbar {
             display: flex;
@@ -470,7 +472,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
     <script src="assets/js/runtime-config.js"></script>
     <script src="assets/js/order-api.js"></script>
-    <script src="assets/js/app.js?v=20261005-request13"></script>
+    <script src="assets/js/app.js?v=20261205-admincomplete1"></script>
     <script>
         // Tab switching logic
         function switchTab(tabId, el) {
@@ -673,14 +675,18 @@
                         && order.status === 'cho_xu_ly'
                         && order.quote_accepted
                         && Number(order.price || 0) > Number(order.paid_amount || 0);
+                    const canComplete = kind !== 'deposit' && !order.cancelled && order.status !== 'hoan_thanh';
                     const canCancel = !order.cancelled && (!['staging', 'production'].includes(window.NAMCUMZ_CONFIG?.environment) || (Number(order.paid_amount || 0) === 0 && order.status === 'cho_xu_ly'));
 
                     const actionsHtml = [
-                        kind === 'topup'
+                        kind === 'topup' && !order.cancelled && order.status !== 'hoan_thanh'
                             ? `<button class="btn-sm btn-cred" onclick="viewAdminCredentials('${esc(order.id)}')" title="Xem thông tin tài khoản nạp"><i class="fa-solid fa-key"></i> Xem TK</button>`
                             : '',
                         canRecordPayment
                             ? `<button class="btn-sm btn-pay" onclick="adminRecordPayment('${esc(order.id)}')" title="Xác nhận thu tiền"><i class="fa-solid fa-money-bill-wave"></i> Thu tiền</button>`
+                            : '',
+                        canComplete
+                            ? `<button class="btn-sm btn-complete" onclick="adminCompleteOrder('${esc(order.id)}')" title="Đánh dấu đơn đã hoàn thành"><i class="fa-solid fa-circle-check"></i> Hoàn thành</button>`
                             : '',
                         `<a class="btn-sm btn-view" href="/dashboard.html?order=${encodeURIComponent(order.id)}" target="_blank" rel="noopener" title="Mở chi tiết & Chat"><i class="fa-solid fa-up-right-from-square"></i> Chi tiết</a>`,
                         !['staging', 'production'].includes(window.NAMCUMZ_CONFIG?.environment)
@@ -1086,6 +1092,61 @@
                     loadAdminTable();
                 } catch (err) {
                     alert('Lỗi ghi nhận thanh toán: ' + (err.message || err));
+                }
+            };
+
+            // Mark topup/boost order completed directly (excludes deposit orders which settle via bank webhook)
+            window.adminCompleteOrder = async (orderId) => {
+                const order = adminOrdersMap.get(orderId);
+                if (!order) {
+                    await window.showOrderDialog({ title: 'Không tìm thấy đơn', message: 'Tải lại danh sách đơn rồi thử lại.', tone: 'warning' });
+                    return;
+                }
+                const kind = resolveOrderKind(order);
+                if (kind === 'deposit') {
+                    await window.showOrderDialog({ title: 'Không hỗ trợ thao tác này', message: 'Đơn nạp ví chỉ được hoàn thành tự động qua đối soát VietQR/SePay.', tone: 'warning' });
+                    return;
+                }
+                if (order.cancelled || order.status === 'hoan_thanh') {
+                    await window.showOrderDialog({ title: 'Đơn đã kết thúc', message: 'Đơn này đã hoàn thành hoặc đã bị hủy trước đó.', tone: 'info' });
+                    return;
+                }
+                const isPaid = String(order.payment_status || 'PENDING').toUpperCase() === 'PAID'
+                    || (Number(order.price) > 0 && Number(order.paid_amount) >= Number(order.price));
+                let msg = 'Xác nhận hoàn thành đơn ' + (order.order_code || order.id) + '?';
+                if (!isPaid) msg = 'Cảnh báo: đơn này chưa ghi nhận Đã TT trên hệ thống. ' + msg;
+                if (kind === 'topup') msg += ' Sau khi hoàn thành, hệ thống sẽ tự động khóa thông tin TK/MK của đơn này.';
+
+                const reason = await window.showOrderDialog({
+                    variant: 'prompt',
+                    title: 'Hoàn thành đơn hàng',
+                    message: msg,
+                    confirmText: 'Xác nhận hoàn thành',
+                    tone: isPaid ? 'success' : 'warning',
+                    fields: [{
+                        name: 'reason',
+                        label: 'Ghi chú kết quả (tùy chọn)',
+                        type: 'textarea',
+                        required: false,
+                        placeholder: kind === 'topup' ? 'Ví dụ: Đã nạp xong Thẻ Tháng' : 'Ví dụ: Đã hoàn thành yêu cầu cày thuê'
+                    }]
+                });
+                if (reason === null) return;
+
+                const actorId = window.currentUser?.id || localStorage.getItem('userId');
+                try {
+                    await window.OrderAPI.action(supabaseClient, actorId, order, 'complete', {
+                        reason: String(reason).trim()
+                    });
+                    if (typeof window.showOrderToast === 'function') window.showOrderToast('Đã đánh dấu đơn hoàn thành.');
+                    await loadAdminTable();
+                } catch (err) {
+                    await window.showOrderDialog({
+                        title: 'Không thể hoàn thành đơn',
+                        message: err.message || 'Hệ thống chưa thể lưu thay đổi.',
+                        tone: 'danger'
+                    });
+                    await loadAdminTable();
                 }
             };
 

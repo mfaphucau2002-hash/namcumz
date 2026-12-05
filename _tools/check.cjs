@@ -199,6 +199,10 @@ check('admin panel exposes topup credentials viewer, payment recording, CSV expo
  assert.ok(admin.includes("tabId === 'tickets'") && admin.includes('window.loadTicketsTable()'), 'tickets tab must safely call loadTicketsTable');
  assert.ok(admin.includes('data-respond-ticket="${esc(t.id)}"') && !admin.includes("openRespondModal('${esc(t.id)}', '${esc(t.response"), 'ticket response must never enter inline onclick JS');
  assert.ok(!admin.includes('Next.js Dashboard'), 'admin panel must not point to outdated Next.js Dashboard text');
+ assert.ok(admin.includes("adminCompleteOrder('${esc(order.id)}')"), 'admin table must render Hoan thanh button');
+ assert.ok(admin.includes('window.adminCompleteOrder =') && admin.includes("order, 'complete'"), 'admin panel must implement adminCompleteOrder via OrderAPI.action complete');
+ assert.ok(fs.existsSync(path.join(root, '_db/production_015_admin_complete_order.sql')), 'production_015_admin_complete_order.sql must exist');
+ assert.ok(fs.existsSync(path.join(root, '_db/production_015_verify.sql')), 'production_015_verify.sql must exist');
 });
 check('CSP removes unpkg, allows Turnstile, uses local Supabase fallback, and restricts ACAO',()=>{
  const vercel=fs.readFileSync(path.join(root,'vercel.json'),'utf8');

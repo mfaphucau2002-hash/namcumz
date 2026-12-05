@@ -146,5 +146,30 @@ test('PostgreSQL workflow, role isolation, retry and stale-version regression',a
  await as('admin',()=>rpc('respond_ticket',{p_id:ticket.id,p_status:'resolved',p_response:'Resolved in test'}));
  await assert.rejects(as('alice',()=>rpc('auth_username_email',{p_username:'alice',p_bucket:'0'.repeat(64)})));
  });
+ await t.test('admin/super_admin can directly complete topup and boost orders, rejects deposit, duplicate complete, and unauthorized actors',async()=>{
+  const pkg=(await db.query("SELECT id FROM public.packages WHERE game='Genshin Impact' AND active LIMIT 1")).rows[0];
+  let topupOrder=(await as('alice',()=>rpc('create_topup_order',{
+   p_request:crypto.randomUUID(),p_package:pkg.id,p_server:'Asia',p_login_method:'Hoyoverse',
+   p_account:'topup_complete_acc',p_password:'SecretPassword123',p_phone:'0987654321',p_notes:''
+  })))[0];
+  await assert.rejects(as('alice',()=>rpc('order_action',{p_order:topupOrder.id,p_version:topupOrder.version,p_action:'complete',p_data:'{}',p_request:crypto.randomUUID()})));
+  await assert.rejects(as('booster',()=>rpc('order_action',{p_order:topupOrder.id,p_version:topupOrder.version,p_action:'complete',p_data:'{}',p_request:crypto.randomUUID()})));
+  topupOrder=(await as('admin',()=>rpc('order_action',{p_order:topupOrder.id,p_version:topupOrder.version,p_action:'complete',p_data:JSON.stringify({reason:'Đã nạp xong Thẻ Tháng'}),p_request:crypto.randomUUID()})))[0];
+  assert.equal(topupOrder.status,'hoan_thanh');
+  assert.equal(topupOrder.progress,100);
+  assert.equal(topupOrder.result_note,'Đã nạp xong Thẻ Tháng');
+  await assert.rejects(as('admin',()=>rpc('order_action',{p_order:topupOrder.id,p_version:topupOrder.version,p_action:'complete',p_data:'{}',p_request:crypto.randomUUID()})));
+
+  let boostOrder=(await as('alice',()=>rpc('create_order',{p_request:crypto.randomUUID(),p_content:'[Asia] [Thám hiểm (Map)] Rush Fontaine',p_server:'Asia'})))[0];
+  boostOrder=(await as('superadmin',()=>rpc('order_action',{p_order:boostOrder.id,p_version:boostOrder.version,p_action:'complete',p_data:'{}',p_request:crypto.randomUUID()})))[0];
+  assert.equal(boostOrder.status,'hoan_thanh');
+  assert.equal(boostOrder.progress,100);
+  assert.equal(boostOrder.result_note,'Admin xác nhận hoàn thành');
+
+  const depOrder=(await as('alice',()=>rpc('create_order',{p_request:crypto.randomUUID(),p_content:'Nạp ví test',p_server:'Asia'})))[0];
+  await db.exec("ALTER TABLE public.orders DROP CONSTRAINT IF EXISTS orders_kind_check; ALTER TABLE public.orders ADD CONSTRAINT orders_kind_check CHECK (kind IN ('boost','topup','deposit'));");
+  await db.query("UPDATE public.orders SET kind='deposit' WHERE id=$1",[depOrder.id]);
+  await assert.rejects(as('admin',()=>rpc('order_action',{p_order:depOrder.id,p_version:depOrder.version,p_action:'complete',p_data:'{}',p_request:crypto.randomUUID()})));
+ });
  } finally {await db.close();}
 });

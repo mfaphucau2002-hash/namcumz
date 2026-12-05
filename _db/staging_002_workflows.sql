@@ -182,9 +182,18 @@ BEGIN
  IF (NOT admin_ok AND o.booster_id IS DISTINCT FROM uid) OR o.status<>'dang_cay' OR why='' THEN RAISE EXCEPTION 'Không thể gửi nghiệm thu'; END IF;
  o.status:='cho_nghiem_thu'; o.result_note:=left(why,5000);
  WHEN 'complete' THEN
- IF o.user_id<>uid OR o.status<>'cho_nghiem_thu' THEN RAISE EXCEPTION 'Chỉ chủ đơn được nghiệm thu kết quả'; END IF;
+ IF o.kind='deposit' THEN RAISE EXCEPTION 'Đơn nạp ví chỉ được hoàn thành tự động qua đối soát ngân hàng'; END IF;
+ IF o.status='hoan_thanh' THEN RAISE EXCEPTION 'Đơn hàng đã hoàn thành trước đó'; END IF;
+ IF admin_ok THEN
+  IF o.status NOT IN ('cho_xu_ly','dang_cay','cho_nghiem_thu','tam_dung') THEN RAISE EXCEPTION 'Không thể hoàn thành đơn ở trạng thái hiện tại'; END IF;
+  IF why<>'' THEN o.result_note:=left(why,5000);
+  ELSIF coalesce(trim(o.result_note),'')='' THEN o.result_note:='Admin xác nhận hoàn thành';
+  END IF;
+ ELSE
+  IF o.user_id<>uid OR o.status<>'cho_nghiem_thu' THEN RAISE EXCEPTION 'Chỉ chủ đơn được nghiệm thu kết quả'; END IF;
+ END IF;
  o.status:='hoan_thanh'; o.progress:=100;
- UPDATE public.user_roles SET orders_completed=orders_completed+1 WHERE id=o.booster_id;
+ IF o.booster_id IS NOT NULL THEN UPDATE public.user_roles SET orders_completed=orders_completed+1 WHERE id=o.booster_id; END IF;
  WHEN 'rework' THEN
  IF o.user_id<>uid OR o.status<>'cho_nghiem_thu' OR why='' THEN RAISE EXCEPTION 'Không thể yêu cầu làm lại'; END IF;
  o.status:='dang_cay';

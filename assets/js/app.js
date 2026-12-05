@@ -395,14 +395,33 @@ window.runOrderAction = async function(id, action, suppliedData) {
             if (!reason) return false;
             data.reason = reason.trim();
         }
-        const confirmations = {
-            approve_quote:{title:'Chấp thuận báo giá',message:'Xác nhận giá ' + Number(order.price).toLocaleString('vi-VN') + ' đ cho ' + orderCode + '?',confirmText:'Chấp thuận'},
-            complete:{title:'Nghiệm thu đơn hàng',message:'Xác nhận bạn đã kiểm tra và đồng ý với kết quả của ' + orderCode + '?',confirmText:'Nghiệm thu',tone:'success'},
-            claim:{title:'Nhận thực hiện đơn',message:'Bạn xác nhận nhận và chịu trách nhiệm thực hiện ' + orderCode + '?',confirmText:'Nhận đơn',tone:'success'}
-        };
-        if (confirmations[action]) {
-            const accepted = await window.showOrderDialog({...confirmations[action],variant:'confirm'});
-            if (!accepted) return false;
+        const isAdminActor = ['admin', 'super_admin'].includes(verifiedRole);
+        if (action === 'complete' && isAdminActor) {
+            const isPaid = String(order.payment_status || '').toUpperCase() === 'PAID'
+                || (Number(order.price) > 0 && Number(order.paid_amount) >= Number(order.price));
+            let msg = 'Xác nhận hoàn thành đơn ' + orderCode + '?';
+            if (!isPaid) msg = 'Cảnh báo: đơn này chưa ghi nhận thanh toán đủ. ' + msg;
+            if (order.kind === 'topup') msg += ' Sau khi hoàn thành, hệ thống sẽ tự động khóa thông tin TK/MK.';
+            const reason = await window.showOrderDialog({
+                variant: 'prompt',
+                title: 'Hoàn thành đơn hàng',
+                message: msg,
+                confirmText: 'Xác nhận hoàn thành',
+                tone: isPaid ? 'success' : 'warning',
+                fields: [{ name: 'reason', label: 'Ghi chú kết quả (tùy chọn)', type: 'textarea', required: false, placeholder: 'Ví dụ: Đã nạp xong / Đã hoàn thành' }]
+            });
+            if (reason === null) return false;
+            data.reason = String(reason).trim();
+        } else {
+            const confirmations = {
+                approve_quote:{title:'Chấp thuận báo giá',message:'Xác nhận giá ' + Number(order.price).toLocaleString('vi-VN') + ' đ cho ' + orderCode + '?',confirmText:'Chấp thuận'},
+                complete:{title:'Nghiệm thu đơn hàng',message:'Xác nhận bạn đã kiểm tra và đồng ý với kết quả của ' + orderCode + '?',confirmText:'Nghiệm thu',tone:'success'},
+                claim:{title:'Nhận thực hiện đơn',message:'Bạn xác nhận nhận và chịu trách nhiệm thực hiện ' + orderCode + '?',confirmText:'Nhận đơn',tone:'success'}
+            };
+            if (confirmations[action]) {
+                const accepted = await window.showOrderDialog({...confirmations[action],variant:'confirm'});
+                if (!accepted) return false;
+            }
         }
     }
     busyOrders.add(id);
@@ -412,7 +431,7 @@ window.runOrderAction = async function(id, action, suppliedData) {
         if (currentUser?.id !== actor) return false;
         if (currentUser?.id) allOrders = allOrders.map(o => o.id === id ? updated : o);
         await window.fetchOrders();
-        const messages = {claim:'Đã nhận đơn. Đơn được chuyển sang Đang cày.',cancel:'Đơn đã được hủy và chuyển khỏi danh sách đơn đang hoạt động.',complete:'Đã nghiệm thu đơn hàng.',submit:'Đã gửi kết quả để khách nghiệm thu.',progress:'Đã cập nhật tiến độ đơn hàng.',quote:'Đã gửi báo giá.',payment:'Đã ghi nhận thanh toán.',pause:'Đã tạm dừng đơn.',resume:'Đã tiếp tục đơn.',rework:'Đã gửi yêu cầu làm lại.'};
+        const messages = {claim:'Đã nhận đơn. Đơn được chuyển sang Đang cày.',cancel:'Đơn đã được hủy và chuyển khỏi danh sách đơn đang hoạt động.',complete:(['admin','super_admin'].includes(verifiedRole)?'Đã đánh dấu đơn hoàn thành.':'Đã nghiệm thu đơn hàng.'),submit:'Đã gửi kết quả để khách nghiệm thu.',progress:'Đã cập nhật tiến độ đơn hàng.',quote:'Đã gửi báo giá.',payment:'Đã ghi nhận thanh toán.',pause:'Đã tạm dừng đơn.',resume:'Đã tiếp tục đơn.',rework:'Đã gửi yêu cầu làm lại.'};
         window.showOrderToast(messages[action] || 'Đã cập nhật đơn hàng.');
         return true;
     } catch (error) {
@@ -757,7 +776,8 @@ window.renderOrders = function(ordersToRender, containerId) {
                     actions += button('progress','Cập nhật tiến độ') + button('submit','Gửi nghiệm thu') + button('pause','Tạm dừng');
                 }
                 if (isAdmin && order.status === 'tam_dung') actions += button('resume','Tiếp tục');
-                if (isOwner && order.status === 'cho_nghiem_thu') actions += button('complete','Nghiệm thu') + button('rework','Yêu cầu làm lại');
+                if (isAdmin && order.kind !== 'deposit' && order.status !== 'hoan_thanh') actions += button('complete','Hoàn thành');
+                if (isOwner && order.status === 'cho_nghiem_thu') actions += (isAdmin ? '' : button('complete','Nghiệm thu')) + button('rework','Yêu cầu làm lại');
                 if (isOwner && order.status === 'hoan_thanh' && !order.rating) actions += '<button class="btn" onclick="window.openRatingModal(&quot;' + escapeHtml(order.id) + '&quot;)">Đánh giá</button>';
             }
             const summary = canViewPrivate ? '<div class="oc-settlement"><span>Đã thu: ' + Number(order.paid_amount || 0).toLocaleString('vi-VN') + ' đ</span><span>Cần thu trước khi giao: ' + Number(order.required_amount || 0).toLocaleString('vi-VN') + ' đ</span></div>' + (order.result_note ? '<p class="oc-result">' + escapeHtml(order.result_note) + '</p>' : '') : '';
