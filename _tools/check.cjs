@@ -176,6 +176,9 @@ check('profile.js has clean formatting and no duplicate order filter assignment'
  const filterMatches=profileJs.match(/state\.orders\s*=\s*\(data\s*\|\|\s*\[\]\)\.filter\(o\s*=>\s*o\.kind\s*!==\s*'deposit'\);/g)||[];
  assert.equal(filterMatches.length, 1, 'state.orders deposit filter should appear exactly once');
  assert.ok(!profileJs.includes("</div><div>` : '<div>'"), 'rating block in profile.js must not use unbalanced dummy div tags');
+ assert.ok(profileJs.includes("window.OrderAPI.action(window.supabaseClient, state.user.id, order, 'review'"), 'profile.js rating submission must use OrderAPI.action(..., review)');
+ assert.ok(!profileJs.includes(", 'rate',"), 'profile.js must not call invalid rate action');
+ assert.ok(!profileJs.includes('TỔNG THANH TOÁN</span>'), 'profile.js modal must not display misleading 0 VND due under TỔNG THANH TOÁN');
 });
 check('hero banner images are optimized under 350KB each',()=>{
  for (const name of ['banner2.jpg','banner3.jpg','banner4.jpg','banner5.jpg']) {
@@ -238,6 +241,40 @@ check('G2 emblem, webp assets, CSS pruning, and theme-settings border-active fix
  for (const dead of ['vip5ShimmerGold', 'duckModalPulse', 'vwmGlowPulse', 'vluMythicFlameBox', 'ncRainbowTextFlow', 'ncRainbowFloatFlow']) {
   assert.ok(!homeCss.includes(dead), `home-page.css must not contain dead/rainbow keyframe ${dead}`);
  }
+});
+check('Genshin avatar catalog, wallet copy, and picker safety guards are intact',()=>{
+ const catalogJs = fs.readFileSync(path.join(root, 'assets/js/genshin-avatars.js'), 'utf8');
+ const catalogCtx = vm.createContext({ window: {} });
+ catalogCtx.window = catalogCtx;
+ vm.runInContext(catalogJs, catalogCtx);
+ const cat = catalogCtx.GENSHIN_AVATAR_CATALOG;
+ assert.ok(cat && Array.isArray(cat.chars) && cat.chars.length >= 100, 'genshin-avatars.js must have >= 100 characters');
+ assert.equal(cat.costumes.length, 28, 'genshin-avatars.js must have 28 official costumes');
+ assert.ok(cat.costumes.every(([, name]) => !/(Trang phục Wic|Fruhling|Studentin)/i.test(name)), 'costume names must not expose raw internal codenames');
+ assert.ok(cat.costumes.some(([, name]) => name === 'Kamisato Ayaka · Thư Từ Hoa Xuân'), 'must use exact Vietnamese costume name for Ayaka');
+ assert.ok(cat.costumes.some(([, name]) => name === 'Hu Tao · Tuyết Phủ Hồng Đào'), 'must use exact Vietnamese costume name for Hu Tao');
+ assert.ok(Array.isArray(cat.stickers) && cat.stickers.length >= 800, 'genshin-avatars.js must have >= 800 stickers');
+ const defaultFile = path.join(root, String(cat.defaultAvatar || '').replace(/^\/+/, ''));
+ assert.ok(fs.existsSync(defaultFile), `defaultAvatar file must exist: ${defaultFile}`);
+
+ const profileHtml = fs.readFileSync(path.join(root, 'profile.html'), 'utf8');
+ assert.ok(profileHtml.includes('Ví của bạn'), 'profile.html wallet card must say Ví của bạn');
+ assert.ok(!profileHtml.includes('Ví Namcumz'), 'profile.html must not say Ví Namcumz');
+ assert.ok(/<input\b[^>]*type="text"[^>]*id="settingsAvatarUrl"|<input\b[^>]*id="settingsAvatarUrl"[^>]*type="text"/i.test(profileHtml), 'settingsAvatarUrl must use type="text" to allow /assets/... paths');
+ assert.ok(!/id="hubVipPerksModal"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>\s*<\/div>\s*<\/div>/i.test(profileHtml), 'profile.html must not have stray closing divs after hubVipPerksModal');
+
+ const profileJs = fs.readFileSync(path.join(root, 'assets/js/profile.js'), 'utf8');
+ assert.ok(profileJs.includes('GENSHIN_AVATAR_CATALOG') && profileJs.includes('isSafeAvatarUrl'), 'profile.js must use GENSHIN_AVATAR_CATALOG and isSafeAvatarUrl');
+ const safeSlice = profileJs.slice(profileJs.indexOf('function isSafeAvatarUrl'), profileJs.indexOf('function bindAvatarErrorFallback'));
+ const safeCtx = vm.createContext({ URL });
+ vm.runInContext(safeSlice, safeCtx);
+ assert.equal(safeCtx.isSafeAvatarUrl('https://evil.example/x.png'), false, 'isSafeAvatarUrl must reject external hosts blocked by CSP');
+ assert.equal(safeCtx.isSafeAvatarUrl('/assets/images/avatars/genshin/chars/paimon.webp'), true, 'isSafeAvatarUrl must allow local Genshin avatars');
+
+ const boosterHtml = fs.readFileSync(path.join(root, 'booster.html'), 'utf8');
+ assert.ok(boosterHtml.includes("if (!raw) return '';"), 'booster.html safeUrl must return empty string for blank avatar_url');
+ const rankingJs = fs.readFileSync(path.join(root, 'assets/js/landing-ranking.js'), 'utf8');
+ assert.ok(rankingJs.includes('row.avatar_url') && !rankingJs.includes("avatar.src='/assets/images/logo.jpg'"), 'landing-ranking.js must read row.avatar_url instead of hardcoding logo.jpg');
 });
 console.log(`${checks} checks passed; browser/staging/DB permissions are NOT covered.`);
 

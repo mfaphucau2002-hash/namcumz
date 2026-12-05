@@ -13,7 +13,19 @@ async function loadLandingRankings() {
     rows.forEach((row,index) => {
       const link=document.createElement('a'); link.className='lp-ranking-row'; link.href='/booster.html?id='+encodeURIComponent(row.id);
       const rank=document.createElement('span');rank.className='lp-ranking-number';rank.textContent=String(index+1);
-      const avatar=document.createElement('img');avatar.src='/assets/images/logo.jpg';avatar.alt='';avatar.width=40;avatar.height=40;
+      const rawAv = String(row.avatar_url || '').trim();
+      let avatarSrc = '/assets/images/avatars/genshin/chars/paimon.webp';
+      if (/^\/assets\/images\/[a-zA-Z0-9._\-\/]+$/.test(rawAv) && !rawAv.includes('..')) {
+        avatarSrc = rawAv;
+      } else if (rawAv) {
+        try {
+          const u = new URL(rawAv);
+          if (u.protocol === 'https:' && u.hostname === 'vqnuutdmcekqkbdvawlw.supabase.co') avatarSrc = u.href;
+        } catch (_) {}
+      }
+      const avatar=document.createElement('img');avatar.src=avatarSrc;avatar.alt='';avatar.width=40;avatar.height=40;
+      avatar.style.borderRadius='50%';avatar.style.objectFit=avatarSrc.includes('/stickers/')?'contain':'cover';avatar.style.background='#101624';
+      avatar.addEventListener('error',()=>{avatar.src='/assets/images/logo-emblem.webp';},{once:true});
       const name=document.createElement('strong');name.textContent=row.display_name || row.username || 'Booster';
       const count=document.createElement('small');count.textContent=row.orders_completed.toLocaleString('vi-VN')+' đơn';
       link.append(rank,avatar,name,count);list.appendChild(link);

@@ -23,7 +23,7 @@ img { max-width: 100%; }
 .app-page header { background: rgba(11,16,24,.95); border-color: var(--ui-border); box-shadow: none; }
 .app-page .header-wrap { height: 80px; padding-block: 16px !important; gap: 24px; }
 .app-page .logo-section { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 44px; }
-.app-page .logo-section img { width: 32px !important; height: 32px !important; border-radius: 8px !important; }
+.app-page .logo-section img:not(.nc-emblem-img) { width: 32px !important; height: 32px !important; border-radius: 8px !important; }
 .app-page .logo-text,.app-page .logo { background: none; color: var(--ui-text); -webkit-text-fill-color: currentColor; filter: none !important; font: 700 16px var(--ui-font); letter-spacing: .02em !important; }
 .app-page .navigation { gap: 8px; min-width: 0; }
 .app-page .nav-link { min-height: 44px; padding: 8px 16px; font-size: 12px; font-weight: 500 !important; white-space: nowrap; color: var(--ui-muted) !important; }

@@ -162,15 +162,18 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
     <script src="assets/js/runtime-config.js"></script>
     <script src="assets/js/order-api.js"></script>
-    <script src="assets/js/app.js?v=20261005-request13"></script>
+    <script src="assets/js/app.js?v=20261205-avatar2"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
             const urlParams = new URLSearchParams(window.location.search);
             const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
             const safeUrl = value => {
+                const raw = String(value || '').trim();
+                if (!raw) return '';
+                if (/^\/assets\/images\/[a-zA-Z0-9._\-\/]+$/.test(raw) && !raw.includes('..')) return esc(raw);
                 try {
-                    const url = new URL(String(value || ''), window.location.origin);
-                    return ['http:', 'https:'].includes(url.protocol) ? esc(url.href) : '';
+                    const url = new URL(raw);
+                    return (url.protocol === 'https:' && url.hostname === 'vqnuutdmcekqkbdvawlw.supabase.co') ? esc(url.href) : '';
                 } catch (_) { return ''; }
             };
             const boosterId = urlParams.get('id');

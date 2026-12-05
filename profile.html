@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Trung tâm thành viên & Quản lý tài khoản Namcumz - Điểm danh, Ví tiền, Đơn hàng, Voucher.">
     <meta name="robots" content="noindex, nofollow, noarchive">
-    <title>Trạm Thành Viên // USER HUB - NAMCUMZ</title>
+    <title>Tài khoản &amp; Đơn hàng | Namcumz</title>
     <link rel="stylesheet" href="assets/css/design-tokens.css?v=20261004-mobile3">
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="icon" type="image/jpeg" href="/assets/images/logo.jpg">
@@ -14,8 +14,8 @@
     <!-- CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/ui.css?v=20261005-categories11">
-    <link rel="stylesheet" href="assets/css/profile.css">
-<link rel="stylesheet" href="/assets/css/theme-settings.css">
+    <link rel="stylesheet" href="assets/css/profile.css?v=20261205-avatar2">
+<link rel="stylesheet" href="/assets/css/theme-settings.css?v=20261204-g2">
 </head>
 <body class="app-page member-hub-body">
 
@@ -23,23 +23,24 @@
     <header class="hub-topbar" role="banner">
         <div class="hub-topbar-inner">
             <div class="hub-topbar-left">
+                <a href="/" class="hub-brand-emblem" aria-label="Namcumz Trang chủ"><span class="nc-emblem nc-emblem--nav"><img class="nc-emblem-img" src="/assets/images/logo-emblem.webp" alt="" width="136" height="56" decoding="async"><span class="nc-emblem-shimmer" aria-hidden="true"></span><svg class="nc-emblem-star s1" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10 Z"/></svg><svg class="nc-emblem-star s2" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10 Z"/></svg><svg class="nc-emblem-star s3" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10 Z"/></svg></span></a>
                 <a href="/" class="hub-back-btn" aria-label="Quay về trang chủ">
                     <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                    <span>Về Trang Chủ</span>
+                    <span>Trang chủ</span>
                 </a>
-                <div class="hub-station-badge" aria-label="Trạng thái hệ thống">
+                <div class="hub-station-badge" aria-label="Trạng thái tài khoản">
                     <span class="hub-glow-dot" aria-hidden="true"></span>
-                    <span>USER HUD STATION // TRẠM THÀNH VIÊN</span>
+                    <span>Tài khoản của tôi</span>
                 </div>
             </div>
             <div class="hub-topbar-right">
                 <button type="button" class="hub-btn-deposit-top" data-open-deposit aria-label="Nạp tiền vào ví">
                     <i class="fa-solid fa-bolt" aria-hidden="true"></i>
-                    <span>Nạp Tiền</span>
+                    <span>Nạp ví</span>
                 </button>
                 <button type="button" class="hub-btn-logout-top" data-hub-logout aria-label="Đăng xuất khỏi tài khoản">
                     <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
-                    <span>Đăng Xuất</span>
+                    <span>Đăng xuất</span>
                 </button>
             </div>
         </div>
@@ -51,9 +52,9 @@
         <aside class="hub-sidebar" aria-label="Menu cá nhân">
             <!-- 1. USER PROFILE CARD -->
             <section class="hub-profile-card">
-                <div class="hub-avatar-wrapper">
-                    <img id="hubAvatarImg" class="hub-avatar-img" src="/assets/images/logo.jpg" alt="Avatar người dùng">
-                    <button type="button" class="hub-avatar-badge-btn" onclick="window.openModal('hubAvatarPickerModal')" aria-label="Đổi ảnh đại diện" title="Đổi ảnh đại diện">
+                <div class="hub-avatar-wrapper" role="button" tabindex="0" data-open-avatar-picker aria-label="Chọn avatar hoặc sticker Genshin" title="Nhấn để chọn avatar Genshin">
+                    <img id="hubAvatarImg" class="hub-avatar-img" src="/assets/images/avatars/genshin/chars/paimon.webp" alt="Avatar người dùng">
+                    <button type="button" class="hub-avatar-badge-btn" data-open-avatar-picker aria-label="Đổi ảnh đại diện" title="Đổi ảnh đại diện">
                         <i class="fa-solid fa-camera" aria-hidden="true"></i>
                     </button>
                 </div>
@@ -64,7 +65,7 @@
                 </div>
                 <button type="button" id="hubCheckinBtn" class="hub-checkin-btn" aria-label="Điểm danh nhận thưởng hàng ngày">
                     <i class="fa-solid fa-gift" aria-hidden="true"></i>
-                    <span>ĐIỂM DANH NHẬN 500đ</span>
+                    <span>Điểm danh nhận 500đ</span>
                 </button>
             </section>
 
@@ -73,20 +74,19 @@
                 <div class="hub-wallet-header">
                     <div class="hub-wallet-title">
                         <span class="hub-chip-icon" aria-hidden="true"></span>
-                        <span class="hub-wallet-vip-text"><i class="fa-solid fa-crown" aria-hidden="true"></i> VIP CARD</span>
-                        <span class="hub-wallet-shop-name">NAMCUMZ PAY</span>
+                        <span class="hub-wallet-vip-text">Ví của bạn</span>
                     </div>
                 </div>
-                <div class="hub-wallet-label">SỐ DƯ KHẢ DỤNG</div>
-                <div id="hubWalletBalance" class="hub-wallet-amount"><span class="hub-vnd-symbol">☵</span> VNĐ</div>
+                <div class="hub-wallet-label">Số dư khả dụng</div>
+                <div id="hubWalletBalance" class="hub-wallet-amount">0đ</div>
                 <div class="hub-wallet-sub">
-                    <span class="hub-wallet-sub-title"><i class="fa-solid fa-gift" style="color: #ffb800;" aria-hidden="true"></i> Ví Điểm Danh (Mua Đồ):</span>
-                    <span id="hubCheckinBalance" class="hub-wallet-sub-val"><span class="hub-vnd-symbol">☵</span> VNĐ</span>
+                    <span class="hub-wallet-sub-title"><i class="fa-solid fa-gift" style="color: #f5d996;" aria-hidden="true"></i> Thưởng điểm danh:</span>
+                    <span id="hubCheckinBalance" class="hub-wallet-sub-val">0đ</span>
                 </div>
                 <div class="hub-vip-progress-box">
                     <div class="hub-vip-progress-head">
-                        <span><i class="fa-solid fa-crown" aria-hidden="true"></i> THÀNH VIÊN SHOP</span>
-                        <button type="button" class="hub-vip-perks-link" onclick="window.openModal('hubVipPerksModal')">Xem quyền lợi &gt;</button>
+                        <span><i class="fa-solid fa-crown" aria-hidden="true"></i> Hạng thành viên</span>
+                        <button type="button" class="hub-vip-perks-link" onclick="window.openModal('hubVipPerksModal')">Xem quyền lợi &rarr;</button>
                     </div>
                     <div class="hub-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
                         <div id="hubVipProgressBar" class="hub-progress-bar" style="width: 0%;"></div>
@@ -96,11 +96,11 @@
                 <div class="hub-wallet-actions">
                     <button type="button" class="hub-wallet-btn-deposit" data-open-deposit aria-label="Nạp tiền vào ví">
                         <i class="fa-solid fa-bolt" aria-hidden="true"></i>
-                        <span>Nạp Ngay</span>
+                        <span>Nạp ví</span>
                     </button>
-                    <button type="button" class="hub-wallet-btn-history" data-hub-tab="wallet" aria-label="Xem biến động số dư">
-                        <span class="hub-icon-staggered">☷</span>
-                        <span>Biến Động</span>
+                    <button type="button" class="hub-wallet-btn-history" data-hub-tab="wallet" aria-label="Xem lịch sử giao dịch">
+                        <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                        <span>Lịch sử</span>
                     </button>
                 </div>
             </section>
@@ -109,31 +109,31 @@
             <nav class="hub-nav-menu" aria-label="Chức năng hồ sơ">
                 <button type="button" class="hub-nav-item active" data-hub-tab="orders">
                     <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
-                    <span>Đơn Hàng Của Tôi</span>
+                    <span>Đơn hàng của tôi</span>
                 </button>
                 <button type="button" class="hub-nav-item" data-hub-tab="wallet">
                     <i class="fa-solid fa-wallet" aria-hidden="true"></i>
-                    <span>Ví Tiền &amp; Giao Dịch</span>
+                    <span>Ví tiền &amp; Giao dịch</span>
                 </button>
-                <button type="button" class="hub-nav-item" data-hub-tab="vouchers">
+                <button type="button" class="hub-nav-item" data-hub-tab="vouchers" hidden>
                     <i class="fa-solid fa-ticket" aria-hidden="true"></i>
                     <span>Kho Voucher</span>
                 </button>
                 <button type="button" class="hub-nav-item" data-hub-tab="game-accounts">
                     <i class="fa-solid fa-address-book" aria-hidden="true"></i>
-                    <span>Danh Bạ Nick Game</span>
+                    <span>Danh bạ nick game</span>
                 </button>
-                <button type="button" class="hub-nav-item" data-hub-tab="referral">
+                <button type="button" class="hub-nav-item" data-hub-tab="referral" hidden>
                     <i class="fa-solid fa-gift" aria-hidden="true"></i>
                     <span>Giới Thiệu Quà</span>
                 </button>
                 <button type="button" class="hub-nav-item" data-hub-tab="security">
                     <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-                    <span>Cài Đặt &amp; Bảo Mật</span>
+                    <span>Cài đặt &amp; Bảo mật</span>
                 </button>
                 <button type="button" class="hub-nav-item hub-nav-logout-btn" data-hub-logout>
                     <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
-                    <span>ĐĂNG XUẤT</span>
+                    <span>Đăng xuất</span>
                 </button>
             </nav>
 
@@ -164,51 +164,53 @@
             <!-- PANEL 1: ĐƠN HÀNG CỦA TÔI -->
             <div id="hubPanel-orders" class="hub-panel active">
                 <div class="hub-section-header">
-                    <h2 class="hub-section-title"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> ĐƠN HÀNG CỦA TÔI</h2>
+                    <h2 class="hub-section-title"><i class="fa-solid fa-receipt" aria-hidden="true"></i> Đơn hàng của tôi</h2>
                     <div class="hub-section-divider"></div>
                 </div>
-                
+
                 <div class="hub-tabs-row" role="tablist" aria-label="Lọc đơn hàng">
-                    <button type="button" class="hub-subtab-btn active" data-order-subtab="boost" role="tab">
-                        <i class="fa-solid fa-gamepad" aria-hidden="true"></i> Đơn Cày Thuê
+                    <button type="button" class="hub-subtab-btn active" data-order-subtab="all" role="tab">
+                        <i class="fa-solid fa-layer-group" aria-hidden="true"></i> Tất cả <span class="hub-subtab-count" id="hubCountAll">0</span>
                     </button>
                     <button type="button" class="hub-subtab-btn" data-order-subtab="topup" role="tab">
-                        <i class="fa-solid fa-gem" aria-hidden="true"></i> Đơn Nạp Game
+                        <i class="fa-solid fa-gem" aria-hidden="true"></i> Nạp game <span class="hub-subtab-count" id="hubCountTopup">0</span>
                     </button>
-                    <button type="button" class="hub-subtab-btn" data-order-subtab="cards" role="tab">
-                        <i class="fa-regular fa-credit-card" aria-hidden="true"></i> Thẻ Game Đã Mua
+                    <button type="button" class="hub-subtab-btn" data-order-subtab="boost" role="tab">
+                        <i class="fa-solid fa-compass" aria-hidden="true"></i> Cày thuê <span class="hub-subtab-count" id="hubCountBoost">0</span>
                     </button>
                     <button type="button" class="hub-subtab-btn" data-order-subtab="quotes" role="tab">
-                        <i class="fa-solid fa-handshake" aria-hidden="true"></i> Yêu Cầu Báo Giá
+                        <i class="fa-solid fa-handshake" aria-hidden="true"></i> Chờ báo giá <span class="hub-subtab-count" id="hubCountQuotes">0</span>
                     </button>
                 </div>
 
                 <div id="hubOrdersList" class="hub-orders-grid">
                     <div class="hub-empty-card">
                         <div class="hub-empty-icon"><i class="fa-regular fa-clipboard"></i></div>
-                        <div class="hub-empty-text">Bạn chưa đặt đơn cày thuê nào.</div>
+                        <div class="hub-empty-text">Bạn chưa có đơn hàng nào.</div>
                     </div>
+                </div>
+            </div>
                 </div>
             </div>
 
             <!-- PANEL 2: VÍ TIỀN & GIAO DỊCH -->
             <div id="hubPanel-wallet" class="hub-panel">
                 <div class="hub-section-header">
-                    <h2 class="hub-section-title"><i class="fa-solid fa-wallet" aria-hidden="true"></i> VÍ TIỀN &amp; GIAO DỊCH</h2>
+                    <h2 class="hub-section-title"><i class="fa-solid fa-wallet" aria-hidden="true"></i> Ví tiền &amp; Giao dịch</h2>
                     <div class="hub-section-divider"></div>
                 </div>
 
                 <div class="hub-tx-stats-grid">
                     <div class="hub-tx-stat-card">
-                        <div class="hub-tx-stat-label">Số Dư Hiện Tại</div>
+                        <div class="hub-tx-stat-label">Số dư khả dụng</div>
                         <div class="hub-tx-stat-val cyan" id="hubWalletBalanceStat">0 VNĐ</div>
                     </div>
                     <div class="hub-tx-stat-card">
-                        <div class="hub-tx-stat-label">Ví Điểm Danh</div>
+                        <div class="hub-tx-stat-label">Thưởng điểm danh</div>
                         <div class="hub-tx-stat-val gold" id="hubCheckinBalanceStat">0 VNĐ</div>
                     </div>
                     <div class="hub-tx-stat-card">
-                        <div class="hub-tx-stat-label">Cấp Bậc Thành Viên</div>
+                        <div class="hub-tx-stat-label">Hạng thành viên</div>
                         <div class="hub-tx-stat-val green" id="hubVipLevelStat">MEMBER</div>
                     </div>
                 </div>
@@ -239,7 +241,7 @@
             </div>
 
             <!-- PANEL 3: KHO VOUCHER -->
-            <div id="hubPanel-vouchers" class="hub-panel">
+            <div id="hubPanel-vouchers" class="hub-panel" hidden>
                 <div class="hub-section-header">
                     <h2 class="hub-section-title"><i class="fa-solid fa-ticket" aria-hidden="true"></i> KHO VOUCHER &amp; MÃ GIẢM GIÁ</h2>
                     <div class="hub-section-divider"></div>
@@ -253,7 +255,7 @@
             <div id="hubPanel-game-accounts" class="hub-panel">
                 <div class="hub-section-header" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;">
                     <div>
-                        <h2 class="hub-section-title"><i class="fa-solid fa-address-book" aria-hidden="true"></i> DANH BẠ NICK GAME</h2>
+                        <h2 class="hub-section-title"><i class="fa-solid fa-address-book" aria-hidden="true"></i> Danh bạ nick game</h2>
                         <div class="hub-section-divider"></div>
                     </div>
                     <button type="button" class="hub-empty-action" onclick="window.openAddGameAccountModal()">
@@ -269,7 +271,7 @@
             </div>
 
             <!-- PANEL 5: GIỚI THIỆU QUÀ -->
-            <div id="hubPanel-referral" class="hub-panel">
+            <div id="hubPanel-referral" class="hub-panel" hidden>
                 <div class="hub-section-header">
                     <h2 class="hub-section-title"><i class="fa-solid fa-gift" aria-hidden="true"></i> GIỚI THIỆU BẠN BÈ &amp; NHẬN THƯỞNG</h2>
                     <div class="hub-section-divider"></div>
@@ -300,7 +302,7 @@
             <!-- PANEL 6: CÀI ĐẶT & BẢO MẬT -->
             <div id="hubPanel-security" class="hub-panel">
                 <div class="hub-section-header">
-                    <h2 class="hub-section-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> CÀI ĐẶT &amp; BẢO MẬT TÀI KHOẢN</h2>
+                    <h2 class="hub-section-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Cài đặt &amp; Bảo mật</h2>
                     <div class="hub-section-divider"></div>
                 </div>
                 <div class="hub-settings-grid">
@@ -321,10 +323,12 @@
                                 <textarea id="settingsBio" class="hub-form-textarea" rows="2" placeholder="Vài lời giới thiệu về bạn..." maxlength="500"></textarea>
                             </div>
                             <div class="hub-form-group">
-                                <label class="hub-form-label" for="settingsAvatarUrl">Link Ảnh Avatar</label>
-                                <div style="display: flex; gap: 8px;">
-                                    <input type="url" id="settingsAvatarUrl" class="hub-form-input" placeholder="https://...">
-                                    <button type="button" class="hub-order-btn-view" onclick="window.openModal('hubAvatarPickerModal')">Chọn mẫu</button>
+                                <label class="hub-form-label" for="settingsAvatarUrl">Ảnh đại diện Genshin</label>
+                                <div class="hub-settings-avatar-row">
+                                    <img id="settingsAvatarPreview" class="hub-settings-avatar-preview" src="/assets/images/avatars/genshin/chars/paimon.webp" alt="Xem trước avatar">
+                                    <input type="text" id="settingsAvatarUrl" class="hub-form-input" readonly placeholder="/assets/images/avatars/genshin/chars/paimon.webp">
+                                    <button type="button" class="hub-order-btn-view" data-open-avatar-picker style="white-space: nowrap;">Kho Genshin</button>
+                                    <button type="button" class="hub-order-btn-view" id="hubResetDefaultAvatarBtn" style="white-space: nowrap;">Mặc định</button>
                                 </div>
                             </div>
                             <button type="submit" class="hub-btn-submit">
@@ -371,7 +375,7 @@
         <div class="hub-modal-box">
             <button type="button" class="hub-modal-close-btn" data-close-modal="hubDepositModal" aria-label="Đóng">&times;</button>
             <h3 id="hubDepositModalTitle" class="hub-modal-title">
-                <i class="fa-solid fa-bolt" style="color: #00f0ff;" aria-hidden="true"></i> Nạp Tiền Vào Ví Shop
+                <i class="fa-solid fa-bolt" style="color: #00f0ff;" aria-hidden="true"></i> Nạp tiền vào ví của bạn
             </h3>
             <div id="hubDepositModalBody">
                 <div style="margin-bottom: 20px;">
@@ -458,52 +462,84 @@
         <div class="hub-modal-box">
             <button type="button" class="hub-modal-close-btn" data-close-modal="hubVipPerksModal" aria-label="Đóng">&times;</button>
             <h3 id="hubVipPerksModalTitle" class="hub-modal-title">
-                <i class="fa-solid fa-crown" style="color: #ffb800;" aria-hidden="true"></i> Cấp Bậc &amp; Quyền Lợi VIP
+                <i class="fa-solid fa-crown" style="color: #f5d996;" aria-hidden="true"></i> Hạng thành viên &amp; Quyền lợi
             </h3>
-            <div style="display: flex; flex-direction: column; gap: 14px; font-size: 0.875rem;">
+            <div style="display: flex; flex-direction: column; gap: 12px; font-size: 0.875rem;">
                 <div style="background: rgba(255, 255, 255, 0.04); border-radius: 10px; padding: 14px; border: 1px solid rgba(255, 255, 255, 0.08);">
-                    <div style="font-weight: 800; color: #fff; margin-bottom: 4px;">👑 CẤP 0: MEMBER (0 - 999.000đ)</div>
-                    <div style="color: var(--text-secondary); font-size: 0.8125rem;">Điểm danh nhận thưởng hàng ngày, tích lũy điểm mua đồ.</div>
+                    <div style="font-weight: 700; color: #f8fafc; margin-bottom: 4px;">Member (0 – 999.000đ)</div>
+                    <div style="color: var(--text-secondary); font-size: 0.8125rem;">Điểm danh tích lũy thưởng hàng ngày, theo dõi tiến độ đơn và lịch sử giao dịch.</div>
                 </div>
-                <div style="background: rgba(255, 184, 0, 0.08); border-radius: 10px; padding: 14px; border: 1px solid rgba(255, 184, 0, 0.3);">
-                    <div style="font-weight: 800; color: #ffb800; margin-bottom: 4px;">👑 CẤP 1: VIP 1 - VÀNG (1.000.000đ)</div>
-                    <div style="color: var(--text-secondary); font-size: 0.8125rem;">Giảm thêm 2% tất cả đơn nạp game, ưu tiên ghép booster nhanh hơn.</div>
+                <div style="background: rgba(226, 192, 125, 0.08); border-radius: 10px; padding: 14px; border: 1px solid rgba(226, 192, 125, 0.3);">
+                    <div style="font-weight: 700; color: #f5d996; margin-bottom: 4px;">VIP 1 · Vàng (từ 1.000.000đ)</div>
+                    <div style="color: var(--text-secondary); font-size: 0.8125rem;">Ưu tiên thứ tự nhận đơn nạp game vào giờ cao điểm và ngày mở phiên bản mới.</div>
                 </div>
                 <div style="background: rgba(112, 220, 229, 0.08); border-radius: 10px; padding: 14px; border: 1px solid rgba(112, 220, 229, 0.3);">
-                    <div style="font-weight: 800; color: #70dce5; margin-bottom: 4px;">👑 CẤP 2: VIP 2 - BẠCH KIM (5.000.000đ)</div>
-                    <div style="color: var(--text-secondary); font-size: 0.8125rem;">Giảm thêm 4% đơn nạp &amp; cày thuê, hỗ trợ viên CSKH 1-1 riêng.</div>
+                    <div style="font-weight: 700; color: #70dce5; margin-bottom: 4px;">VIP 2 · Bạch Kim (từ 5.000.000đ)</div>
+                    <div style="color: var(--text-secondary); font-size: 0.8125rem;">Ưu tiên xếp lịch cày bản đồ phiên bản mới và hỗ trợ trực tiếp qua Zalo shop.</div>
                 </div>
                 <div style="background: rgba(168, 85, 247, 0.08); border-radius: 10px; padding: 14px; border: 1px solid rgba(168, 85, 247, 0.3);">
-                    <div style="font-weight: 800; color: #c084fc; margin-bottom: 4px;">👑 CẤP 3: VIP 3 - KIM CƯƠNG (10.000.000đ+)</div>
-                    <div style="color: var(--text-secondary); font-size: 0.8125rem;">Giảm 6% toàn sàn, tặng quà sinh nhật độc quyền và ưu tiên tối đa.</div>
+                    <div style="font-weight: 700; color: #c084fc; margin-bottom: 4px;">VIP 3 · Kim Cương (từ 10.000.000đ)</div>
+                    <div style="color: var(--text-secondary); font-size: 0.8125rem;">Ưu tiên xử lý cao nhất cho đơn nạp và cày thuê, hỗ trợ giữ slot lịch cày dài hạn.</div>
                 </div>
+                <p style="margin: 4px 0 0; font-size: 0.78rem; color: #94a3b8; line-height: 1.5;">
+                    Lưu ý: Hạng thành viên tính theo tổng tiền đơn đã thanh toán. Khoản thưởng điểm danh được lưu riêng để đổi quà trong các đợt sự kiện của shop.
+                </p>
             </div>
         </div>
     </div>
 
-    <!-- MODAL: CHỌN AVATAR NHANH -->
+    <!-- MODAL: CHỌN AVATAR & STICKER GENSHIN -->
     <div id="hubAvatarPickerModal" class="hub-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="hubAvatarPickerModalTitle">
-        <div class="hub-modal-box">
+        <div class="hub-modal-box hub-modal-box--avatar">
             <button type="button" class="hub-modal-close-btn" data-close-modal="hubAvatarPickerModal" aria-label="Đóng">&times;</button>
-            <h3 id="hubAvatarPickerModalTitle" class="hub-modal-title">
-                <i class="fa-solid fa-image" style="color: #00f0ff;" aria-hidden="true"></i> Chọn Mẫu Ảnh Đại Diện
+            <h3 id="hubAvatarPickerModalTitle" class="hub-modal-title" style="margin-bottom: 12px;">
+                <i class="fa-solid fa-sparkles" style="color: #f5d996;" aria-hidden="true"></i> Chọn Avatar &amp; Sticker Genshin
             </h3>
-            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px;">
-                <button type="button" class="hub-order-btn-view" style="padding: 6px;" data-avatar-preset="/assets/images/logo.jpg">
-                    <img src="/assets/images/logo.jpg" alt="Logo" style="width: 100%; height: 50px; object-fit: cover; border-radius: 6px;">
-                </button>
-                <button type="button" class="hub-order-btn-view" style="padding: 6px;" data-avatar-preset="/assets/images/games/genshin_icon.webp">
-                    <img src="/assets/images/games/genshin_icon.webp" alt="Genshin" style="width: 100%; height: 50px; object-fit: cover; border-radius: 6px;">
-                </button>
-                <button type="button" class="hub-order-btn-view" style="padding: 6px;" data-avatar-preset="/assets/images/games/hsr_icon.webp">
-                    <img src="/assets/images/games/hsr_icon.webp" alt="HSR" style="width: 100%; height: 50px; object-fit: cover; border-radius: 6px;">
-                </button>
-                <button type="button" class="hub-order-btn-view" style="padding: 6px;" data-avatar-preset="/assets/images/games/zzz_icon.webp">
-                    <img src="/assets/images/games/zzz_icon.webp" alt="ZZZ" style="width: 100%; height: 50px; object-fit: cover; border-radius: 6px;">
+
+            <div class="hub-avatar-preview-bar">
+                <img id="hubAvatarPreviewImg" class="hub-avatar-preview-img" src="/assets/images/avatars/genshin/chars/paimon.webp" alt="Avatar đang chọn">
+                <div class="hub-avatar-preview-info">
+                    <div id="hubAvatarPreviewName" class="hub-avatar-preview-name">Paimon</div>
+                    <div id="hubAvatarPreviewMeta" class="hub-avatar-preview-meta">Nhân vật · Special</div>
+                </div>
+                <button type="button" id="hubAvatarApplyBtn" class="hub-avatar-apply-btn">
+                    <i class="fa-solid fa-check" aria-hidden="true"></i> Áp dụng avatar này
                 </button>
             </div>
-            <p style="font-size: 0.8125rem; color: var(--text-muted); margin: 0;">
-                Hoặc bạn có thể dán trực tiếp đường dẫn ảnh bất kỳ tại mục "Cài đặt &amp; Bảo mật".
+
+            <div class="hub-avatar-controls">
+                <div class="hub-avatar-search-row">
+                    <div class="hub-avatar-search-wrap">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" id="hubAvatarSearch" class="hub-avatar-search-input" placeholder="Tìm nhân vật hoặc sticker (VD: Furina, Hu Tao, Raiden, Paimon, Set 35)..." autocomplete="off">
+                    </div>
+                    <span id="hubAvatarResultCount" class="hub-avatar-result-count">0 mục</span>
+                </div>
+
+                <div class="hub-avatar-cat-tabs" role="tablist" aria-label="Nhóm avatar Genshin">
+                    <button type="button" class="hub-avatar-cat-tab active" data-avatar-cat="chars" role="tab" aria-selected="true">
+                        Nhân vật <span id="hubAvatarCatCountChars" class="hub-avatar-cat-count">0</span>
+                    </button>
+                    <button type="button" class="hub-avatar-cat-tab" data-avatar-cat="costumes" role="tab" aria-selected="false">
+                        Trang phục <span id="hubAvatarCatCountCostumes" class="hub-avatar-cat-count">0</span>
+                    </button>
+                    <button type="button" class="hub-avatar-cat-tab" data-avatar-cat="stickers" role="tab" aria-selected="false">
+                        Sticker Paimon <span id="hubAvatarCatCountStickers" class="hub-avatar-cat-count">0</span>
+                    </button>
+                </div>
+
+                <div id="hubAvatarSubfilters" class="hub-avatar-subfilters"></div>
+            </div>
+
+            <div class="hub-avatar-grid-scroll">
+                <div id="hubAvatarGrid" class="hub-avatar-grid"></div>
+                <div id="hubAvatarLoadMoreWrap" class="hub-avatar-loadmore-wrap" hidden>
+                    <button type="button" id="hubAvatarLoadMoreBtn" class="hub-order-btn-view">Xem thêm avatar</button>
+                </div>
+            </div>
+
+            <p class="hub-avatar-picker-foot">
+                Nhấn chọn rồi bấm <strong>Áp dụng avatar này</strong> (hoặc nhấp đúp) để đổi ảnh đại diện ngay.
             </p>
         </div>
     </div>
@@ -511,11 +547,11 @@
     <!-- FLOATING SUPPORT WIDGET (MATCHING IMAGE) -->
     <aside class="hub-floating-support" aria-label="Hỗ trợ khách hàng trực tuyến">
         <div class="hub-support-bubble" id="hubSupportBubble">
-            <span>Cần hỗ trợ cày game hoặc nạp tiền? Liên hệ NAMCUMZ nhé!</span>
+            <span>Cần hỗ trợ đơn hàng? Nhắn Zalo 0763.550.673</span>
             <button type="button" class="hub-support-bubble-close" onclick="document.getElementById('hubSupportBubble').style.display='none'" aria-label="Đóng tin nhắn hỗ trợ">&times;</button>
         </div>
         <div class="hub-support-avatar-wrapper" onclick="window.open('https://zalo.me/0763550673', '_blank')">
-            <img class="hub-support-avatar-img" src="/assets/images/logo.jpg" alt="CSKH Namcumz">
+            <img class="hub-support-avatar-img" src="/assets/images/logo-emblem.webp" alt="CSKH Namcumz">
             <span class="hub-support-badge-num">1</span>
             <span class="hub-support-online-dot" aria-label="Đang trực tuyến"></span>
         </div>
@@ -531,8 +567,9 @@
     <script src="assets/js/runtime-config.js?v=20261126-sepay1"></script>
     <script src="assets/js/payment-provider.js?v=20261126-sepay1"></script>
     <script src="assets/js/order-api.js"></script>
-    <script src="assets/js/app.js?v=20261005-request13"></script>
-    <script src="assets/js/profile.js?v=20261126-sepay1"></script>
+    <script src="assets/js/genshin-avatars.js?v=20261205-avatar2"></script>
+    <script src="assets/js/app.js?v=20261205-avatar2"></script>
+    <script src="assets/js/profile.js?v=20261205-avatar2"></script>
 
 <script src="/assets/js/theme-settings.js" defer></script>
 </body>

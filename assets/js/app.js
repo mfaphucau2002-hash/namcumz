@@ -780,7 +780,16 @@ window.renderOrders = function(ordersToRender, containerId) {
                 if (isOwner && order.status === 'cho_nghiem_thu') actions += (isAdmin ? '' : button('complete','Nghiệm thu')) + button('rework','Yêu cầu làm lại');
                 if (isOwner && order.status === 'hoan_thanh' && !order.rating) actions += '<button class="btn" onclick="window.openRatingModal(&quot;' + escapeHtml(order.id) + '&quot;)">Đánh giá</button>';
             }
-            const summary = canViewPrivate ? '<div class="oc-settlement"><span>Đã thu: ' + Number(order.paid_amount || 0).toLocaleString('vi-VN') + ' đ</span><span>Cần thu trước khi giao: ' + Number(order.required_amount || 0).toLocaleString('vi-VN') + ' đ</span></div>' + (order.result_note ? '<p class="oc-result">' + escapeHtml(order.result_note) + '</p>' : '') : '';
+            const dueAmount = Math.max(0, Number(order.price || 0) - Number(order.paid_amount || 0));
+            const isPaidFull = String(order.payment_status || '').toUpperCase() === 'PAID' || (Number(order.price || 0) > 0 && dueAmount === 0);
+            const settlementHtml = (isAdmin || isBoosterRole)
+                ? '<div class="oc-settlement"><span>Đã thu: ' + Number(order.paid_amount || 0).toLocaleString('vi-VN') + ' đ</span><span>Cần thu trước khi giao: ' + Number(order.required_amount || 0).toLocaleString('vi-VN') + ' đ</span></div>'
+                : (isPaidFull
+                    ? '<div class="oc-settlement"><span>Thanh toán: <strong style="color:#34d399;">Đã thanh toán đủ (' + Number(order.paid_amount || order.price || 0).toLocaleString('vi-VN') + ' đ)</strong></span></div>'
+                    : (Number(order.price || 0) > 0
+                        ? '<div class="oc-settlement"><span>Đã thanh toán: ' + Number(order.paid_amount || 0).toLocaleString('vi-VN') + ' đ</span><span>Còn cần thanh toán: ' + dueAmount.toLocaleString('vi-VN') + ' đ</span></div>'
+                        : '<div class="oc-settlement"><span>Trạng thái giá: Chờ shop báo giá</span></div>'));
+            const summary = canViewPrivate ? settlementHtml + (order.result_note ? '<p class="oc-result">' + escapeHtml(order.result_note) + '</p>' : '') : '';
             if (canViewPrivate) {
                 if (order.kind === 'topup') {
                     actions += '<button class="btn btn-outline" onclick="window.viewOrderCredentials(&quot;' + escapeHtml(order.id) + '&quot;)"><i class=\"fa-solid fa-key\"></i> Xem TK game</button>';
@@ -855,6 +864,11 @@ window.renderOrders = function(ordersToRender, containerId) {
                         <span class="oc-label">Người thuê</span>
                         <span class="oc-value">${escapeHtml(isAdmin ? (order.renter_name || 'Khách') : maskString(order.renter_name))}</span>
                     </div>
+                    ${order.kind === 'topup' ? `
+                    <div class="oc-row">
+                        <span class="oc-label">Hình thức</span>
+                        <span class="oc-value">Nạp qua Login</span>
+                    </div>` : `
                     <div class="oc-row">
                         <span class="oc-label">Booster</span>
                         <span class="oc-value" style="color: var(--secondary)">${escapeHtml(order.booster_name || 'Chưa nhận')}</span>
@@ -862,7 +876,7 @@ window.renderOrders = function(ordersToRender, containerId) {
                     <div class="oc-row">
                         <span class="oc-label">Thời hạn</span>
                         <span class="oc-value">${escapeHtml(deadlineStr)}</span>
-                    </div>
+                    </div>`}
                     <div class="oc-row" style="align-items: center; margin-top: 8px;">
                         <span class="oc-label">Giá</span>
                         <span class="oc-price">${priceHtml}</span>
@@ -971,9 +985,11 @@ window.updateDashboardStats = function(orders) {
         const dashboardSlogan = document.getElementById('dynamicSlogan');
         if (dashboardTitle) dashboardTitle.textContent = 'Chi tiết đơn hàng';
         if (dashboardSlogan) dashboardSlogan.textContent = 'Theo dõi trạng thái và trao đổi trực tiếp về đơn này.';
+        const isStaff = ['booster', 'admin', 'super_admin'].includes(userRole);
+        const profileNavLink = document.getElementById('profileNavLink');
+        if (profileNavLink) profileNavLink.style.display = isStaff ? '' : 'none';
         const dashboardNavLink = document.getElementById('dashboardNavLink');
         if (dashboardNavLink) {
-            const isStaff = ['booster', 'admin', 'super_admin'].includes(userRole);
             dashboardNavLink.href = isStaff ? '/dashboard.html' : '/profile.html#orders';
             dashboardNavLink.textContent = isStaff ? 'Bảng điều khiển' : '← Hồ sơ / Đơn hàng';
         }
@@ -1623,7 +1639,36 @@ function setupNavbar() {
         navUserProfile.style.display = 'flex';
         if (navUsername) navUsername.innerText = currentUsername;
         if (navRole) navRole.innerText = userRole === 'admin' || userRole === 'super_admin' ? 'Quản trị viên' : (userRole === 'booster' ? 'Cày thuê' : 'Người dùng');
-        if (navAvatarInitials && currentUsername) navAvatarInitials.innerText = currentUsername.substring(0,2).toUpperCase();
+        if (navAvatarInitials) {
+            const savedAvatar = localStorage.getItem('userAvatarUrl') || '';
+            let safeAvatar = '';
+            if (/^\/assets\/images\/[a-zA-Z0-9._\-\/]+$/.test(savedAvatar) && !savedAvatar.includes('..')) {
+                safeAvatar = savedAvatar;
+            } else if (savedAvatar) {
+                try {
+                    const u = new URL(savedAvatar);
+                    if (u.protocol === 'https:' && u.hostname === 'vqnuutdmcekqkbdvawlw.supabase.co') safeAvatar = u.href;
+                } catch (_) {}
+            }
+            if (!safeAvatar) safeAvatar = '/assets/images/avatars/genshin/chars/paimon.webp';
+            if (safeAvatar && typeof navAvatarInitials.replaceChildren === 'function' && typeof document.createElement === 'function') {
+                const img = document.createElement('img');
+                img.src = safeAvatar;
+                img.alt = '';
+                img.style.width = '100%';
+                img.style.height = '100%';
+                img.style.objectFit = safeAvatar.includes('/stickers/') ? 'contain' : 'cover';
+                img.style.borderRadius = '50%';
+                img.onerror = () => {
+                    navAvatarInitials.textContent = (currentUsername || 'NC').substring(0, 2).toUpperCase();
+                };
+                navAvatarInitials.style.overflow = 'hidden';
+                navAvatarInitials.style.background = '#101624';
+                navAvatarInitials.replaceChildren(img);
+            } else if (currentUsername) {
+                navAvatarInitials.innerText = currentUsername.substring(0,2).toUpperCase();
+            }
+        }
     } else {
         if(navAccountBtn) navAccountBtn.style.display = 'block';
         if(navUserProfile) navUserProfile.style.display = 'none';
@@ -2388,10 +2433,11 @@ async function initSupabaseLogic() {
             setupNavbar();
             
             try {
-                const { data } = await supabaseClient.from('user_roles').select('username, role').eq('id', session.user.id).single();
+                const { data } = await supabaseClient.from('user_roles').select('username, role, avatar_url').eq('id', session.user.id).single();
                 if (sequence !== authSequence) return;
                 if (data) {
                     localStorage.setItem('username', data.username || '');
+                    localStorage.setItem('userAvatarUrl', data.avatar_url || '');
                     verifiedRole = data.role || 'customer';
                     localStorage.setItem('userRole', verifiedRole);
                 }
@@ -2414,6 +2460,7 @@ async function initSupabaseLogic() {
             localStorage.removeItem('userId');
             localStorage.removeItem('userRole');
             localStorage.removeItem('username');
+            localStorage.removeItem('userAvatarUrl');
             currentUser = null;
             verifiedRole = 'guest';
             setupNavbar();

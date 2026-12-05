@@ -12,6 +12,61 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
 
+  const DEFAULT_AVATAR_URL = (window.GENSHIN_AVATAR_CATALOG && window.GENSHIN_AVATAR_CATALOG.defaultAvatar)
+    || '/assets/images/avatars/genshin/chars/paimon.webp';
+
+  function isSafeAvatarUrl(raw) {
+    const val = String(raw || '').trim();
+    if (!val) return true;
+    if (/^\/assets\/images\/[a-zA-Z0-9._\-\/]+$/.test(val) && !val.includes('..')) return true;
+    try {
+      const parsed = new URL(val);
+      return parsed.protocol === 'https:' && parsed.hostname === 'vqnuutdmcekqkbdvawlw.supabase.co';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function bindAvatarErrorFallback(imgEl) {
+    if (!imgEl || imgEl._hasAvatarErrFallback) return;
+    imgEl._hasAvatarErrFallback = true;
+    imgEl.addEventListener('error', () => {
+      if (!String(imgEl.src || '').endsWith('/chars/paimon.webp')) {
+        imgEl.src = DEFAULT_AVATAR_URL;
+        imgEl.classList.remove('hub-avatar-img--sticker');
+      }
+    });
+  }
+
+  function applyAvatarToDom(rawUrl) {
+    const clean = String(rawUrl || '').trim();
+    const valid = isSafeAvatarUrl(clean);
+    const resolved = (valid && clean) ? clean : DEFAULT_AVATAR_URL;
+    const isSticker = resolved.includes('/stickers/');
+
+    const avatarEl = document.getElementById('hubAvatarImg');
+    if (avatarEl) {
+      bindAvatarErrorFallback(avatarEl);
+      avatarEl.src = resolved;
+      avatarEl.classList.toggle('hub-avatar-img--sticker', isSticker);
+    }
+
+    const avatarInput = document.getElementById('settingsAvatarUrl');
+    if (avatarInput) avatarInput.value = (valid && clean) ? clean : DEFAULT_AVATAR_URL;
+
+    const settingsPreview = document.getElementById('settingsAvatarPreview');
+    if (settingsPreview) {
+      bindAvatarErrorFallback(settingsPreview);
+      settingsPreview.src = resolved;
+      settingsPreview.classList.toggle('hub-avatar-img--sticker', isSticker);
+    }
+
+    try {
+      localStorage.setItem('userAvatarUrl', (valid && clean) ? clean : '');
+    } catch (_) {}
+    return resolved;
+  }
+
   const formatVND = num => {
     const val = Number(num || 0);
     return val.toLocaleString('vi-VN') + ' VNĐ';
@@ -48,7 +103,7 @@
     checkin: { checked_in_today: false, check_in_date: null, reward_amount: 500 },
     counts: { total_orders: 0, boost_orders: 0, topup_orders: 0 },
     currentTab: 'orders',
-    currentOrderSubtab: 'boost',
+    currentOrderSubtab: 'all',
     orders: [],
     transactions: [],
     vouchers: [],
@@ -157,7 +212,7 @@
       username: 'NAMCUMZ',
       display_name: 'NAMCUMZ',
       role: 'customer',
-      avatar_url: '/assets/images/logo.jpg',
+      avatar_url: DEFAULT_AVATAR_URL,
       bio: 'Nhà lữ hành cấp 60',
       email: 'member@namcumz.io.vn',
       phone: '',
@@ -368,9 +423,9 @@
     const checkinBtn = document.getElementById('hubCheckinBtn');
 
     if (avatarEl) {
-      avatarEl.src = user.avatar_url || '/assets/images/logo.jpg';
       avatarEl.alt = user.display_name || 'Avatar';
     }
+    applyAvatarToDom(user.avatar_url || '');
 
     if (usernameEl) {
       usernameEl.textContent = user.display_name || user.username || 'NAMCUMZ';
@@ -419,10 +474,10 @@
     if (checkinBtn) {
       if (state.checkin.checked_in_today) {
         checkinBtn.disabled = true;
-        checkinBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> ĐÃ ĐIỂM DANH HÔM NAY';
+        checkinBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Đã điểm danh hôm nay';
       } else {
         checkinBtn.disabled = false;
-        checkinBtn.innerHTML = `<i class="fa-solid fa-gift"></i> ĐIỂM DANH NHẬN ${state.checkin.reward_amount}đ`;
+        checkinBtn.innerHTML = `<i class="fa-solid fa-gift"></i> Điểm danh nhận ${state.checkin.reward_amount}đ`;
       }
     }
   }
@@ -438,11 +493,11 @@
     const checkinBalVal = Number(state.wallet.checkin_balance || 0);
 
     if (balEl) {
-      balEl.innerHTML = `<span class="hub-vnd-symbol">☵</span> ${balVal.toLocaleString('vi-VN')} VNĐ`;
+      balEl.textContent = `${balVal.toLocaleString('vi-VN')}đ`;
     }
 
     if (checkinBalEl) {
-      checkinBalEl.innerHTML = `<span class="hub-vnd-symbol">☵</span> ${checkinBalVal.toLocaleString('vi-VN')} VNĐ`;
+      checkinBalEl.textContent = `${checkinBalVal.toLocaleString('vi-VN')}đ`;
     }
 
     // Update Wallet & Transactions Tab Stats
@@ -506,7 +561,7 @@
     if (nameInput) nameInput.value = user.display_name || '';
     if (bioInput) bioInput.value = user.bio || '';
     if (phoneInput) phoneInput.value = user.phone || '';
-    if (avatarInput) avatarInput.value = user.avatar_url || '';
+    applyAvatarToDom(user.avatar_url || '');
 
     // Referral Code & Link setup
     const refCode = 'NCZ-' + (user.id ? user.id.replace(/-/g, '').slice(0, 6).toUpperCase() : 'VIP888');
@@ -542,7 +597,9 @@
     // Handle deep-linking via hash
     const handleHash = () => {
       const hash = window.location.hash.replace('#', '');
-      if (hash && ['orders', 'wallet', 'vouchers', 'game-accounts', 'referral', 'security'].includes(hash)) {
+      if (hash && ['vouchers', 'referral'].includes(hash)) {
+        switchTab('orders');
+      } else if (hash && ['orders', 'wallet', 'game-accounts', 'security'].includes(hash)) {
         switchTab(hash);
       }
     };
@@ -624,12 +681,6 @@
 
       if (error) throw error;
       state.orders = (data || []).filter(o => o.kind !== 'deposit');
-      const hasBoost = state.orders.some(o => (o.kind === 'boost' || !o.kind) && o.kind !== 'topup' && o.kind !== 'game_card' && !String(o.content || '').includes('[Nạp Game]'));
-      const hasTopup = state.orders.some(o => o.kind === 'topup' || String(o.content || '').includes('[Nạp Game]'));
-      if (state.currentOrderSubtab === 'boost' && !hasBoost && hasTopup) {
-        state.currentOrderSubtab = 'topup';
-        document.querySelectorAll('[data-order-subtab]').forEach(b => b.classList.toggle('active', b.getAttribute('data-order-subtab') === 'topup'));
-      }
       renderOrders();
     } catch (err) {
       console.error('Lỗi tải đơn hàng:', err);
@@ -639,41 +690,105 @@
 
   window.profileReloadOrders = loadOrders;
 
+  function parseOrderPresentation(order) {
+    const raw = String(order.content || '').trim();
+    const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const firstLine = lines[0] || 'Đơn hàng dịch vụ';
+    let serverFromLine = '';
+    let group = '';
+    let title = firstLine;
+
+    const fullPrefix = firstLine.match(/^\[([^\]]+)\]\s*\[([^\]]+)\]\s*(.+)$/);
+    if (fullPrefix) {
+      serverFromLine = fullPrefix[1].trim();
+      group = fullPrefix[2].trim();
+      title = fullPrefix[3].trim();
+    } else {
+      const singlePrefix = firstLine.match(/^\[([^\]]+)\]\s*(.+)$/);
+      if (singlePrefix) {
+        serverFromLine = singlePrefix[1].trim();
+        title = singlePrefix[2].trim();
+      }
+    }
+
+    let loginMethod = '';
+    let notes = '';
+    let deadline = '';
+    for (let i = 1; i < lines.length; i++) {
+      const line = lines[i];
+      if (/^Phương thức:/i.test(line)) {
+        loginMethod = line.replace(/^Phương thức:/i, '').trim();
+      } else if (/^SĐT Zalo:/i.test(line)) {
+        // Omit raw phone from summary card clutter
+      } else if (/^Deadline:/i.test(line)) {
+        deadline = line.replace(/^Deadline:/i, '').trim();
+      } else if (/^Ghi chú:/i.test(line)) {
+        notes = line.replace(/^Ghi chú:/i, '').trim();
+      } else {
+        notes = notes ? notes + '\n' + line : line;
+      }
+    }
+
+    return {
+      title,
+      group,
+      server: order.game_server || serverFromLine || '',
+      loginMethod,
+      deadline,
+      notes
+    };
+  }
+
+  function getPaymentStatusMeta(order) {
+    const payStatus = String(order.payment_status || 'PENDING').toUpperCase();
+    const isPaid = payStatus === 'PAID' || (Number(order.price) > 0 && Number(order.paid_amount || 0) >= Number(order.price));
+    if (isPaid) return { isPaid: true, label: 'Đã thanh toán', color: '#34d399' };
+    if (payStatus === 'EXPIRED') return { isPaid: false, label: 'Hết hạn thanh toán', color: '#94a3b8' };
+    if (payStatus === 'FAILED') return { isPaid: false, label: 'Thanh toán thất bại', color: '#f87171' };
+    return { isPaid: false, label: 'Chờ thanh toán', color: '#f5d996' };
+  }
+
+  function getOrderStatusMeta(order, payMeta) {
+    if (order.cancelled) return { statusClass: 'status-cancelled', statusIcon: 'fa-ban', statusLabel: 'Đã hủy' };
+    if (order.status === 'hoan_thanh') return { statusClass: 'status-completed', statusIcon: 'fa-check', statusLabel: 'Hoàn thành' };
+    if (order.status === 'cho_nghiem_thu') return { statusClass: 'status-processing', statusIcon: 'fa-clipboard-check', statusLabel: 'Chờ nghiệm thu' };
+    if (order.status === 'dang_cay') return { statusClass: 'status-processing', statusIcon: 'fa-spinner fa-spin', statusLabel: 'Đang thực hiện' };
+    if (order.status === 'tam_dung') return { statusClass: 'status-pending', statusIcon: 'fa-pause', statusLabel: 'Tạm dừng' };
+    if (payMeta.isPaid) return { statusClass: 'status-paid', statusIcon: 'fa-circle-check', statusLabel: 'Đã thanh toán' };
+    if (String(order.payment_status || '').toUpperCase() === 'EXPIRED') return { statusClass: 'status-expired', statusIcon: 'fa-hourglass-end', statusLabel: 'Hết hạn' };
+    return { statusClass: 'status-pending', statusIcon: 'fa-clock', statusLabel: 'Chờ xử lý' };
+  }
+
   function renderOrders() {
     const grid = document.getElementById('hubOrdersList');
     if (!grid) return;
 
-    const subtab = state.currentOrderSubtab;
-    let filtered = [];
+    const isTopupOrder = o => o.kind === 'topup' || String(o.content || '').includes('[Nạp Game]');
+    const isBoostOrder = o => (o.kind === 'boost' || !o.kind) && !isTopupOrder(o) && o.kind !== 'game_card';
+    const isQuoteOrder = o => !o.price || Number(o.price) === 0;
 
-    if (subtab === 'boost') {
-      filtered = state.orders.filter(o => (o.kind === 'boost' || !o.kind) && o.kind !== 'topup' && o.kind !== 'game_card' && !String(o.content || '').includes('[Nạp Game]'));
-    } else if (subtab === 'topup') {
-      filtered = state.orders.filter(o => o.kind === 'topup' || String(o.content || '').includes('[Nạp Game]'));
-    } else if (subtab === 'cards') {
-      filtered = state.orders.filter(o => o.kind === 'game_card');
-    } else if (subtab === 'quotes') {
-      filtered = state.orders.filter(o => !o.price || o.price === 0);
-    }
+    const allCount = state.orders.length;
+    const topupCount = state.orders.filter(isTopupOrder).length;
+    const boostCount = state.orders.filter(isBoostOrder).length;
+    const quoteCount = state.orders.filter(isQuoteOrder).length;
+
+    const countMap = { hubCountAll: allCount, hubCountTopup: topupCount, hubCountBoost: boostCount, hubCountQuotes: quoteCount };
+    Object.entries(countMap).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(val);
+    });
+
+    const subtab = state.currentOrderSubtab;
+    let filtered = state.orders;
+    if (subtab === 'topup') filtered = state.orders.filter(isTopupOrder);
+    else if (subtab === 'boost') filtered = state.orders.filter(isBoostOrder);
+    else if (subtab === 'quotes') filtered = state.orders.filter(isQuoteOrder);
 
     if (!filtered.length) {
-      let emptyMsg = 'Bạn chưa đặt đơn cày thuê nào.';
-      let ctaLink = '/caythue.html';
-      let ctaText = 'Khám phá dịch vụ cày thuê';
-
-      if (subtab === 'topup') {
-        emptyMsg = 'Bạn chưa có đơn nạp game nào.';
-        ctaLink = '/napgame.html';
-        ctaText = 'Khám phá gói nạp game';
-      } else if (subtab === 'cards') {
-        emptyMsg = 'Bạn chưa mua thẻ game nào.';
-        ctaLink = '/napgame.html';
-        ctaText = 'Xem kho thẻ & gói nạp';
-      } else if (subtab === 'quotes') {
-        emptyMsg = 'Bạn chưa gửi yêu cầu báo giá nào.';
-        ctaLink = '/caythue.html';
-        ctaText = 'Gửi yêu cầu dịch vụ';
-      }
+      let emptyMsg = 'Bạn chưa có đơn hàng nào.';
+      if (subtab === 'topup') emptyMsg = 'Bạn chưa có đơn nạp game nào.';
+      else if (subtab === 'boost') emptyMsg = 'Bạn chưa đặt đơn cày thuê nào.';
+      else if (subtab === 'quotes') emptyMsg = 'Bạn chưa có đơn chờ báo giá nào.';
 
       grid.innerHTML = `
         <div class="hub-empty-card">
@@ -689,37 +804,15 @@
       const card = document.createElement('div');
       card.className = 'hub-order-card';
 
-      let statusClass = 'status-pending';
-      let statusIcon = 'fa-clock';
-      let statusLabel = 'Chờ xử lý';
-
-      if (order.cancelled) {
-        statusClass = 'status-cancelled';
-        statusIcon = 'fa-ban';
-        statusLabel = 'Đã hủy';
-      } else if (order.payment_status === 'PAID') {
-        if (order.status === 'hoan_thanh') {
-          statusClass = 'status-completed';
-          statusIcon = 'fa-check';
-          statusLabel = 'Hoàn thành';
-        } else {
-          statusClass = 'status-paid';
-          statusIcon = 'fa-circle-check';
-          statusLabel = 'Đã thanh toán';
-        }
-      } else if (order.status === 'dang_cay') {
-        statusClass = 'status-processing';
-        statusIcon = 'fa-spinner fa-spin';
-        statusLabel = 'Đang thực hiện';
-      } else if (order.payment_status === 'EXPIRED') {
-        statusClass = 'status-expired';
-        statusIcon = 'fa-hourglass-end';
-        statusLabel = 'Hết hạn';
-      }
-
-      const isTopup = order.kind === 'topup' || String(order.content || '').includes('[Nạp Game]');
-      const kindLabel = isTopup ? '💎 Nạp Game' : '🎮 Cày Thuê';
+      const payMeta = getPaymentStatusMeta(order);
+      const { statusClass, statusIcon, statusLabel } = getOrderStatusMeta(order, payMeta);
+      const isTopup = isTopupOrder(order);
+      const kindLabel = isTopup ? '<i class="fa-solid fa-gem"></i> Nạp game' : '<i class="fa-solid fa-compass"></i> Cày thuê';
       const priceText = order.price ? formatVND(order.price) : 'Chờ báo giá';
+      const parsed = parseOrderPresentation(order);
+      const chatDest = (typeof window.profileOrderDestination === 'function' ? window.profileOrderDestination(order.id) : '')
+        || `/dashboard.html?order=${encodeURIComponent(order.id || order.order_code)}&section=chat`;
+      const progressPct = !isTopup ? Math.min(100, Math.max(0, Number(order.progress) || 0)) : 0;
 
       card.innerHTML = `
         <div class="hub-order-header">
@@ -732,18 +825,34 @@
           </div>
         </div>
         <div class="hub-order-body">
-          <div style="font-weight: 600; color: #fff; margin-bottom: 4px;">${esc(order.content || 'Đơn hàng dịch vụ')}</div>
-          <div style="font-size: 0.8125rem; color: var(--text-muted);"><i class="fa-regular fa-clock"></i> ${formatDateTime(order.created_at)}</div>
-          ${order.game_server ? `<div style="font-size: 0.8125rem; color: var(--brand-cyan); margin-top: 4px;"><i class="fa-solid fa-server"></i> Máy chủ: ${esc(order.game_server)}</div>` : ''}
+          <div class="hub-order-title">${esc(parsed.title)}</div>
+          <div class="hub-order-meta-chips">
+            ${parsed.group ? `<span class="hub-order-chip">${esc(parsed.group)}</span>` : ''}
+            ${parsed.server ? `<span class="hub-order-chip"><i class="fa-solid fa-server"></i> ${esc(parsed.server)}</span>` : ''}
+            ${parsed.loginMethod ? `<span class="hub-order-chip">${esc(parsed.loginMethod)}</span>` : ''}
+            <span class="hub-order-chip"><i class="fa-regular fa-clock"></i> ${esc(formatDateTime(order.created_at))}</span>
+          </div>
+          ${progressPct > 0 && order.status !== 'hoan_thanh' ? `
+            <div class="hub-order-progress">
+              <div class="hub-order-progress-track"><div class="hub-order-progress-fill" style="width: ${progressPct}%;"></div></div>
+              <span>${progressPct}%</span>
+            </div>
+          ` : ''}
+          ${order.result_note ? `<div class="hub-order-note"><i class="fa-solid fa-circle-check"></i> ${esc(order.result_note)}</div>` : ''}
         </div>
         <div class="hub-order-footer">
           <div>
-            <div style="font-size: 0.6875rem; color: var(--text-muted); text-transform: uppercase;">Tổng tiền</div>
+            <div class="hub-order-price-label">Tổng tiền</div>
             <div class="hub-order-price">${priceText}</div>
           </div>
-          <button class="hub-order-btn-view" data-view-order="${order.id}">
-            <i class="fa-solid fa-eye"></i> Chi tiết
-          </button>
+          <div class="hub-order-actions">
+            <a class="hub-order-btn-chat" href="${esc(chatDest)}">
+              <i class="fa-regular fa-comments"></i> Trao đổi
+            </a>
+            <button type="button" class="hub-order-btn-view" data-view-order="${esc(order.id)}">
+              <i class="fa-solid fa-eye"></i> Chi tiết
+            </button>
+          </div>
         </div>
       `;
 
@@ -761,50 +870,95 @@
     const content = document.getElementById('hubOrderDetailContent');
     if (!modal || !content) return;
 
-    const due = Math.max(0, Number(order.price) - Number(order.paid_amount || 0));
-    const isPendingPayment = order.payment_status === 'PENDING' && order.quote_accepted === true && due > 0 && !order.cancelled && (!order.expires_at || new Date(order.expires_at) > new Date());
+    const totalPrice = Number(order.price || 0);
+    const paidAmount = Number(order.paid_amount || 0);
+    const due = Math.max(0, totalPrice - paidAmount);
+    const payMeta = getPaymentStatusMeta(order);
+    const statusMeta = getOrderStatusMeta(order, payMeta);
+    const parsed = parseOrderPresentation(order);
+    const isTopup = order.kind === 'topup' || String(order.content || '').includes('[Nạp Game]');
+    const isPendingPayment = !payMeta.isPaid && order.quote_accepted === true && due > 0 && !order.cancelled && (!order.expires_at || new Date(order.expires_at) > new Date());
     const canPayByWallet = isPendingPayment && order.kind !== 'deposit' && state.wallet.balance >= due;
 
     content.innerHTML = `
       <div style="display: flex; flex-direction: column; gap: 14px;">
         <div style="background: rgba(10, 14, 26, 0.7); border-radius: 10px; padding: 14px; border: 1px solid rgba(255, 255, 255, 0.06);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <span style="font-size: 0.8125rem; color: var(--text-muted);">MÃ ĐƠN HÀNG</span>
-            <span style="font-family: monospace; font-weight: 700; color: #00f0ff;">${esc(order.order_code)}</span>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px;">
+            <span style="font-size: 0.8125rem; color: var(--text-muted);">Mã đơn hàng</span>
+            <span style="font-family: monospace; font-weight: 700; color: #70dce5; word-break: break-all;">${esc(order.order_code)}</span>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <span style="font-size: 0.8125rem; color: var(--text-muted);">LOẠI DỊCH VỤ</span>
-            <span style="font-weight: 700; color: #fff;">${order.kind === 'topup' ? 'Nạp Game' : 'Cày Thuê'}</span>
+            <span style="font-size: 0.8125rem; color: var(--text-muted);">Loại dịch vụ</span>
+            <span style="font-weight: 700; color: #fff;">${isTopup ? 'Nạp game' : 'Cày thuê'}</span>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <span style="font-size: 0.8125rem; color: var(--text-muted);">NGÀY TẠO</span>
+            <span style="font-size: 0.8125rem; color: var(--text-muted);">Trạng thái đơn</span>
+            <span style="font-weight: 700; color: #f8fafc;">${esc(statusMeta.statusLabel)}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span style="font-size: 0.8125rem; color: var(--text-muted);">Ngày tạo</span>
             <span style="color: var(--text-secondary);">${formatDateTime(order.created_at)}</span>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <span style="font-size: 0.8125rem; color: var(--text-muted);">MÃ THANH TOÁN (REF)</span>
-            <span style="font-family: monospace; color: #ffb800; font-weight: 700;">${esc(order.payment_reference || '—')}</span>
+            <span style="font-size: 0.8125rem; color: var(--text-muted);">Mã chuyển khoản</span>
+            <span style="font-family: monospace; color: #f5d996; font-weight: 700;">${esc(order.payment_reference || '—')}</span>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-size: 0.8125rem; color: var(--text-muted);">TRẠNG THÁI THANH TOÁN</span>
-            <span style="font-weight: 800; color: ${order.payment_status === 'PAID' ? '#10b981' : '#f59e0b'};">${esc(order.payment_status)}</span>
+            <span style="font-size: 0.8125rem; color: var(--text-muted);">Thanh toán</span>
+            <span style="font-weight: 700; color: ${payMeta.color};">${esc(payMeta.label)}</span>
           </div>
         </div>
 
         <div style="background: rgba(10, 14, 26, 0.7); border-radius: 10px; padding: 14px; border: 1px solid rgba(255, 255, 255, 0.06);">
-          <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px;">NỘI DUNG ĐƠN HÀNG</div>
-          <div style="font-size: 0.9375rem; color: #fff; line-height: 1.5;">${esc(order.content || 'Không có mô tả')}</div>
-          ${order.game_server ? `<div style="margin-top: 8px; font-size: 0.8125rem; color: var(--brand-cyan);">Máy chủ: ${esc(order.game_server)}</div>` : ''}
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 6px;">Nội dung dịch vụ</div>
+          <div style="font-size: 0.95rem; font-weight: 700; color: #fff; line-height: 1.5;">${esc(parsed.title)}</div>
+          <div class="hub-order-meta-chips" style="margin-top: 8px;">
+            ${parsed.group ? `<span class="hub-order-chip">${esc(parsed.group)}</span>` : ''}
+            ${parsed.server ? `<span class="hub-order-chip">Server: ${esc(parsed.server)}</span>` : ''}
+            ${parsed.loginMethod ? `<span class="hub-order-chip">Đăng nhập: ${esc(parsed.loginMethod)}</span>` : ''}
+            ${parsed.deadline ? `<span class="hub-order-chip">Thời hạn: ${esc(parsed.deadline)}</span>` : ''}
+          </div>
+          ${parsed.notes ? `<div style="margin-top: 8px; font-size: 0.82rem; color: #cbd5e1; white-space: pre-wrap;">Ghi chú: ${esc(parsed.notes)}</div>` : ''}
         </div>
 
-        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(0, 240, 255, 0.08); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 10px;">
-          <span style="font-weight: 700; color: var(--text-secondary);">TỔNG THANH TOÁN</span>
-          <span style="font-size: 1.25rem; font-weight: 900; color: #00f0ff;">${order.price ? formatVND(due) : 'Chờ báo giá'}</span>
+        ${!isTopup && Number(order.progress) > 0 ? `
+          <div style="background: rgba(10, 14, 26, 0.7); border-radius: 10px; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, 0.06);">
+            <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 6px;">
+              <span style="color: var(--text-muted);">Tiến độ thực hiện</span>
+              <strong style="color: #70dce5;">${Math.min(100, Math.max(0, Number(order.progress) || 0))}%</strong>
+            </div>
+            <div class="hub-order-progress-track"><div class="hub-order-progress-fill" style="width: ${Math.min(100, Math.max(0, Number(order.progress) || 0))}%;"></div></div>
+          </div>
+        ` : ''}
+
+        ${order.result_note ? `
+          <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28); border-radius: 10px; padding: 12px 14px;">
+            <div style="font-size: 0.75rem; font-weight: 700; color: #34d399; margin-bottom: 4px;">Ghi chú bàn giao từ Shop</div>
+            <div style="font-size: 0.875rem; color: #e2e8f0; white-space: pre-wrap;">${esc(order.result_note)}</div>
+          </div>
+        ` : ''}
+
+        <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; background: rgba(226, 192, 125, 0.08); border: 1px solid rgba(226, 192, 125, 0.25); border-radius: 10px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: 600; color: var(--text-secondary);">Tổng giá đơn</span>
+            <span style="font-size: 1.05rem; font-weight: 800; color: #f8fafc; font-variant-numeric: tabular-nums;">${totalPrice ? formatVND(totalPrice) : 'Chờ báo giá'}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Đã thanh toán</span>
+            <span style="font-weight: 700; color: ${payMeta.isPaid ? '#34d399' : '#cbd5e1'}; font-variant-numeric: tabular-nums;">${formatVND(paidAmount)}</span>
+          </div>
+          ${due > 0 && totalPrice > 0 ? `
+            <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.1);">
+              <span style="font-weight: 700; color: #f5d996;">Còn cần thanh toán</span>
+              <span style="font-size: 1.15rem; font-weight: 800; color: #f5d996; font-variant-numeric: tabular-nums;">${formatVND(due)}</span>
+            </div>
+          ` : ''}
         </div>
 
         ${order.status === 'hoan_thanh' ? `
           <div style="background: rgba(16, 185, 129, 0.07); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 10px; padding: 14px;">
-            <div style="font-size: 0.75rem; font-weight: 800; color: #10b981; text-transform: uppercase; margin-bottom: 8px;">
-              <i class="fa-solid fa-star"></i> ĐÁNH GIÁ DỊCH VỤ
+            <div style="font-size: 0.78rem; font-weight: 700; color: #34d399; margin-bottom: 8px;">
+              <i class="fa-solid fa-star"></i> Đánh giá dịch vụ
             </div>
             ${order.rating ? `
               <div style="color: #fbbf24; font-weight: 800; margin-bottom: 4px;">
@@ -814,23 +968,22 @@
             ` : `
               <div style="display: flex; flex-direction: column; gap: 8px;">
                 <select id="hubRateStars" class="hub-form-select" style="padding: 8px 12px;">
-                  <option value="5">★★★★★ — 5 Sao (Rất hài lòng)</option>
-                  <option value="4">★★★★☆ — 4 Sao (Hài lòng)</option>
-                  <option value="3">★★★☆☆ — 3 Sao (Bình thường)</option>
-                  <option value="2">★★☆☆☆ — 2 Sao (Cần cải thiện)</option>
-                  <option value="1">★☆☆☆☆ — 1 Sao (Không hài lòng)</option>
+                  <option value="5">★★★★★ · 5 sao (Rất hài lòng)</option>
+                  <option value="4">★★★★☆ · 4 sao (Hài lòng)</option>
+                  <option value="3">★★★☆☆ · 3 sao (Bình thường)</option>
+                  <option value="2">★★☆☆☆ · 2 sao (Cần cải thiện)</option>
+                  <option value="1">★☆☆☆☆ · 1 sao (Không hài lòng)</option>
                 </select>
                 <input type="text" id="hubRateComment" class="hub-form-input" placeholder="Nhập nhận xét của bạn về đơn hàng..." maxlength="500">
-                <button type="button" id="hubBtnSubmitRate" class="hub-btn-submit" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #1a0f00;">
-                  <i class="fa-solid fa-paper-plane"></i> Gửi Đánh Giá Đơn Hàng
+                <button type="button" id="hubBtnSubmitRate" class="hub-btn-submit" style="background: linear-gradient(135deg, #ecd093 0%, #c9a050 100%); color: #17140d;">
+                  <i class="fa-solid fa-paper-plane"></i> Gửi đánh giá đơn hàng
                 </button>
               </div>
             `}
           </div>
         ` : ''}
-        </div>
 
-        <div style="display: flex; gap: 10px; margin-top: 8px; flex-direction: column;">
+        <div style="display: flex; gap: 10px; margin-top: 4px; flex-direction: column;">
           ${canPayByWallet ? `
             <button id="hubBtnPayOrderWallet" class="hub-btn-submit" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff;">
               <i class="fa-solid fa-wallet"></i> Thanh toán bằng số dư ví (${formatVND(state.wallet.balance)})
@@ -841,7 +994,7 @@
               <i class="fa-solid fa-qrcode"></i> Quét mã VietQR thanh toán ngay
             </a>
           ` : ''}
-          <a href="${(typeof window.profileOrderDestination === 'function' ? window.profileOrderDestination(order.id) : '') || `/dashboard.html?order=${encodeURIComponent(order.id || order.order_code)}&section=chat`}" class="hub-wallet-btn-history" style="text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+          <a href="${(typeof window.profileOrderDestination === 'function' ? window.profileOrderDestination(order.id) : '') || `/dashboard.html?order=${encodeURIComponent(order.id || order.order_code)}&section=chat`}" class="hub-wallet-btn-history" style="text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px;">
             <i class="fa-solid fa-comments"></i> Mở cuộc trò chuyện của đơn ↗
           </a>
         </div>
@@ -851,13 +1004,13 @@
     const payWalletBtn = document.getElementById('hubBtnPayOrderWallet');
     if (payWalletBtn) {
       payWalletBtn.addEventListener('click', async () => {
-        if (!(typeof window.showNamcumzConfirm === 'function' ? await window.showNamcumzConfirm(`Xác nhận thanh toán ${formatVND(due)} từ số dư ví cho đơn hàng ${order.order_code}?`, { title: 'XÁC NHẬN THANH TOÁN VÍ', okText: 'THANH TOÁN NGAY', cancelText: 'HỦY' }) : confirm(`Xác nhận thanh toán ${formatVND(due)} từ số dư ví cho đơn hàng ${order.order_code}?`))) return;
+        if (!(typeof window.showNamcumzConfirm === 'function' ? await window.showNamcumzConfirm(`Xác nhận thanh toán ${formatVND(due)} từ số dư ví cho đơn hàng ${order.order_code}?`, { title: 'Xác nhận thanh toán ví', okText: 'Thanh toán ngay', cancelText: 'Hủy' }) : confirm(`Xác nhận thanh toán ${formatVND(due)} từ số dư ví cho đơn hàng ${order.order_code}?`))) return;
         payWalletBtn.disabled = true;
         payWalletBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang xử lý thanh toán...';
 
         try {
           const client = window.supabaseClient;
-          const res = await window.OrderAPI.payByWallet(client, state.user.id, order.id);
+          await window.OrderAPI.payByWallet(client, state.user.id, order.id);
           showToast('Thanh toán thành công qua số dư ví!', 'success');
           closeModal('hubOrderDetailModal');
           await loadProfileSummary();
@@ -878,14 +1031,14 @@
         rateBtn.disabled = true;
         rateBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang gửi...';
         try {
-          await window.OrderAPI.action(window.supabaseClient, order.id, Number(order.version || 1), 'rate', { rating, comment });
+          await window.OrderAPI.action(window.supabaseClient, state.user.id, order, 'review', { rating, comment });
           showToast('Cảm ơn bạn đã gửi đánh giá đơn hàng!', 'success');
           closeModal('hubOrderDetailModal');
           loadOrders();
         } catch (err) {
           showToast(err.message || 'Không thể gửi đánh giá lúc này.', 'error');
           rateBtn.disabled = false;
-          rateBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Gửi Đánh Giá Đơn Hàng';
+          rateBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Gửi đánh giá đơn hàng';
         }
       });
     }
@@ -1061,12 +1214,15 @@
           </button>
         </div>
         <div class="hub-game-acc-details">
-          <div class="hub-game-acc-row"><span>UID:</span><strong style="color: #00f0ff;">${esc(acc.uid)}</strong></div>
+          <div class="hub-game-acc-row"><span>UID:</span><span style="display:inline-flex;align-items:center;gap:6px;"><strong style="color: #70dce5;">${esc(acc.uid)}</strong><button type="button" class="hub-order-btn-view" style="padding:2px 8px;font-size:0.72rem;" data-copy-uid="${esc(acc.uid)}">Copy</button></span></div>
           <div class="hub-game-acc-row"><span>Server:</span><span>${esc(acc.server)}</span></div>
           <div class="hub-game-acc-row"><span>Nickname:</span><span>${esc(acc.nickname)}</span></div>
           ${acc.notes ? `<div class="hub-game-acc-row"><span>Ghi chú:</span><span>${esc(acc.notes)}</span></div>` : ''}
         </div>
       `;
+      card.querySelector('[data-copy-uid]')?.addEventListener('click', (e) => {
+        window.copyToClipboard(e.currentTarget.getAttribute('data-copy-uid') || '', 'Đã sao chép UID!');
+      });
       grid.appendChild(card);
     });
   }
@@ -1211,6 +1367,10 @@
           showToast('Tên hiển thị không được để trống.', 'error');
           return;
         }
+        if (!isSafeAvatarUrl(avatar)) {
+          showToast('Link avatar chỉ hỗ trợ ảnh trong kho Genshin hoặc đường dẫn HTTPS hợp lệ.', 'error');
+          return;
+        }
 
         const btn = profileForm.querySelector('button[type="submit"]');
         btn.disabled = true;
@@ -1230,6 +1390,8 @@
             await client.auth.updateUser({ data: { phone } });
           }
 
+          if (state.profile) state.profile.avatar_url = avatar || '';
+          applyAvatarToDom(avatar || '');
           showToast('Cập nhật hồ sơ thành công!', 'success');
           await loadProfileSummary();
         } catch (err) {
@@ -1277,16 +1439,7 @@
       });
     }
 
-    // Avatar Presets Click
-    document.querySelectorAll('[data-avatar-preset]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const url = btn.getAttribute('data-avatar-preset');
-        const input = document.getElementById('settingsAvatarUrl');
-        if (input) input.value = url;
-        closeModal('hubAvatarPickerModal');
-        showToast('Đã chọn avatar! Nhấn "Lưu thay đổi hồ sơ" để hoàn tất.');
-      });
-    });
+    initAvatarPicker();
   }
 
   // Deposit Modal Event Binding (Extracted to prevent duplicate global listeners)
@@ -1502,8 +1655,389 @@
     initDepositModalEvents();
   }
 
+  // Genshin Avatar & Sticker Picker
+  const avatarPickerState = {
+    initialized: false,
+    loaded: false,
+    category: 'chars',
+    elementFilter: 'all',
+    setFilter: 'all',
+    stickerCharFilter: 'all',
+    query: '',
+    pageSize: 60,
+    renderedCount: 0,
+    filtered: [],
+    selectedUrl: '',
+    catalog: { chars: [], costumes: [], stickers: [], sets: [] },
+    byUrl: new Map()
+  };
+
+  function normalizeSearchText(str) {
+    return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
+  function buildAvatarCatalog() {
+    if (avatarPickerState.loaded) return;
+    avatarPickerState.loaded = true;
+    const raw = window.GENSHIN_AVATAR_CATALOG || {};
+    const base = raw.base || '/assets/images/avatars/genshin/';
+    const elementLabels = {
+      Pyro: 'Hỏa', Hydro: 'Thủy', Anemo: 'Phong', Electro: 'Lôi',
+      Dendro: 'Thảo', Cryo: 'Băng', Geo: 'Nham', Multi: 'Đa nguyên tố', Special: 'Đặc biệt'
+    };
+
+    const chars = (raw.chars || []).map(([slug, name, element, rank]) => {
+      const url = base + "chars/" + slug + ".webp";
+      const item = {
+        url,
+        name,
+        category: 'chars',
+        element: element || 'Special',
+        rank: Number(rank || 4),
+        meta: 'Nhân vật · ' + (elementLabels[element] || element || 'Genshin'),
+        searchKey: normalizeSearchText(name + ' ' + slug + ' ' + (element || '') + ' ' + (elementLabels[element] || ''))
+      };
+      avatarPickerState.byUrl.set(url, item);
+      return item;
+    });
+
+    const costumes = (raw.costumes || []).map(([slug, name]) => {
+      const url = base + "costumes/" + slug + ".webp";
+      const item = {
+        url,
+        name,
+        category: 'costumes',
+        meta: 'Trang phục chính thức',
+        searchKey: normalizeSearchText(name + ' ' + slug + ' trang phuc costume')
+      };
+      avatarPickerState.byUrl.set(url, item);
+      return item;
+    });
+
+    const setNames = new Set();
+    const stickers = (raw.stickers || []).map(([slug, name, setLabel]) => {
+      const url = base + "stickers/" + slug + ".webp";
+      const label = setLabel || 'Đặc biệt';
+      setNames.add(label);
+      const item = {
+        url,
+        name,
+        category: 'stickers',
+        setLabel: label,
+        meta: 'Sticker Paimon · ' + label,
+        searchKey: normalizeSearchText(name + ' ' + label + ' ' + slug + ' sticker')
+      };
+      avatarPickerState.byUrl.set(url, item);
+      return item;
+    });
+
+    avatarPickerState.catalog = { chars, costumes, stickers, sets: Array.from(setNames) };
+
+    const cChars = document.getElementById('hubAvatarCatCountChars');
+    const cCostumes = document.getElementById('hubAvatarCatCountCostumes');
+    const cStickers = document.getElementById('hubAvatarCatCountStickers');
+    if (cChars) cChars.textContent = String(chars.length);
+    if (cCostumes) cCostumes.textContent = String(costumes.length);
+    if (cStickers) cStickers.textContent = String(stickers.length);
+  }
+
+  function updateAvatarPreview(url) {
+    avatarPickerState.selectedUrl = url || DEFAULT_AVATAR_URL;
+    const item = avatarPickerState.byUrl.get(avatarPickerState.selectedUrl);
+    const imgEl = document.getElementById('hubAvatarPreviewImg');
+    const nameEl = document.getElementById('hubAvatarPreviewName');
+    const metaEl = document.getElementById('hubAvatarPreviewMeta');
+    if (imgEl) {
+      bindAvatarErrorFallback(imgEl);
+      imgEl.src = avatarPickerState.selectedUrl;
+      imgEl.classList.toggle('hub-avatar-img--sticker', avatarPickerState.selectedUrl.includes('/stickers/'));
+    }
+    if (nameEl) nameEl.textContent = item ? item.name : 'Avatar tùy chỉnh';
+    if (metaEl) metaEl.textContent = item ? item.meta : avatarPickerState.selectedUrl;
+
+    document.querySelectorAll('#hubAvatarGrid .hub-avatar-tile').forEach(tile => {
+      tile.classList.toggle('selected', tile.getAttribute('data-avatar-url') === avatarPickerState.selectedUrl);
+    });
+  }
+
+  function renderAvatarSubfilters() {
+    const container = document.getElementById('hubAvatarSubfilters');
+    if (!container) return;
+    const cat = avatarPickerState.category;
+
+    if (cat === 'chars') {
+      const elements = [
+        ['all', 'Tất cả'], ['Pyro', 'Hỏa'], ['Hydro', 'Thủy'], ['Anemo', 'Phong'],
+        ['Electro', 'Lôi'], ['Dendro', 'Thảo'], ['Cryo', 'Băng'], ['Geo', 'Nham']
+      ];
+      container.innerHTML = elements.map(([val, label]) =>
+        '<button type="button" class="hub-avatar-chip' + (avatarPickerState.elementFilter === val ? ' active' : '') + '" data-avatar-el="' + val + '">' + esc(label) + '</button>'
+      ).join('');
+      container.querySelectorAll('[data-avatar-el]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          avatarPickerState.elementFilter = btn.getAttribute('data-avatar-el') || 'all';
+          renderAvatarSubfilters();
+          renderAvatarGrid(true);
+        });
+      });
+      return;
+    }
+
+    if (cat === 'stickers') {
+      const popularChars = [
+        ['all', 'Tất cả'], ['paimon', 'Paimon'], ['furina', 'Furina'], ['hu tao', 'Hu Tao'],
+        ['raiden', 'Raiden'], ['nahida', 'Nahida'], ['zhongli', 'Zhongli'],
+        ['ayaka', 'Ayaka'], ['kazuha', 'Kazuha'], ['mavuika', 'Mavuika']
+      ];
+      const setOptions = ['<option value="all">Tất cả bộ Sticker</option>'].concat(
+        avatarPickerState.catalog.sets.map(setName =>
+          '<option value="' + esc(setName) + '"' + (avatarPickerState.setFilter === setName ? ' selected' : '') + '>' + esc(setName) + '</option>'
+        )
+      ).join('');
+
+      container.innerHTML = '<select id="hubAvatarSetSelect" class="hub-avatar-set-select" aria-label="Lọc theo bộ sticker">' + setOptions + '</select>' +
+        popularChars.map(([val, label]) =>
+          '<button type="button" class="hub-avatar-chip' + (avatarPickerState.stickerCharFilter === val ? ' active' : '') + '" data-sticker-char="' + esc(val) + '">' + esc(label) + '</button>'
+        ).join('');
+
+      const selectEl = document.getElementById('hubAvatarSetSelect');
+      if (selectEl) {
+        selectEl.addEventListener('change', () => {
+          avatarPickerState.setFilter = selectEl.value || 'all';
+          renderAvatarGrid(true);
+        });
+      }
+      container.querySelectorAll('[data-sticker-char]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          avatarPickerState.stickerCharFilter = btn.getAttribute('data-sticker-char') || 'all';
+          renderAvatarSubfilters();
+          renderAvatarGrid(true);
+        });
+      });
+      return;
+    }
+
+    container.innerHTML = '<span style="font-size:0.78rem;color:#94a3b8;">28 trang phục nhân vật chính thức trong Genshin Impact.</span>';
+  }
+
+  function filterAvatarItems() {
+    const cat = avatarPickerState.category;
+    const list = avatarPickerState.catalog[cat] || [];
+    const q = normalizeSearchText(avatarPickerState.query.trim());
+    return list.filter(item => {
+      if (cat === 'chars' && avatarPickerState.elementFilter !== 'all' && item.element !== avatarPickerState.elementFilter && item.element !== 'Multi') return false;
+      if (cat === 'stickers') {
+        if (avatarPickerState.setFilter !== 'all' && item.setLabel !== avatarPickerState.setFilter) return false;
+        if (avatarPickerState.stickerCharFilter !== 'all' && !item.searchKey.includes(avatarPickerState.stickerCharFilter)) return false;
+      }
+      if (q && !item.searchKey.includes(q)) return false;
+      return true;
+    });
+  }
+
+  function renderAvatarGrid(reset) {
+    const grid = document.getElementById('hubAvatarGrid');
+    const countEl = document.getElementById('hubAvatarResultCount');
+    const loadMoreWrap = document.getElementById('hubAvatarLoadMoreWrap');
+    const loadMoreBtn = document.getElementById('hubAvatarLoadMoreBtn');
+    if (!grid) return;
+
+    if (reset) {
+      avatarPickerState.filtered = filterAvatarItems();
+      avatarPickerState.renderedCount = 0;
+      grid.innerHTML = '';
+    }
+
+    const total = avatarPickerState.filtered.length;
+    if (!total) {
+      grid.innerHTML = '<div class="hub-avatar-empty">Không tìm thấy icon hoặc sticker phù hợp. Hãy thử từ khóa khác (VD: Furina, Paimon, Ayaka...).</div>';
+      if (countEl) countEl.textContent = '0 mục';
+      if (loadMoreWrap) loadMoreWrap.hidden = true;
+      return;
+    }
+
+    const start = avatarPickerState.renderedCount;
+    const end = Math.min(total, start + avatarPickerState.pageSize);
+    const slice = avatarPickerState.filtered.slice(start, end);
+    avatarPickerState.renderedCount = end;
+
+    const frag = document.createDocumentFragment();
+    slice.forEach(item => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hub-avatar-tile' + (item.url === avatarPickerState.selectedUrl ? ' selected' : '');
+      btn.setAttribute('data-avatar-url', item.url);
+      btn.title = item.name + ' (' + item.meta + ')';
+
+      const img = document.createElement('img');
+      img.className = 'hub-avatar-tile-img' + (item.category === 'stickers' ? ' is-sticker' : '');
+      img.src = item.url;
+      img.alt = item.name;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+
+      const label = document.createElement('span');
+      label.className = 'hub-avatar-tile-name';
+      label.textContent = item.name;
+
+      btn.appendChild(img);
+      btn.appendChild(label);
+      btn.addEventListener('click', () => updateAvatarPreview(item.url));
+      btn.addEventListener('dblclick', () => { updateAvatarPreview(item.url); savePickedAvatar(); });
+      frag.appendChild(btn);
+    });
+    grid.appendChild(frag);
+
+    if (countEl) countEl.textContent = 'Hiển thị ' + avatarPickerState.renderedCount + ' / ' + total;
+    if (loadMoreWrap && loadMoreBtn) {
+      const remaining = total - avatarPickerState.renderedCount;
+      loadMoreWrap.hidden = remaining <= 0;
+      if (remaining > 0) loadMoreBtn.textContent = "Xem thêm (" + remaining + " mục còn lại)";
+    }
+  }
+
+  async function savePickedAvatar() {
+    const selectedUrl = avatarPickerState.selectedUrl || DEFAULT_AVATAR_URL;
+    if (!isSafeAvatarUrl(selectedUrl)) {
+      showToast('Đường dẫn avatar không hợp lệ.', 'error');
+      return;
+    }
+
+    const applyBtn = document.getElementById('hubAvatarApplyBtn');
+    const origHtml = applyBtn ? applyBtn.innerHTML : '';
+    if (applyBtn) {
+      applyBtn.disabled = true;
+      applyBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang lưu...';
+    }
+
+    try {
+      const client = window.supabaseClient;
+      if (client && state.user && state.user.id) {
+        const { error } = await client.from('user_roles').update({ avatar_url: selectedUrl }).eq('id', state.user.id);
+        if (error) throw error;
+      }
+      if (state.profile) state.profile.avatar_url = selectedUrl;
+      applyAvatarToDom(selectedUrl);
+      closeModal('hubAvatarPickerModal');
+      showToast('Đã cập nhật avatar mới!', 'success');
+    } catch (err) {
+      showToast('Lỗi lưu avatar: ' + (err?.message || 'Không xác định'), 'error');
+    } finally {
+      if (applyBtn) {
+        applyBtn.disabled = false;
+        applyBtn.innerHTML = origHtml || '<i class="fa-solid fa-check"></i> Áp dụng avatar này';
+      }
+    }
+  }
+
+  function resetAvatarPickerForOpen() {
+    buildAvatarCatalog();
+    const currentUrl = (state.profile && state.profile.avatar_url && isSafeAvatarUrl(state.profile.avatar_url))
+      ? state.profile.avatar_url
+      : DEFAULT_AVATAR_URL;
+    const cat = currentUrl.includes('/stickers/') ? 'stickers' : (currentUrl.includes('/costumes/') ? 'costumes' : 'chars');
+    avatarPickerState.category = cat;
+    avatarPickerState.elementFilter = 'all';
+    avatarPickerState.setFilter = 'all';
+    avatarPickerState.stickerCharFilter = 'all';
+    avatarPickerState.query = '';
+    const searchInput = document.getElementById('hubAvatarSearch');
+    if (searchInput) searchInput.value = '';
+    document.querySelectorAll('[data-avatar-cat]').forEach(t => {
+      const active = t.getAttribute('data-avatar-cat') === cat;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    updateAvatarPreview(currentUrl);
+    renderAvatarSubfilters();
+    renderAvatarGrid(true);
+  }
+
+  function openAvatarPickerModal() {
+    openModal('hubAvatarPickerModal');
+  }
+
+  function initAvatarPicker() {
+    if (avatarPickerState.initialized) return;
+    avatarPickerState.initialized = true;
+
+    document.querySelectorAll('[data-open-avatar-picker]').forEach(el => {
+      el.addEventListener('click', (e) => { e.stopPropagation(); openAvatarPickerModal(); });
+      if (el.getAttribute('role') === 'button') {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAvatarPickerModal(); }
+        });
+      }
+    });
+
+    document.querySelectorAll('[data-avatar-cat]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const cat = tab.getAttribute('data-avatar-cat') || 'chars';
+        avatarPickerState.category = cat;
+        document.querySelectorAll('[data-avatar-cat]').forEach(t => {
+          const active = t.getAttribute('data-avatar-cat') === cat;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        renderAvatarSubfilters();
+        renderAvatarGrid(true);
+      });
+    });
+
+    const searchInput = document.getElementById('hubAvatarSearch');
+    if (searchInput) {
+      let timer = null;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          avatarPickerState.query = searchInput.value || '';
+          renderAvatarGrid(true);
+        }, 140);
+      });
+    }
+
+    const loadMoreBtn = document.getElementById('hubAvatarLoadMoreBtn');
+    if (loadMoreBtn) loadMoreBtn.addEventListener('click', () => renderAvatarGrid(false));
+
+    const applyBtn = document.getElementById('hubAvatarApplyBtn');
+    if (applyBtn) applyBtn.addEventListener('click', savePickedAvatar);
+
+    const resetDefaultBtn = document.getElementById('hubResetDefaultAvatarBtn');
+    if (resetDefaultBtn) {
+      resetDefaultBtn.addEventListener('click', async () => {
+        resetDefaultBtn.disabled = true;
+        try {
+          const client = window.supabaseClient;
+          if (client && state.user && state.user.id) {
+            const { error } = await client.from('user_roles').update({ avatar_url: DEFAULT_AVATAR_URL }).eq('id', state.user.id);
+            if (error) throw error;
+          }
+          if (state.profile) state.profile.avatar_url = DEFAULT_AVATAR_URL;
+          applyAvatarToDom(DEFAULT_AVATAR_URL);
+          showToast('Đã đặt lại avatar mặc định (Paimon)!', 'success');
+        } catch (err) {
+          showToast('Lỗi đặt lại avatar: ' + (err?.message || 'Không xác định'), 'error');
+        } finally {
+          resetDefaultBtn.disabled = false;
+        }
+      });
+    }
+
+    const settingsAvatarInput = document.getElementById('settingsAvatarUrl');
+    if (settingsAvatarInput) {
+      settingsAvatarInput.addEventListener('input', () => {
+        const val = settingsAvatarInput.value.trim();
+        const preview = document.getElementById('settingsAvatarPreview');
+        if (preview) preview.src = (val && isSafeAvatarUrl(val)) ? val : DEFAULT_AVATAR_URL;
+      });
+    }
+  }
+
   // Modal Open / Close Helpers
   function openModal(modalId) {
+    if (modalId === 'hubAvatarPickerModal') {
+      resetAvatarPickerForOpen();
+    }
     const modal = document.getElementById(modalId);
     if (modal) {
       modal.classList.add('active');
