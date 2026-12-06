@@ -1053,7 +1053,7 @@ body.ng-page:has(.ng-detail-layout) .ng-zalo-float{display:none}
 }
 @media(max-width:480px){.ng-detail-header{min-height:250px}.ng-detail-block#orderInfoBlock,.ng-detail-block:has(#gameDescription),.ng-detail-block:has(.ng-faq-list),.ng-detail-block:has(#reviewList){padding:16px}}
 /* ACTIVE COLOR, PAGE CANVAS AND STATUS BAND */
-.ng-page { --ui-accent:#70dce5; --ng-hover:rgba(112,220,229,.11); --ng-active:rgba(112,220,229,.18); background-image:linear-gradient(180deg,rgba(7,9,18,.94),rgba(7,9,18,.86)),url('/assets/images/games/genshin_banner.jpg'); background-position:center top; background-size:cover; background-attachment:fixed; }
+.ng-page { --ui-accent:#70dce5; --ng-hover:rgba(112,220,229,.11); --ng-active:rgba(112,220,229,.18); background-image:linear-gradient(180deg,rgba(7,9,18,.94),rgba(7,9,18,.86)),url('/assets/images/games/genshin_banner.jpg?v=20261206-v73'); background-position:center top; background-size:cover; background-attachment:fixed; }
 .ng-detail-type-badge { border-color:rgba(112,220,229,.28); }
 .ng-pkg-card.selected { background:rgba(112,220,229,.08); border-color:var(--ui-accent); box-shadow:0 0 16px rgba(112,220,229,.22); }
 .ng-pkg-card:hover .ng-pkg-img { filter:drop-shadow(0 6px 14px rgba(112,220,229,.3)); }

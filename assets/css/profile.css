@@ -8,7 +8,7 @@
   background-color: #070a14;
   background-image: 
     linear-gradient(rgba(7, 10, 20, 0.85), rgba(7, 10, 20, 0.94)),
-    url('/assets/images/games/genshin_banner.jpg');
+    url('/assets/images/games/genshin_banner.jpg?v=20261206-v73');
   background-repeat: no-repeat;
   background-position: center top;
   background-size: cover;

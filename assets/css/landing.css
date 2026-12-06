@@ -48,7 +48,7 @@ body.landing-page {
   background-image: 
     radial-gradient(ellipse at 50% 0%, rgba(139, 92, 246, 0.12) 0%, transparent 60%),
     linear-gradient(180deg, rgba(7, 9, 18, 0.92) 0%, rgba(7, 9, 18, 0.98) 100%),
-    url('/assets/images/games/genshin_banner.jpg');
+    url('/assets/images/games/genshin_banner.jpg?v=20261206-v73');
   background-position: center top;
   background-size: cover;
   background-attachment: fixed;

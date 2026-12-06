@@ -333,7 +333,7 @@ img { max-width: 100%; }
 @media(max-width:1024px) { .app-page .stats-card .stat-value { text-align: left; } }
 
 /* Store-style authentication panel */
-body.auth-page{--auth-accent:#67e8f9;background-image:linear-gradient(120deg,rgba(4,7,15,.91),rgba(8,11,23,.76)),url('/assets/images/games/genshin_banner.jpg');background-position:center;background-size:cover;background-attachment:fixed}
+body.auth-page{--auth-accent:#67e8f9;background-image:linear-gradient(120deg,rgba(4,7,15,.91),rgba(8,11,23,.76)),url('/assets/images/games/genshin_banner.jpg?v=20261206-v73');background-position:center;background-size:cover;background-attachment:fixed}
 .auth-page .auth-wrapper{align-items:center;padding:16px 24px 56px}
 .auth-page .auth-container{width:min(100%,600px);max-width:600px;flex-direction:column;border:1px solid rgba(112,220,229,.7);border-radius:22px;background:rgba(10,13,25,.94);box-shadow:0 28px 90px rgba(0,0,0,.68),0 0 26px color-mix(in srgb,var(--auth-accent) 8%,transparent);backdrop-filter:blur(18px)}
 .auth-page .auth-media-col{display:none}
