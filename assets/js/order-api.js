@@ -81,7 +81,8 @@
             return row;
         },
         async topup(client, actor, packageId, server, loginMethod, account, password, phone, notes = '') {
-            if (!packageId || !account.trim() || !password.trim() || !phone.trim() || !['Asia','Europe','America','TW/HK/MO'].includes(server)) {
+            const allowedTopupServers = ['Asia','Europe','America','TW/HK/MO','SEA','Global','Dark Winter (Global)','Asia-Americas/Europe','Steam PC','Android','iOS','Vietnam','Khác'];
+            if (!packageId || !account.trim() || !password.trim() || !phone.trim() || !allowedTopupServers.includes(server)) {
                 return Promise.reject(new Error('Vui lòng điền đầy đủ thông tin tài khoản, mật khẩu, SĐT và máy chủ.'));
             }
             const row = await write(client, actor, 'create_topup_order', {

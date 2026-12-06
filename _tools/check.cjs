@@ -276,6 +276,29 @@ check('Genshin avatar catalog, wallet copy, and picker safety guards are intact'
  const rankingJs = fs.readFileSync(path.join(root, 'assets/js/landing-ranking.js'), 'utf8');
  assert.ok(rankingJs.includes('row.avatar_url') && !rankingJs.includes("avatar.src='/assets/images/logo.jpg'"), 'landing-ranking.js must read row.avatar_url instead of hardcoding logo.jpg');
 });
+check('11-game Login top-up catalog, assets, home cards, and SQL migration 016 are aligned',()=>{
+ const napJs = fs.readFileSync(path.join(root, 'assets/js/napgame.js'), 'utf8');
+ const napCtx = vm.createContext({});
+ vm.runInContext(napJs.slice(napJs.indexOf('const GAMES_CATALOG = {'), napJs.indexOf('// 2. TICKER')) + '\nthis.__OUT = { GAMES_CATALOG, GAME_INFO, GAME_PACKAGES };', napCtx);
+ const { GAMES_CATALOG, GAME_INFO, GAME_PACKAGES } = napCtx.__OUT;
+ assert.equal(GAMES_CATALOG.featured.length, 11, 'GAMES_CATALOG.featured must expose all 11 Login games');
+ let totalPkgs = 0;
+ for (const g of GAMES_CATALOG.featured) {
+  assert.ok(fs.existsSync(path.join(root, g.image)), `Missing card image: ${g.image}`);
+  assert.ok(fs.existsSync(path.join(root, GAME_INFO[g.id].icon)), `Missing icon image: ${GAME_INFO[g.id].icon}`);
+  const list = GAME_PACKAGES[g.id];
+  assert.ok(Array.isArray(list) && list.length > 0, `Game ${g.id} must have packages`);
+  totalPkgs += list.length;
+ }
+ assert.equal(totalPkgs, 165, 'All 11 Login games must total 165 packages');
+ assert.equal(GAME_PACKAGES.genshin[0].price, 85000, 'Genshin Welkin price must remain 85000');
+ assert.ok(fs.existsSync(path.join(root, '_db/production_016_topup_catalog.sql')), 'production_016_topup_catalog.sql must exist');
+ assert.ok(fs.existsSync(path.join(root, '_db/production_016_verify.sql')), 'production_016_verify.sql must exist');
+ const idxHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+ const rechargeBlock = idxHtml.slice(idxHtml.indexOf('id="recharge-game-list"'), idxHtml.indexOf('<!-- 3. DANH MỤC MUA THẺ GAME -->'));
+ assert.ok(!rechargeBlock.includes('· UID'), 'Home recharge section must not render UID maintenance cards');
+ assert.ok(rechargeBlock.includes('game=umamusume&type=login') && rechargeBlock.includes('game=wwm&type=login'), 'Home recharge section must link new Login games');
+});
 console.log(`${checks} checks passed; browser/staging/DB permissions are NOT covered.`);
 
 

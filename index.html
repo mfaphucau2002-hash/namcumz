@@ -18,13 +18,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
-<link rel="stylesheet" href="/assets/css/theme-settings.css?v=20261204-g2">
 <link rel="stylesheet" href="/assets/css/home-page.css?v=20261204-protype">
+<link rel="stylesheet" href="/assets/css/unslop-core.css?v=20261206-unslop1">
+<link rel="stylesheet" href="/assets/css/theme-settings.css?v=20261204-g2">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous" defer></script>
 <script src="/assets/js/runtime-config.js" defer></script>
 <script src="/assets/js/public-auth.js?v=20261005-categories11" defer></script>
 <script src="/assets/js/landing.js?v=20261010-ecomode1" defer></script>
-<script src="/assets/js/home-page.js?v=20261204-protype" defer></script>
+<script src="/assets/js/home-page.js?v=20261206-unslop1" defer></script>
 <script src="/assets/js/ai-chat.js?v=20261011-ai-chat1" defer></script>
 <script src="/assets/js/homepage-intro.js?v=20261009-intro1" defer></script>
 <script>try{if(sessionStorage.getItem('namcumz_intro_seen')==='1'||window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('lp-intro-done');}}catch(_){}</script>
@@ -56,8 +57,6 @@
 <!-- BACKGROUND AMBIENT & CELESTIAL WALLPAPER -->
 <img class="bg-video" id="nc-bg-video" src="/assets/images/store/site-bg-v73.webp?v=20261206-v73" alt="Hình nền Namcumz Genshin Impact 7.3" fetchpriority="high" decoding="async">
 <div class="bg-overlay"></div>
-<canvas id="anime-particles"></canvas>
-<div class="cyber-ambient-bg"></div>
 
 <!-- ================= GLOBAL ANNOUNCEMENT BAR ================= -->
 <aside class="lp-announcement-bar" id="lpAnnouncementBar" aria-label="Thông báo hệ thống">
@@ -103,7 +102,7 @@
         </li>
         <li class="mobile-only-btn" style="padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.08);">
             <button class="perf-toggle-btn lp-eco-btn" onclick="toggleEcoMode(event)" style="width: 100%; justify-content: center; height: 44px;">
-                <span class="lp-eco-icon">⚡</span>
+                <span class="lp-eco-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
                 <span class="perf-toggle-label">Chế độ Mượt mà / Tiết kiệm pin</span>
             </button>
         </li>
@@ -116,13 +115,12 @@
 
     <div class="nav-account-group">
         <button class="perf-toggle-btn lp-eco-btn" id="lpEcoToggle" onclick="toggleEcoMode(event)" title="Bật/Tắt hiệu ứng mượt mà">
-            <span class="lp-eco-icon">⚡</span>
+            <span class="lp-eco-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
             <span class="perf-toggle-label">Mượt mà</span>
         </button>
 
-        <a href="/faq.html" class="lp-bell-btn" id="notif-bell-btn" title="Hỗ trợ &amp; Thông báo" aria-label="Hỗ trợ và thông báo">
-            <span class="lp-bell-icon" aria-hidden="true">🔔</span>
-            <span class="lp-bell-badge" aria-hidden="true"></span>
+        <a href="/faq.html" class="lp-bell-btn" id="notif-bell-btn" title="Hỗ trợ &amp; Câu hỏi thường gặp" aria-label="Hỗ trợ và câu hỏi thường gặp">
+            <span class="lp-bell-icon" aria-hidden="true"><i class="fa-regular fa-circle-question"></i></span>
         </a>
 
         <div class="lp-header-actions" id="lpAuthActions">
@@ -200,154 +198,12 @@
                     </div>
                 </div>
             </div>
-            <!-- ================= DÒNG THÔNG TIN ĐƠN HÀNG CHẠY LIÊN TỤC (NAMCUMZ LIVE ORDERS MARQUEE) ================= -->
-            <div class="nc-live-orders-bar" id="cyber-ticker-bar" aria-label="Đơn hàng mới nhất tại Namcumz">
-                <div class="nc-lo-badge">
-                    <span class="nc-lo-live-dot" aria-hidden="true"></span>
-                    <i class="fas fa-bolt" aria-hidden="true"></i>
-                    <span>Đơn gần đây</span>
-                </div>
-                <div class="nc-lo-viewport">
-                    <div class="nc-lo-track" id="ticker-marquee-track">
-                        <div class="nc-lo-card">
-                            <span class="nc-lo-user"><i class="fas fa-shield-halved"></i> us***7</span>
-                            <span class="nc-lo-verb">đặt</span>
-                            <span class="nc-lo-service"><i class="fas fa-gem"></i> <strong>Nạp</strong> Nhật Ký Hành Trình Trân Châu</span>
-                            <span class="nc-lo-price"><i class="fas fa-coins"></i> 190.000đ</span>
-                            <span class="nc-lo-time"><i class="fas fa-bolt"></i> 5–15 phút</span>
-                        </div>
-                        <span class="nc-lo-star" aria-hidden="true">✦</span>
-                        <div class="nc-lo-card">
-                            <span class="nc-lo-user"><i class="fas fa-shield-halved"></i> Kh***h</span>
-                            <span class="nc-lo-verb">đặt</span>
-                            <span class="nc-lo-service"><i class="fas fa-moon"></i> <strong>Nạp</strong> Không Nguyệt Chúc Phúc</span>
-                            <span class="nc-lo-price"><i class="fas fa-coins"></i> 85.000đ</span>
-                            <span class="nc-lo-time"><i class="fas fa-receipt"></i> Có hóa đơn</span>
-                        </div>
-                        <span class="nc-lo-star" aria-hidden="true">✦</span>
-                        <div class="nc-lo-card">
-                            <span class="nc-lo-user"><i class="fas fa-shield-halved"></i> mi***2</span>
-                            <span class="nc-lo-verb">đặt</span>
-                            <span class="nc-lo-service"><i class="fas fa-compass"></i> <strong>Cày thuê</strong> 100% bản đồ Nod-Krai</span>
-                            <span class="nc-lo-price"><i class="fas fa-coins"></i> 450.000đ</span>
-                            <span class="nc-lo-time"><i class="fas fa-hand"></i> Cày tay</span>
-                        </div>
-                        <span class="nc-lo-star" aria-hidden="true">✦</span>
-                        <div class="nc-lo-card">
-                            <span class="nc-lo-user"><i class="fas fa-shield-halved"></i> tu***9</span>
-                            <span class="nc-lo-verb">đặt</span>
-                            <span class="nc-lo-service"><i class="fas fa-gem"></i> <strong>Nạp</strong> 980 + 110 Đá Sáng Thế</span>
-                            <span class="nc-lo-price"><i class="fas fa-coins"></i> 270.000đ</span>
-                            <span class="nc-lo-time"><i class="fas fa-check-circle"></i> Có hóa đơn</span>
-                        </div>
-                        <span class="nc-lo-star" aria-hidden="true">✦</span>
-                        <div class="nc-lo-card">
-                            <span class="nc-lo-user"><i class="fas fa-shield-halved"></i> ha***4</span>
-                            <span class="nc-lo-verb">đặt</span>
-                            <span class="nc-lo-service"><i class="fas fa-khanda"></i> <strong>Cày thuê</strong> La Hoàn 12 + Nhà Hát + Ảo Cảnh</span>
-                            <span class="nc-lo-price"><i class="fas fa-coins"></i> 130.000đ</span>
-                            <span class="nc-lo-time"><i class="fas fa-award"></i> Đủ sao</span>
-                        </div>
-                        <span class="nc-lo-star" aria-hidden="true">✦</span>
-                        <div class="nc-lo-card">
-                            <span class="nc-lo-user"><i class="fas fa-shield-halved"></i> an***8</span>
-                            <span class="nc-lo-verb">đặt</span>
-                            <span class="nc-lo-service"><i class="fas fa-crown"></i> <strong>Nạp</strong> Bài Ca Trân Châu</span>
-                            <span class="nc-lo-price"><i class="fas fa-coins"></i> 380.000đ</span>
-                            <span class="nc-lo-time"><i class="fas fa-shield-halved"></i> Bảo hành đơn</span>
-                        </div>
-                        <span class="nc-lo-star" aria-hidden="true">✦</span>
-                        <div class="nc-lo-card">
-                            <span class="nc-lo-user"><i class="fas fa-shield-halved"></i> du***1</span>
-                            <span class="nc-lo-verb">đặt</span>
-                            <span class="nc-lo-service"><i class="fas fa-location-dot"></i> <strong>Cày thuê</strong> Mở Điểm Dịch Chuyển Teyvat</span>
-                            <span class="nc-lo-price"><i class="fas fa-coins"></i> 200.000đ</span>
-                            <span class="nc-lo-time"><i class="fas fa-lock"></i> Xóa thiết bị</span>
-                        </div>
-                        <span class="nc-lo-star" aria-hidden="true">✦</span>
-                        <div class="nc-lo-card">
-                            <span class="nc-lo-user"><i class="fas fa-shield-halved"></i> ph***6</span>
-                            <span class="nc-lo-verb">đặt</span>
-                            <span class="nc-lo-service"><i class="fas fa-gem"></i> <strong>Nạp</strong> 6.480 + 1.600 Đá Sáng Thế</span>
-                            <span class="nc-lo-price"><i class="fas fa-coins"></i> 1.850.000đ</span>
-                            <span class="nc-lo-time"><i class="fas fa-receipt"></i> Kèm hóa đơn</span>
-                        </div>
-                        <span class="nc-lo-star" aria-hidden="true">✦</span>
-                        <!-- Bản sao 2 để chạy vòng lặp vô tận mượt mà -->
-                        <div class="nc-lo-card" aria-hidden="true">
-                            <span class="nc-lo-user"><i class="fas fa-shield-halved"></i> us***7</span>
-                            <span class="nc-lo-verb">đặt</span>
-                            <span class="nc-lo-service"><i class="fas fa-gem"></i> <strong>Nạp</strong> Nhật Ký Hành Trình Trân Châu</span>
-                            <span class="nc-lo-price"><i class="fas fa-coins"></i> 190.000đ</span>
-                            <span class="nc-lo-time"><i class="fas fa-bolt"></i> 5–15 phút</span>
-                        </div>
-                        <span class="nc-lo-star" aria-hidden="true">✦</span>
-                        <div class="nc-lo-card" aria-hidden="true">
-                            <span class="nc-lo-user"><i class="fas fa-shield-halved"></i> Kh***h</span>
-                            <span class="nc-lo-verb">đặt</span>
-                            <span class="nc-lo-service"><i class="fas fa-moon"></i> <strong>Nạp</strong> Không Nguyệt Chúc Phúc</span>
-                            <span class="nc-lo-price"><i class="fas fa-coins"></i> 85.000đ</span>
-                            <span class="nc-lo-time"><i class="fas fa-receipt"></i> Có hóa đơn</span>
-                        </div>
-                        <span class="nc-lo-star" aria-hidden="true">✦</span>
-                        <div class="nc-lo-card" aria-hidden="true">
-                            <span class="nc-lo-user"><i class="fas fa-shield-halved"></i> mi***2</span>
-                            <span class="nc-lo-verb">đặt</span>
-                            <span class="nc-lo-service"><i class="fas fa-compass"></i> <strong>Cày thuê</strong> 100% bản đồ Nod-Krai</span>
-                            <span class="nc-lo-price"><i class="fas fa-coins"></i> 450.000đ</span>
-                            <span class="nc-lo-time"><i class="fas fa-hand"></i> Cày tay</span>
-                        </div>
-                        <span class="nc-lo-star" aria-hidden="true">✦</span>
-                        <div class="nc-lo-card" aria-hidden="true">
-                            <span class="nc-lo-user"><i class="fas fa-shield-halved"></i> tu***9</span>
-                            <span class="nc-lo-verb">đặt</span>
-                            <span class="nc-lo-service"><i class="fas fa-gem"></i> <strong>Nạp</strong> 980 + 110 Đá Sáng Thế</span>
-                            <span class="nc-lo-price"><i class="fas fa-coins"></i> 270.000đ</span>
-                            <span class="nc-lo-time"><i class="fas fa-check-circle"></i> Có hóa đơn</span>
-                        </div>
-                        <span class="nc-lo-star" aria-hidden="true">✦</span>
-                        <div class="nc-lo-card" aria-hidden="true">
-                            <span class="nc-lo-user"><i class="fas fa-shield-halved"></i> ha***4</span>
-                            <span class="nc-lo-verb">đặt</span>
-                            <span class="nc-lo-service"><i class="fas fa-khanda"></i> <strong>Cày thuê</strong> La Hoàn 12 + Nhà Hát + Ảo Cảnh</span>
-                            <span class="nc-lo-price"><i class="fas fa-coins"></i> 130.000đ</span>
-                            <span class="nc-lo-time"><i class="fas fa-award"></i> Đủ sao</span>
-                        </div>
-                        <span class="nc-lo-star" aria-hidden="true">✦</span>
-                        <div class="nc-lo-card" aria-hidden="true">
-                            <span class="nc-lo-user"><i class="fas fa-shield-halved"></i> an***8</span>
-                            <span class="nc-lo-verb">đặt</span>
-                            <span class="nc-lo-service"><i class="fas fa-crown"></i> <strong>Nạp</strong> Bài Ca Trân Châu</span>
-                            <span class="nc-lo-price"><i class="fas fa-coins"></i> 380.000đ</span>
-                            <span class="nc-lo-time"><i class="fas fa-shield-halved"></i> Bảo hành đơn</span>
-                        </div>
-                        <span class="nc-lo-star" aria-hidden="true">✦</span>
-                        <div class="nc-lo-card" aria-hidden="true">
-                            <span class="nc-lo-user"><i class="fas fa-shield-halved"></i> du***1</span>
-                            <span class="nc-lo-verb">đặt</span>
-                            <span class="nc-lo-service"><i class="fas fa-location-dot"></i> <strong>Cày thuê</strong> Mở Điểm Dịch Chuyển Teyvat</span>
-                            <span class="nc-lo-price"><i class="fas fa-coins"></i> 200.000đ</span>
-                            <span class="nc-lo-time"><i class="fas fa-lock"></i> Xóa thiết bị</span>
-                        </div>
-                        <span class="nc-lo-star" aria-hidden="true">✦</span>
-                        <div class="nc-lo-card" aria-hidden="true">
-                            <span class="nc-lo-user"><i class="fas fa-shield-halved"></i> ph***6</span>
-                            <span class="nc-lo-verb">đặt</span>
-                            <span class="nc-lo-service"><i class="fas fa-gem"></i> <strong>Nạp</strong> 6.480 + 1.600 Đá Sáng Thế</span>
-                            <span class="nc-lo-price"><i class="fas fa-coins"></i> 1.850.000đ</span>
-                            <span class="nc-lo-time"><i class="fas fa-receipt"></i> Kèm hóa đơn</span>
-                        </div>
-                        <span class="nc-lo-star" aria-hidden="true">✦</span>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 
     <!-- ================= MAIN SERVICES SECTION ================= -->
     <section class="section-padding" id="services">
         <div class="container">
-            <!-- SUPERDESIGN M1: BENTO SPOTLIGHT & FILTER HEADER -->
             <div class="nc-sd1-sec-header">
                 <div class="nc-sd1-sec-title-wrap">
                     <span class="nc-sd1-kicker">Danh mục dịch vụ</span>
@@ -355,16 +211,15 @@
                 </div>
                 <div class="nc-sd1-filter-tabs" role="tablist" aria-label="Bộ lọc danh mục dịch vụ">
                     <button type="button" class="nc-sd1-filter-tab active" data-filter="all" onclick="window.filterHomeServices('all', this)">Tất cả</button>
-                    <button type="button" class="nc-sd1-filter-tab" data-filter="caythue" onclick="window.filterHomeServices('caythue', this)">Cày thuê</button>
                     <button type="button" class="nc-sd1-filter-tab" data-filter="napgame" onclick="window.filterHomeServices('napgame', this)">Nạp game</button>
-                    <button type="button" class="nc-sd1-filter-tab" data-filter="thegame" onclick="window.filterHomeServices('thegame', this)">Thẻ game</button>
+                    <button type="button" class="nc-sd1-filter-tab" data-filter="caythue" onclick="window.filterHomeServices('caythue', this)">Cày thuê</button>
+                    <button type="button" class="nc-sd1-filter-tab" data-filter="thegame" onclick="window.filterHomeServices('thegame', this)">Tạm bảo trì</button>
                 </div>
             </div>
 
             <div class="nc-sd1-spotlight-grid" id="ncSpotlightGrid">
-                <!-- Spotlight 1: Nạp Genshin Impact (Login) -->
                 <article class="nc-sd1-spotlight-card" onclick="window.location.href='/napgame-detail.html?game=genshin&type=login'">
-                    <img class="nc-sd1-spotlight-thumb" src="/assets/images/store/caythue_genshin.png" alt="Nạp Genshin Impact" loading="eager">
+                    <img class="nc-sd1-spotlight-thumb" src="/assets/images/store/banner2.jpg?v=20261206-v73hd" alt="Nạp Genshin Impact" loading="eager">
                     <div class="nc-sd1-spotlight-body">
                         <div class="nc-sd1-spotlight-badge"><i class="fas fa-bolt"></i> Nạp qua Login · 5–15 phút</div>
                         <h3>Nạp Genshin Impact</h3>
@@ -376,7 +231,6 @@
                     </div>
                 </article>
 
-                <!-- Spotlight 2: Cày Thuê Genshin Impact -->
                 <article class="nc-sd1-spotlight-card" onclick="window.location.href='/caythue.html?game=genshin'">
                     <img class="nc-sd1-spotlight-thumb" src="/assets/images/store/caythue_genshin.png" alt="Cày thuê Genshin Impact" loading="eager">
                     <div class="nc-sd1-spotlight-body">
@@ -391,529 +245,132 @@
                 </article>
             </div>
 
-            <!-- 1. CÁC GÓI CÀY THUÊ HOT -->
-            <h2 class="section-title">Cày thuê <span class="title-highlight">theo tựa game</span></h2>
-            <div class="divider-center"></div>
-
-            <div id="game-list" class="modern-grid">
-                <!-- 1. Genshin Impact -->
-                <div class="bento-game-card glass-card" onclick="window.location.href='/caythue.html?game=genshin'" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-thumb-wrap">
-                        <img src="/assets/images/store/caythue_genshin.png" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" alt="Cày Thuê Genshin Impact">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill online"><span class="hud-dot"></span> • CÀY TAY 100%</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid var(--neon-cyan); padding-left: 10px; line-height: 1.3;">
-                            Genshin Impact
-                        </h3>
-                        <div class="card-price-anchor caythue">
-                            <i class="fas fa-compass"></i> Lẻ từ 5.000đ · Đang nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">CHỌN DỊCH VỤ</span>
-                            <i class="fas fa-chevron-right" style="color: var(--neon-cyan); font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. Wuthering Waves -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Cày thuê Wuthering Waves')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-thumb-wrap">
-                        <img src="/assets/images/store/caythue_wuwa.jpeg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" alt="Cày Thuê Wuthering Waves">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Wuthering Waves
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3. Zenless Zone Zero -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Cày thuê Zenless Zone Zero')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-thumb-wrap">
-                        <img src="/assets/images/store/caythue_zzz.jpg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" alt="Cày Thuê Zenless Zone Zero">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Zenless Zone Zero
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 4. Honkai: Star Rail -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Cày thuê Honkai: Star Rail')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-thumb-wrap">
-                        <img src="/assets/images/store/caythue_hsr.jpg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" alt="Cày Thuê Honkai: Star Rail">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Honkai: Star Rail
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 5. Liên Quân Mobile -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Cày thuê Liên Quân Mobile')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-thumb-wrap">
-                        <img src="/assets/images/store/caythue_lienquan.png" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" alt="Cày Thuê Liên Quân Mobile">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Liên Quân Mobile
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 6. Valorant -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Cày thuê Valorant')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-thumb-wrap">
-                        <img src="/assets/images/store/caythue_valorant.jpg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" alt="Cày Thuê Valorant">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Valorant
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 7. Liên Minh Huyền Thoại -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Liên Minh Huyền Thoại')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-thumb-wrap">
-                        <img src="/assets/images/store/caythue_lol.jpg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" alt="Liên Minh Huyền Thoại">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Liên Minh Huyền Thoại
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 8. Mobile Legends: Bang Bang -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Mobile Legends: Bang Bang')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-thumb-wrap">
-                        <img src="/assets/images/store/caythue_mlbb.jpg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" alt="Mobile Legends Bang Bang">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Mobile Legends: Bang Bang
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 2. DỊCH VỤ NẠP GAME -->
-            <h2 class="section-title" id="recharge-heading" style="scroll-margin-top: 90px;">Nạp game <span class="title-highlight">trực tiếp</span></h2>
+            <!-- 1. DỊCH VỤ NẠP GAME -->
+            <h2 class="section-title" id="recharge-heading" style="scroll-margin-top: 90px;">Nạp game <span class="title-highlight">qua Login</span></h2>
             <div class="divider-center"></div>
 
             <div id="recharge-game-list" class="modern-grid" style="scroll-margin-top: 130px;">
-                <!-- 1. Genshin Impact (Login) -->
-                <div class="bento-game-card glass-card" onclick="window.location.href='/napgame-detail.html?game=genshin&type=login'" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-thumb-wrap">
-                        <img src="/assets/images/store/caythue_genshin.png" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" alt="Genshin Impact (Login)">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill hot"><span class="hud-dot"></span> • NẠP SIÊU TỐC 5P</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid var(--neon-pink); padding-left: 10px; line-height: 1.3;">
-                            Genshin Impact · Login
-                        </h3>
-                        <div class="card-price-anchor napgame">
-                            <i class="fas fa-gem"></i> Thẻ Tháng 85.000đ · Đá từ 20.000đ
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">CHỌN GÓI NẠP</span>
-                            <i class="fas fa-chevron-right" style="color: var(--neon-pink); font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
+                <div class="bento-game-card glass-card" onclick="window.location.href='/napgame-detail.html?game=genshin&type=login'" style="cursor:pointer;">
+                    <div class="card-thumb-wrap"><img src="/assets/images/store/caythue_genshin.png" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Genshin Impact"></div>
+                    <div><h3>Genshin Impact</h3><div class="card-price-anchor napgame">Thẻ Tháng 85.000đ · Từ 20.000đ</div></div>
                 </div>
-
-                <!-- 2. Honkai: Star Rail (Login) -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Honkai: Star Rail · Login')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-thumb-wrap">
-                        <img src="/assets/images/store/nap_hsr.webp" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" alt="Honkai Star Rail (Login)">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Honkai: Star Rail · Login
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
+                <div class="bento-game-card glass-card" onclick="window.location.href='/napgame-detail.html?game=hsr&type=login'" style="cursor:pointer;">
+                    <div class="card-thumb-wrap"><img src="/assets/images/store/nap_hsr.webp" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Honkai: Star Rail"></div>
+                    <div><h3>Honkai: Star Rail</h3><div class="card-price-anchor napgame">Thẻ Tháng 105.000đ · Từ 25.000đ</div></div>
                 </div>
-
-                <!-- 3. Zenless Zone Zero (Login) -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Zenless Zone Zero · Login')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-thumb-wrap">
-                        <img src="/assets/images/store/nap_zzz.webp" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" alt="Zenless Zone Zero (Login)">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Zenless Zone Zero · Login
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
+                <div class="bento-game-card glass-card" onclick="window.location.href='/napgame-detail.html?game=wuwa&type=login'" style="cursor:pointer;">
+                    <div class="card-thumb-wrap"><img src="/assets/images/store/nap_wuwa_login.webp" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Wuthering Waves"></div>
+                    <div><h3>Wuthering Waves</h3><div class="card-price-anchor napgame">Thẻ Tháng 105.000đ · Từ 25.000đ</div></div>
                 </div>
-
-                <!-- 4. Wuthering Waves (Login) -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Wuthering Waves · Login')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-thumb-wrap">
-                        <img src="/assets/images/store/nap_wuwa_login.webp" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" alt="Wuthering Waves (Login)">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Wuthering Waves · Login
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
+                <div class="bento-game-card glass-card" onclick="window.location.href='/napgame-detail.html?game=zzz&type=login'" style="cursor:pointer;">
+                    <div class="card-thumb-wrap"><img src="/assets/images/store/nap_zzz.webp" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Zenless Zone Zero"></div>
+                    <div><h3>Zenless Zone Zero</h3><div class="card-price-anchor napgame">Thẻ Tháng 105.000đ · Từ 25.000đ</div></div>
                 </div>
-
-                <!-- 5. Where Winds Meet -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Where Winds Meet')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-thumb-wrap">
-                        <img src="/assets/images/store/nap_where_winds_meet.webp" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" alt="Where Winds Meet">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Where Winds Meet
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
+                <div class="bento-game-card glass-card" onclick="window.location.href='/napgame-detail.html?game=gfl2&type=login'" style="cursor:pointer;">
+                    <div class="card-thumb-wrap"><img src="/assets/images/store/nap_gfl2.webp" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Girls' Frontline 2: Exilium"></div>
+                    <div><h3>Girls' Frontline 2: Exilium</h3><div class="card-price-anchor napgame">Thẻ Tháng 115.000đ · Từ 25.000đ</div></div>
                 </div>
-
-                <!-- 6. Genshin Impact (UID) -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Genshin Impact · UID')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-thumb-wrap">
-                        <img src="/assets/images/store/caythue_genshin.png" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" alt="Genshin Impact (UID)">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Genshin Impact · UID
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
+                <div class="bento-game-card glass-card" onclick="window.location.href='/napgame-detail.html?game=endfield&type=login'" style="cursor:pointer;">
+                    <div class="card-thumb-wrap"><img src="/assets/images/store/nap_endfield.webp" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Arknights: Endfield"></div>
+                    <div><h3>Arknights: Endfield</h3><div class="card-price-anchor napgame">Thẻ Tháng 105.000đ · Từ 25.000đ</div></div>
                 </div>
-
-                <!-- 7. Honkai: Star Rail (UID) -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Honkai: Star Rail · UID')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-thumb-wrap">
-                        <img src="/assets/images/store/nap_hsr.webp" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" alt="Honkai: Star Rail (UID)">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Honkai: Star Rail · UID
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
+                <div class="bento-game-card glass-card" onclick="window.location.href='/napgame-detail.html?game=wwm&type=login'" style="cursor:pointer;">
+                    <div class="card-thumb-wrap"><img src="/assets/images/store/nap_where_winds_meet.webp" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Where Winds Meet"></div>
+                    <div><h3>Where Winds Meet</h3><div class="card-price-anchor napgame">Thẻ Tháng 100.000đ · Từ 25.000đ</div></div>
                 </div>
-
-                <!-- 8. Zenless Zone Zero (UID) -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Zenless Zone Zero · UID')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-thumb-wrap">
-                        <img src="/assets/images/store/nap_zzz.webp" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" alt="Zenless Zone Zero (UID)">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Zenless Zone Zero · UID
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
+                <div class="bento-game-card glass-card" onclick="window.location.href='/napgame-detail.html?game=reverse1999&type=login'" style="cursor:pointer;">
+                    <div class="card-thumb-wrap"><img src="/assets/images/store/nap_reverse1999.webp" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Reverse: 1999"></div>
+                    <div><h3>Reverse: 1999</h3><div class="card-price-anchor napgame">Thẻ Tháng 115.000đ · Từ 25.000đ</div></div>
                 </div>
-
-                <!-- 9. Wuthering Waves (UID) -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Wuthering Waves · UID')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-thumb-wrap">
-                        <img src="/assets/images/store/nap_wuwa_uid.webp" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" alt="Wuthering Waves (UID)">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Wuthering Waves · UID
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
+                <div class="bento-game-card glass-card" onclick="window.location.href='/napgame-detail.html?game=nte&type=login'" style="cursor:pointer;">
+                    <div class="card-thumb-wrap"><img src="/assets/images/store/nap_nte.webp" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Neverness to Everness"></div>
+                    <div><h3>Neverness to Everness</h3><div class="card-price-anchor napgame">Thẻ Tháng 100.000đ · Từ 25.000đ</div></div>
                 </div>
+                <div class="bento-game-card glass-card" onclick="window.location.href='/napgame-detail.html?game=daula&type=login'" style="cursor:pointer;">
+                    <div class="card-thumb-wrap"><img src="/assets/images/store/nap_daula.webp" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Đấu La Đại Lục: Săn Hồn"></div>
+                    <div><h3>Đấu La Đại Lục: Săn Hồn</h3><div class="card-price-anchor napgame">Thẻ Tháng 120.000đ · Từ 25.000đ</div></div>
+                </div>
+                <div class="bento-game-card glass-card" onclick="window.location.href='/napgame-detail.html?game=umamusume&type=login'" style="cursor:pointer;">
+                    <div class="card-thumb-wrap"><img src="/assets/images/store/nap_umamusume.webp" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Umamusume: Pretty Derby"></div>
+                    <div><h3>Umamusume: Pretty Derby</h3><div class="card-price-anchor napgame">Tân Thủ 90.000đ · Daily 160.000đ</div></div>
+                </div>
+            </div>
 
-                <!-- 10. Neverness to Everness -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Neverness to Everness')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-thumb-wrap">
-                        <img src="/assets/images/store/nap_nte.webp" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" alt="Neverness to Everness">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Neverness to Everness
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
+            <!-- 2. CÀY THUÊ ĐANG MỞ -->
+            <h2 class="section-title" id="boost-heading">Cày thuê <span class="title-highlight">đang mở</span></h2>
+            <div class="divider-center"></div>
+
+            <div id="game-list" class="modern-grid">
+                <div class="bento-game-card glass-card" onclick="window.location.href='/caythue.html?game=genshin'" style="cursor:pointer;">
+                    <div class="card-thumb-wrap"><img src="/assets/images/store/caythue_genshin.png" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Cày Thuê Genshin Impact"></div>
+                    <div><h3>Genshin Impact</h3><div class="card-price-anchor caythue">Lẻ từ 5.000đ · Đang nhận đơn</div></div>
                 </div>
             </div>
 
             <!-- 3. DANH MỤC MUA THẺ GAME -->
-            <h2 class="section-title">Mã thẻ <span class="title-highlight">game</span></h2>
-            <div class="divider-center"></div>
-
-            <div id="card-game-list" class="modern-grid" style="margin-bottom: 90px;">
-                <!-- 1. Thẻ Garena -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Thẻ Garena')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-garena-thumb">
-                        <img src="/assets/images/store/the_garena.webp" loading="lazy" style="width: auto !important; height: auto !important; max-width: 80% !important; max-height: 120px !important; object-fit: contain !important; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.6)); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);" alt="Thẻ Garena">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
+            <details class="nc-maint-details" id="ncMaintDetails">
+                <summary class="nc-maint-summary">
+                    <span class="nc-maint-summary-left">
+                        <i class="fas fa-pause-circle" aria-hidden="true"></i>
+                        <span>Dịch vụ tạm ngưng nhận đơn (Cày thuê game khác &amp; Mã thẻ)</span>
+                        <span class="nc-maint-count">11 mục</span>
+                    </span>
+                    <i class="fas fa-chevron-down nc-maint-chevron" aria-hidden="true"></i>
+                </summary>
+                <div class="nc-maint-body">
+                    <p class="nc-maint-sublabel">Cày thuê tạm bảo trì</p>
+                    <div class="modern-grid">
+                        <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Cày thuê Wuthering Waves')" style="cursor:pointer;">
+                            <div class="card-thumb-wrap"><img src="/assets/images/store/caythue_wuwa.jpeg" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Cày Thuê Wuthering Waves"></div>
+                            <div><h3>Wuthering Waves</h3><div class="card-price-anchor maint">Tạm ngưng nhận đơn</div></div>
+                        </div>
+                        <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Cày thuê Zenless Zone Zero')" style="cursor:pointer;">
+                            <div class="card-thumb-wrap"><img src="/assets/images/store/caythue_zzz.jpg" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Cày Thuê Zenless Zone Zero"></div>
+                            <div><h3>Zenless Zone Zero</h3><div class="card-price-anchor maint">Tạm ngưng nhận đơn</div></div>
+                        </div>
+                        <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Cày thuê Honkai: Star Rail')" style="cursor:pointer;">
+                            <div class="card-thumb-wrap"><img src="/assets/images/store/caythue_hsr.jpg" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Cày Thuê Honkai: Star Rail"></div>
+                            <div><h3>Honkai: Star Rail</h3><div class="card-price-anchor maint">Tạm ngưng nhận đơn</div></div>
+                        </div>
+                        <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Cày thuê Liên Quân Mobile')" style="cursor:pointer;">
+                            <div class="card-thumb-wrap"><img src="/assets/images/store/caythue_lienquan.png" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Cày Thuê Liên Quân Mobile"></div>
+                            <div><h3>Liên Quân Mobile</h3><div class="card-price-anchor maint">Tạm ngưng nhận đơn</div></div>
+                        </div>
+                        <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Cày thuê Valorant')" style="cursor:pointer;">
+                            <div class="card-thumb-wrap"><img src="/assets/images/store/caythue_valorant.jpg" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Cày Thuê Valorant"></div>
+                            <div><h3>Valorant</h3><div class="card-price-anchor maint">Tạm ngưng nhận đơn</div></div>
+                        </div>
+                        <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Liên Minh Huyền Thoại')" style="cursor:pointer;">
+                            <div class="card-thumb-wrap"><img src="/assets/images/store/caythue_lol.jpg" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Liên Minh Huyền Thoại"></div>
+                            <div><h3>Liên Minh Huyền Thoại</h3><div class="card-price-anchor maint">Tạm ngưng nhận đơn</div></div>
+                        </div>
+                        <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Mobile Legends: Bang Bang')" style="cursor:pointer;">
+                            <div class="card-thumb-wrap"><img src="/assets/images/store/caythue_mlbb.jpg" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="Mobile Legends: Bang Bang"></div>
+                            <div><h3>Mobile Legends: Bang Bang</h3><div class="card-price-anchor maint">Tạm ngưng nhận đơn</div></div>
                         </div>
                     </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Thẻ Garena
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
+
+                    <p class="nc-maint-sublabel">Mã thẻ game (tạm bảo trì)</p>
+                    <div id="card-game-list" class="modern-grid">
+                        <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Thẻ Garena')" style="cursor:pointer;">
+                            <div class="card-garena-thumb"><img src="/assets/images/store/the_garena.webp" loading="lazy" style="width:80%;height:80%;object-fit:contain;" alt="Thẻ Garena"></div>
+                            <div><h3>Thẻ Garena</h3><div class="card-price-anchor maint">Tạm ngưng nhận đơn</div></div>
                         </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
+                        <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Thẻ Zing')" style="cursor:pointer;">
+                            <div class="card-garena-thumb"><img src="/assets/images/store/the_zing.svg" loading="lazy" style="width:80%;height:80%;object-fit:contain;" alt="Thẻ Zing"></div>
+                            <div><h3>Thẻ Zing</h3><div class="card-price-anchor maint">Tạm ngưng nhận đơn</div></div>
+                        </div>
+                        <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Thẻ Gate')" style="cursor:pointer;">
+                            <div class="card-garena-thumb"><img src="/assets/images/store/the_gate.svg" loading="lazy" style="width:80%;height:80%;object-fit:contain;" alt="Thẻ Gate"></div>
+                            <div><h3>Thẻ Gate</h3><div class="card-price-anchor maint">Tạm ngưng nhận đơn</div></div>
+                        </div>
+                        <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Steam Wallet')" style="cursor:pointer;">
+                            <div class="card-garena-thumb"><img src="/assets/images/store/the_steam.svg" loading="lazy" style="width:80%;height:80%;object-fit:contain;" alt="Steam Wallet"></div>
+                            <div><h3>Steam Wallet</h3><div class="card-price-anchor maint">Tạm ngưng nhận đơn</div></div>
                         </div>
                     </div>
                 </div>
-
-                <!-- 2. Thẻ Zing -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Thẻ Zing')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-garena-thumb">
-                        <img src="/assets/images/store/the_zing.svg" loading="lazy" style="width: auto !important; height: auto !important; max-width: 80% !important; max-height: 120px !important; object-fit: contain !important; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.6)); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);" alt="Thẻ Zing">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Thẻ Zing
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3. Thẻ Gate -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Thẻ Gate')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-garena-thumb">
-                        <img src="/assets/images/store/the_gate.svg" loading="lazy" style="width: auto !important; height: auto !important; max-width: 80% !important; max-height: 120px !important; object-fit: contain !important; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.6)); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);" alt="Thẻ Gate">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Thẻ Gate
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 4. Steam Wallet -->
-                <div class="bento-game-card glass-card is-maintenance" onclick="window.notifyServiceMaintenance('Steam Wallet')" style="cursor:pointer; padding: 0; border-radius: 16px;">
-                    <div class="card-garena-thumb">
-                        <img src="/assets/images/store/the_steam.svg" loading="lazy" style="width: auto !important; height: auto !important; max-width: 80% !important; max-height: 120px !important; object-fit: contain !important; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.6)); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);" alt="Steam Wallet">
-                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 24, 0.85) 0%, transparent 45%); pointer-events: none;"></div>
-                        <div style="position: absolute; top: 12px; right: 12px; z-index: 2;">
-                            <span class="hud-pill maint"><span class="hud-dot"></span> • ĐANG BẢO TRÌ</span>
-                        </div>
-                    </div>
-                    <div style="padding: 16px 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <h3 style="margin: 0 0 10px 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #fff; letter-spacing: 0.5px; border-left: 3px solid #f59e0b; padding-left: 10px; line-height: 1.3;">
-                            Steam Wallet
-                        </h3>
-                        <div class="card-price-anchor maint">
-                            <i class="fas fa-pause-circle"></i> Tạm ngưng nhận đơn
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                            <span style="font-size: 0.8rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">ĐANG BẢO TRÌ</span>
-                            <i class="fas fa-clock" style="color: #fbbf24; font-size: 0.9rem;"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            </details>
         </div>
     </section>
 </main>
@@ -973,53 +430,53 @@
 
         <!-- Col 2: Services & Policy -->
         <div class="footer-col footer-services">
-            <h3 class="footer-heading" style="border-left: 3px solid var(--neon-cyan); padding-left: 10px;">Dịch vụ &amp; Chính sách</h3>
+            <h3 class="footer-heading">Dịch vụ &amp; Chính sách</h3>
             <ul class="footer-links-list">
-                <li><a href="/caythue.html?game=genshin"><i class="fas fa-compass" style="color: var(--neon-cyan);"></i> Cày thuê Genshin</a></li>
-                <li><a href="/napgame-detail.html?game=genshin&amp;type=login"><i class="fas fa-gem" style="color: var(--neon-cyan);"></i> Nạp Genshin Impact</a></li>
-                <li><a href="/luu-y.html"><i class="fas fa-wrench" style="color: var(--neon-cyan);"></i> Lưu ý trước khi đặt</a></li>
-                <li><a href="/privacy.html"><i class="fas fa-shield-halved" style="color: var(--neon-cyan);"></i> Chính sách bảo mật</a></li>
-                <li><a href="/faq.html"><i class="fas fa-question-circle" style="color: var(--neon-cyan);"></i> Câu hỏi thường gặp</a></li>
-                <li><a href="https://www.facebook.com/CallMeAzraell" target="_blank" rel="noopener noreferrer"><i class="fas fa-headset" style="color: var(--neon-cyan);"></i> Nhắn Facebook shop</a></li>
+                <li><a href="/caythue.html?game=genshin"><i class="fas fa-compass"></i> Cày thuê Genshin</a></li>
+                <li><a href="/napgame-detail.html?game=genshin&amp;type=login"><i class="fas fa-gem"></i> Nạp Genshin Impact</a></li>
+                <li><a href="/luu-y.html"><i class="fas fa-wrench"></i> Lưu ý trước khi đặt</a></li>
+                <li><a href="/privacy.html"><i class="fas fa-shield-halved"></i> Chính sách bảo mật</a></li>
+                <li><a href="/faq.html"><i class="fas fa-question-circle"></i> Câu hỏi thường gặp</a></li>
+                <li><a href="https://www.facebook.com/CallMeAzraell" target="_blank" rel="noopener noreferrer"><i class="fas fa-headset"></i> Nhắn Facebook shop</a></li>
             </ul>
         </div>
 
         <!-- Col 3: Contact & Support -->
         <div class="footer-col footer-contact">
-            <h3 class="footer-heading" style="border-left: 3px solid var(--neon-cyan); padding-left: 10px;">Liên hệ trực tiếp</h3>
+            <h3 class="footer-heading">Liên hệ trực tiếp</h3>
             <div class="contact-box" onclick="window.open('tel:0763550673')" style="cursor: pointer;">
-                <div class="contact-icon" style="background: rgba(0, 242, 254, 0.15); color: var(--neon-cyan);"><i class="fas fa-phone-alt"></i></div>
+                <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
                 <div class="contact-info">
                     <span class="contact-label">Điện thoại</span>
-                    <span class="contact-value" style="font-family: 'Be Vietnam Pro', sans-serif; font-weight: 700; font-size: 1.05rem;">0763.550.673</span>
+                    <span class="contact-value" style="font-weight: 600; font-size: 1rem;">0763.550.673</span>
                 </div>
             </div>
 
             <div class="contact-box" onclick="window.open('https://zalo.me/0763550673', '_blank')" style="cursor: pointer;">
-                <div class="contact-icon" style="background: rgba(226, 192, 125, 0.15); color: #f5d996;"><i class="fas fa-comment-dots"></i></div>
+                <div class="contact-icon"><i class="fas fa-comment-dots"></i></div>
                 <div class="contact-info">
                     <span class="contact-label">Zalo hỗ trợ</span>
-                    <span class="contact-value" style="font-family: 'Be Vietnam Pro', sans-serif; font-weight: 700; font-size: 1.05rem;">0763.550.673</span>
+                    <span class="contact-value" style="font-weight: 600; font-size: 1rem;">0763.550.673</span>
                 </div>
             </div>
 
             <div class="contact-box">
-                <div class="contact-icon" style="background: rgba(0, 242, 254, 0.15); color: var(--neon-cyan);"><i class="fas fa-clock"></i></div>
+                <div class="contact-icon"><i class="fas fa-clock"></i></div>
                 <div class="contact-info">
                     <span class="contact-label">Giờ mở cửa: 07:00 – 23:00</span>
-                    <span class="contact-status" id="footerWorkingStatus" style="color: #34d399; font-weight: 600; font-size: 0.85rem;"><i class="fas fa-circle" style="font-size: 0.5rem; margin-right: 5px;"></i> Đang nhận đơn</span>
+                    <span class="contact-status" id="footerWorkingStatus" style="color: #4cc38a; font-weight: 500; font-size: 0.85rem;"><i class="fas fa-circle" style="font-size: 0.45rem; margin-right: 5px;"></i> Đang nhận đơn</span>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Bottom Copyright -->
-    <div class="footer-bottom container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.06);">
-        <p style="margin: 0; color: var(--text-muted); font-size: 0.85rem;">
+    <div class="footer-bottom container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(238, 240, 245, 0.08);">
+        <p style="margin: 0; color: #7a8296; font-size: 0.85rem;">
             &copy; 2026 <b>Namcumz</b>. All rights reserved.
         </p>
-        <div style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-family: var(--font-hud); color: #10b981;">
-            <i class="fas fa-circle" style="font-size: 0.5rem; box-shadow: 0 0 8px #10b981;"></i> Hệ thống hoạt động ổn định
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: #4cc38a;">
+            <i class="fas fa-circle" style="font-size: 0.45rem;"></i> Hệ thống hoạt động ổn định
         </div>
     </div>
 </footer>

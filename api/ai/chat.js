@@ -48,8 +48,11 @@ const SYSTEM_INSTRUCTION = [
     '     + Content Game: La Hoàn tầng 12 (30.000đ), Ảo Cảnh Diff 6 (45.000đ), Nhà Hát Full 12 Tầng (80.000đ), Combo cả 3 chế độ (130.000đ).',
     '     + Chăm Acc: Daily ngày 5.000đ, Daily + Xả nhựa 140.000đ/tháng.',
     '',
-    '3. CÁC DỊCH VỤ TẠM NGƯNG (ĐANG BẢO TRÌ):',
-    '   - Honkai: Star Rail, Zenless Zone Zero, Wuthering Waves và Mua Thẻ Game hiện đang TẠM NGƯNG để nâng cấp cổng thanh toán.',
+    '3. DỊCH VỤ NẠP GAME LOGIN KHÁC ĐANG MỞ (10 GAME):',
+    '   - Honkai: Star Rail (Thẻ Tháng 105k, từ 25k), Wuthering Waves (Thẻ Tháng 105k, từ 25k), Zenless Zone Zero (Thẻ Tháng 105k, từ 25k).',
+    '   - Girls\' Frontline 2: Exilium (Thẻ Tháng 115k, từ 25k), Arknights: Endfield (Thẻ Tháng 105k, từ 25k), Where Winds Meet (Thẻ Tháng 100k, từ 25k).',
+    '   - Reverse: 1999 (Thẻ Tháng 115k, từ 25k), Neverness to Everness (Thẻ Tháng 100k, từ 25k), Đấu La Đại Lục: Săn Hồn (Thẻ Tháng 120k, từ 25k), Umamusume: Pretty Derby (Tân Thủ 90k, Daily 160k).',
+    '   - Các dịch vụ Cày Thuê ngoài Genshin và Mua Thẻ Game (Garena/Zing/Gate/Steam) hiện đang TẠM NGƯNG bảo trì.',
     '',
     '4. NGUYÊN TẮC BẢO MẬT & HỖ TRỢ:',
     '   - Tuyệt đối KHÔNG yêu cầu khách gửi mật khẩu hoặc mã OTP vào khung chat AI.',
@@ -111,11 +114,21 @@ function buildLocalNamcumzReply(rawMessage) {
         ].join('\n');
     }
 
-    if (/star rail|hsr|zenless|zzz|wuthering|wuwa|thẻ game|the game|zing|garena/.test(q)) {
+    if (/star rail|hsr|zenless|zzz|wuthering|wuwa|gfl2|girls.?frontline|endfield|where winds meet|wwm|reverse|nte|neverness|đấu la|dau la|umamusume/.test(q)) {
+        return [
+            '💎 Nạp Game Login 11 Game Chính Thức Đang Mở 100% tại Namcumz:',
+            '• Genshin Impact (Thẻ Tháng 85k, từ 20k) | Honkai: Star Rail, Wuthering Waves, Zenless Zone Zero, Arknights: Endfield (Thẻ Tháng 105k, từ 25k).',
+            '• Girls\' Frontline 2 & Reverse: 1999 (Thẻ Tháng 115k, từ 25k) | Where Winds Meet & Neverness to Everness (Thẻ Tháng 100k, từ 25k).',
+            '• Đấu La Đại Lục: Săn Hồn (Thẻ Tháng 120k, từ 25k) | Umamusume: Pretty Derby (Tân Thủ 90k, Daily 160k).',
+            '👉 Chọn game tại trang chủ để xem đầy đủ từng gói nạp và đặt đơn!'
+        ].join('\n');
+    }
+
+    if (/thẻ game|the game|zing|garena|gate|steam wallet/.test(q)) {
         return [
             '🔔 Thông báo trạng thái dịch vụ:',
-            '• Hiện tại Namcumz đang mở hoạt động 100% cho 2 dịch vụ trọng điểm: Nạp Genshin Impact (Login) và Cày Thuê Genshin Impact.',
-            '• Các mục Honkai: Star Rail, Zenless Zone Zero, Wuthering Waves và Mua Thẻ Game đang tạm ngưng bảo trì cổng thanh toán.',
+            '• Hiện tại Namcumz đang mở 100% dịch vụ Nạp Game Login (11 game) và Cày Thuê Genshin Impact.',
+            '• Mục Mua Thẻ Game (Garena, Zing, Gate, Steam) và Cày Thuê các game ngoài Genshin đang tạm ngưng bảo trì.',
             '📞 Bạn cần tư vấn thêm có thể nhắn Zalo CSKH: 0763.550.673 nhé!'
         ].join('\n');
     }

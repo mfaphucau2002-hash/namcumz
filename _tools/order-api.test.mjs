@@ -76,6 +76,10 @@ test('topup RPC validates arguments and transmits parameters',async()=>{
  const res = await service.topup(client,'alice','pkg-uuid','Asia','Hoyoverse','player1','secret123','0987654321','note');
  assert.equal(called,true);
  assert.equal(res.id,'topup-order-1');
+ for (const extraSrv of ['SEA', 'Global', 'Steam PC']) {
+  const srvRes = await service.topup({ rpc: async (_n, p) => ({ data: { id: 'srv-' + p.p_server } }) }, 'alice', 'pkg-uuid', extraSrv, 'Kuro Games', 'player1', 'secret123', '0987654321', '');
+  assert.equal(srvRes.id, 'srv-' + extraSrv);
+ }
 });
 
 test('createDeposit sends stable request identity and validates limits', async () => {

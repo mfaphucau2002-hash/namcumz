@@ -289,7 +289,7 @@
             '<div class="nc-maint-toast-icon"><i class="fas fa-pause-circle"></i></div>' +
             '<div class="nc-maint-toast-body">' +
                 '<strong>' + safeName + ': tạm ngưng nhận đơn</strong>' +
-                '<span>Shop hiện chỉ mở đơn cho <b>Genshin Impact</b> (nạp qua Login và cày thuê). Các tựa game khác sẽ mở lại sau khi chốt bảng giá mới.</span>' +
+                '<span>Shop hiện chỉ mở đơn nạp Login (11 tựa game) và cày thuê <b>Genshin Impact</b>. Các mục bảo trì sẽ mở lại sau khi chốt bảng giá mới.</span>' +
                 '<div class="nc-maint-toast-actions">' +
                     '<a href="/caythue.html?game=genshin" class="nc-maint-toast-btn primary"><i class="fas fa-compass"></i> Cày thuê Genshin</a>' +
                     '<a href="/napgame-detail.html?game=genshin&type=login" class="nc-maint-toast-btn secondary"><i class="fas fa-gem"></i> Nạp Genshin</a>' +
@@ -312,26 +312,24 @@
 
         const spotlight = document.getElementById('ncSpotlightGrid');
         const caythueGrid = document.getElementById('game-list');
-        const caythueTitle = caythueGrid ? caythueGrid.previousElementSibling?.previousElementSibling : null;
+        const caythueTitle = document.getElementById('boost-heading');
         const napgameGrid = document.getElementById('recharge-game-list');
         const napgameTitle = document.getElementById('recharge-heading');
-        const cardGrid = document.getElementById('card-game-list');
-        const cardTitle = cardGrid ? cardGrid.previousElementSibling?.previousElementSibling : null;
+        const maintDetails = document.getElementById('ncMaintDetails');
 
         const showAll = !category || category === 'all';
         if (spotlight) spotlight.style.display = (showAll || category === 'caythue' || category === 'napgame') ? '' : 'none';
 
-        if (caythueGrid) caythueGrid.style.display = (showAll || category === 'caythue') ? '' : 'none';
-        if (caythueTitle && caythueTitle.classList.contains('section-title')) {
-            caythueTitle.style.display = (showAll || category === 'caythue') ? '' : 'none';
-        }
-
         if (napgameGrid) napgameGrid.style.display = (showAll || category === 'napgame') ? '' : 'none';
         if (napgameTitle) napgameTitle.style.display = (showAll || category === 'napgame') ? '' : 'none';
 
-        if (cardGrid) cardGrid.style.display = (showAll || category === 'thegame') ? '' : 'none';
-        if (cardTitle && cardTitle.classList.contains('section-title')) {
-            cardTitle.style.display = (showAll || category === 'thegame') ? '' : 'none';
+        if (caythueGrid) caythueGrid.style.display = (showAll || category === 'caythue') ? '' : 'none';
+        if (caythueTitle) caythueTitle.style.display = (showAll || category === 'caythue') ? '' : 'none';
+
+        if (maintDetails) {
+            const showMaint = showAll || category === 'thegame';
+            maintDetails.style.display = showMaint ? '' : 'none';
+            if (category === 'thegame') maintDetails.open = true;
         }
     };
 

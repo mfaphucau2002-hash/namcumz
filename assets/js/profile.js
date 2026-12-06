@@ -69,7 +69,15 @@
 
   const formatVND = num => {
     const val = Number(num || 0);
-    return val.toLocaleString('vi-VN') + ' VNĐ';
+    return val.toLocaleString('vi-VN') + 'đ';
+  };
+
+  const formatShortOrderCode = code => {
+    const raw = String(code || '').trim();
+    if (!raw) return '—';
+    const m = raw.match(/^(DH-[a-f0-9]{8})-[a-f0-9-]{20,}$/i);
+    if (m) return m[1];
+    return raw.length > 18 ? raw.slice(0, 14) + '…' : raw;
   };
 
   const formatDate = dateStr => {
@@ -817,7 +825,7 @@
       card.innerHTML = `
         <div class="hub-order-header">
           <div>
-            <div class="hub-order-code">#${esc(order.order_code)}</div>
+            <div class="hub-order-code" title="#${esc(order.order_code)}">#${esc(formatShortOrderCode(order.order_code))}</div>
             <span class="hub-order-kind-tag">${kindLabel}</span>
           </div>
           <div class="hub-status-badge ${statusClass}">
@@ -1278,12 +1286,12 @@
           const client = window.supabaseClient;
           const res = await window.OrderAPI.claimDailyCheckin(client, state.user.id);
           if (res.success) {
-            showToast(res.message || 'Điểm danh thành công +500 VNĐ!', 'success');
+            showToast(res.message || 'Điểm danh thành công +500đ', 'success');
             await loadProfileSummary();
           } else if (res.already_checked_in) {
-            showToast(res.message || 'Bạn đã điểm danh hôm nay rồi!', 'error');
+            showToast(res.message || 'Bạn đã điểm danh hôm nay rồi', 'error');
             checkinBtn.disabled = true;
-            checkinBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> ĐÃ ĐIỂM DANH HÔM NAY';
+            checkinBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Đã điểm danh hôm nay';
           } else {
             showToast(res.message || 'Tài khoản chưa đủ điều kiện điểm danh.', 'error');
             checkinBtn.disabled = false;
@@ -1458,7 +1466,7 @@
         const input = document.getElementById('depositCustomAmount');
         const amount = Number(input?.value || 0);
         if (!amount || amount < 10000) {
-          showToast('Số tiền nạp tối thiểu là 10.000 VNĐ!', 'error');
+          showToast('Số tiền nạp tối thiểu là 10.000đ', 'error');
           return;
         }
 
@@ -1636,7 +1644,7 @@
     if (!body) return;
     body.innerHTML = `
       <div style="margin-bottom: 20px;">
-        <label class="hub-form-label">CHỌN NHANH MỨC NẠP (VNĐ)</label>
+        <label class="hub-form-label">Chọn nhanh mức nạp</label>
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;">
           <button type="button" class="hub-order-btn-view hub-deposit-preset-btn" data-amount="20000">20.000đ</button>
           <button type="button" class="hub-order-btn-view hub-deposit-preset-btn" data-amount="50000">50.000đ</button>

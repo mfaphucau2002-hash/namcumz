@@ -97,30 +97,141 @@ const ZALO_LINK = 'https://zalo.me/0763550673';
 // ==========================================
 const GAMES_CATALOG = {
     featured: [
-        { id: 'genshin', name: 'Genshin Impact', image: 'assets/images/games/genshin_card.jpg' },
-        { id: 'hsr', name: 'Honkai Star Rail', image: 'assets/images/games/hsr_card.jpg' },
-        { id: 'zzz', name: 'Zenless Zone Zero', image: 'assets/images/games/zzz_card.jpg' },
-        { id: 'wuwa', name: 'Wuthering Waves', image: 'assets/images/games/wuwa_card.jpg' }
+        { id: 'genshin',     name: 'Genshin Impact',                   image: 'assets/images/store/caythue_genshin.png',        badge: 'Nạp Login', badgeCls: 'ng-badge-login' },
+        { id: 'hsr',         name: 'Honkai Star Rail',                 image: 'assets/images/store/nap_hsr.webp',               badge: 'Nạp Login', badgeCls: 'ng-badge-login' },
+        { id: 'wuwa',        name: 'Wuthering Waves',                  image: 'assets/images/store/nap_wuwa_login.webp',        badge: 'Nạp Login', badgeCls: 'ng-badge-login' },
+        { id: 'zzz',         name: 'Zenless Zone Zero',                image: 'assets/images/store/nap_zzz.webp',               badge: 'Nạp Login', badgeCls: 'ng-badge-login' },
+        { id: 'gfl2',        name: "Girls' Frontline 2: Exilium",      image: 'assets/images/store/nap_gfl2.webp',              badge: 'Nạp Login', badgeCls: 'ng-badge-login' },
+        { id: 'endfield',    name: 'Arknights: Endfield',              image: 'assets/images/store/nap_endfield.webp',          badge: 'Nạp Login', badgeCls: 'ng-badge-login' },
+        { id: 'wwm',         name: 'Where Winds Meet',                 image: 'assets/images/store/nap_where_winds_meet.webp',  badge: 'Nạp Login', badgeCls: 'ng-badge-login' },
+        { id: 'reverse1999', name: 'Reverse: 1999',                    image: 'assets/images/store/nap_reverse1999.webp',       badge: 'Nạp Login', badgeCls: 'ng-badge-login' },
+        { id: 'nte',         name: 'Neverness to Everness',            image: 'assets/images/store/nap_nte.webp',               badge: 'Nạp Login', badgeCls: 'ng-badge-login' },
+        { id: 'daula',       name: 'Đấu La Đại Lục: Thế Giới Săn Hồn', image: 'assets/images/store/nap_daula.webp',             badge: 'Nạp Login', badgeCls: 'ng-badge-login' },
+        { id: 'umamusume',   name: 'Umamusume: Pretty Derby',          image: 'assets/images/store/nap_umamusume.webp',         badge: 'Nạp Login', badgeCls: 'ng-badge-login' }
     ]
 };
 const GAME_INFO = {
-    'genshin': { name: 'Genshin Impact', icon: 'assets/images/games/genshin_icon.webp', type: 'login' },
-    'genshin-login': { name: 'Genshin Impact', icon: 'assets/images/games/genshin_icon.webp', type: 'login' },
-    'hsr': { name: 'Honkai Star Rail', icon: 'assets/images/games/hsr_icon.webp', type: 'login' },
-    'hsr-login': { name: 'Honkai Star Rail', icon: 'assets/images/games/hsr_icon.webp', type: 'login' },
-    'zzz': { name: 'Zenless Zone Zero', icon: 'assets/images/games/zzz_icon.webp', type: 'login' },
-    'zzz-login': { name: 'Zenless Zone Zero', icon: 'assets/images/games/zzz_icon.webp', type: 'login' },
-    'wuwa': { name: 'Wuthering Waves', icon: 'assets/images/games/wuwa_icon.webp', type: 'login' },
-    'wuwa-login': { name: 'Wuthering Waves', icon: 'assets/images/games/wuwa_icon.webp', type: 'login' },
-    'default': { name: 'Game Top-up', icon: 'assets/images/logo.webp', type: 'login' }
+    'genshin':           { name: 'Genshin Impact',                   icon: 'assets/images/games/genshin_icon.webp',     card: 'assets/images/store/caythue_genshin.png',       type: 'login' },
+    'genshin-login':     { name: 'Genshin Impact',                   icon: 'assets/images/games/genshin_icon.webp',     card: 'assets/images/store/caythue_genshin.png',       type: 'login' },
+    'hsr':               { name: 'Honkai Star Rail',                 icon: 'assets/images/games/hsr_icon.webp',         card: 'assets/images/store/nap_hsr.webp',              type: 'login' },
+    'hsr-login':         { name: 'Honkai Star Rail',                 icon: 'assets/images/games/hsr_icon.webp',         card: 'assets/images/store/nap_hsr.webp',              type: 'login' },
+    'wuwa':              { name: 'Wuthering Waves',                  icon: 'assets/images/store/nap_wuwa_login.webp',        card: 'assets/images/store/nap_wuwa_login.webp',       type: 'login' },
+    'wuwa-login':        { name: 'Wuthering Waves',                  icon: 'assets/images/store/nap_wuwa_login.webp',        card: 'assets/images/store/nap_wuwa_login.webp',       type: 'login' },
+    'zzz':               { name: 'Zenless Zone Zero',                icon: 'assets/images/games/zzz_icon.webp',         card: 'assets/images/store/nap_zzz.webp',              type: 'login' },
+    'zzz-login':         { name: 'Zenless Zone Zero',                icon: 'assets/images/games/zzz_icon.webp',         card: 'assets/images/store/nap_zzz.webp',              type: 'login' },
+    'gfl2':              { name: "Girls' Frontline 2: Exilium",      icon: 'assets/images/games/gfl2_icon.webp',        card: 'assets/images/store/nap_gfl2.webp',             type: 'login' },
+    'gfl2-login':        { name: "Girls' Frontline 2: Exilium",      icon: 'assets/images/games/gfl2_icon.webp',        card: 'assets/images/store/nap_gfl2.webp',             type: 'login' },
+    'endfield':          { name: 'Arknights: Endfield',              icon: 'assets/images/games/endfield_icon.webp',    card: 'assets/images/store/nap_endfield.webp',         type: 'login' },
+    'endfield-login':    { name: 'Arknights: Endfield',              icon: 'assets/images/games/endfield_icon.webp',    card: 'assets/images/store/nap_endfield.webp',         type: 'login' },
+    'wwm':               { name: 'Where Winds Meet',                 icon: 'assets/images/games/wwm_icon.webp',         card: 'assets/images/store/nap_where_winds_meet.webp', type: 'login' },
+    'wwm-login':         { name: 'Where Winds Meet',                 icon: 'assets/images/games/wwm_icon.webp',         card: 'assets/images/store/nap_where_winds_meet.webp', type: 'login' },
+    'reverse1999':       { name: 'Reverse: 1999',                    icon: 'assets/images/games/reverse1999_icon.webp', card: 'assets/images/store/nap_reverse1999.webp',      type: 'login' },
+    'reverse1999-login': { name: 'Reverse: 1999',                    icon: 'assets/images/games/reverse1999_icon.webp', card: 'assets/images/store/nap_reverse1999.webp',      type: 'login' },
+    'nte':               { name: 'Neverness to Everness',            icon: 'assets/images/games/nte_icon.webp',         card: 'assets/images/store/nap_nte.webp',              type: 'login' },
+    'nte-login':         { name: 'Neverness to Everness',            icon: 'assets/images/games/nte_icon.webp',         card: 'assets/images/store/nap_nte.webp',              type: 'login' },
+    'daula':             { name: 'Đấu La Đại Lục: Thế Giới Săn Hồn', icon: 'assets/images/games/daula_icon.webp',       card: 'assets/images/store/nap_daula.webp',            type: 'login' },
+    'daula-login':       { name: 'Đấu La Đại Lục: Thế Giới Săn Hồn', icon: 'assets/images/games/daula_icon.webp',       card: 'assets/images/store/nap_daula.webp',            type: 'login' },
+    'umamusume':         { name: 'Umamusume: Pretty Derby',          icon: 'assets/images/games/umamusume_icon.webp',   card: 'assets/images/store/nap_umamusume.webp',        type: 'login' },
+    'umamusume-login':   { name: 'Umamusume: Pretty Derby',          icon: 'assets/images/games/umamusume_icon.webp',   card: 'assets/images/store/nap_umamusume.webp',        type: 'login' },
+    'default':           { name: 'Game Top-up',                      icon: 'assets/images/logo.webp',                   card: 'assets/images/logo.webp',                       type: 'login' }
+};
+
+const GAME_FORM_CONFIG = {
+    genshin: {
+        servers: ['Asia', 'America', 'Europe', 'TW/HK/MO'],
+        loginMethods: ['Hoyoverse', 'Google', 'Facebook', 'Khác'],
+        accountPlaceholder: 'Email / Tài khoản Hoyoverse',
+        uidPlaceholder: 'UID Ingame 9-10 số (Bắt buộc để check)',
+        uidNumericOnly: true,
+        notice: ''
+    },
+    hsr: {
+        servers: ['Asia', 'America', 'Europe', 'TW/HK/MO'],
+        loginMethods: ['Hoyoverse', 'Google', 'Facebook', 'Khác'],
+        accountPlaceholder: 'Email / Tài khoản Hoyoverse',
+        uidPlaceholder: 'UID Ingame 9-10 số (Bắt buộc để check)',
+        uidNumericOnly: true,
+        notice: 'Hỗ trợ x2 nạp lần đầu như trong game. Shop có thể liên hệ Zalo lấy mã OTP khi đăng nhập.'
+    },
+    wuwa: {
+        servers: ['SEA', 'Asia', 'America', 'Europe', 'TW/HK/MO'],
+        loginMethods: ['Kuro Games', 'Google', 'Facebook', 'Apple', 'Khác'],
+        accountPlaceholder: 'Email / Tài khoản Kuro Games',
+        uidPlaceholder: 'UID Ingame 9-10 số (Bắt buộc để check)',
+        uidNumericOnly: true,
+        notice: 'Hỗ trợ đầy đủ thẻ tháng, BP, Lunites và gói Skin. Vui lòng giữ Zalo liên hệ nếu cần mã xác minh.'
+    },
+    zzz: {
+        servers: ['Asia', 'America', 'Europe', 'TW/HK/MO'],
+        loginMethods: ['Hoyoverse', 'Google', 'Facebook', 'Khác'],
+        accountPlaceholder: 'Email / Tài khoản Hoyoverse',
+        uidPlaceholder: 'UID Ingame 9-10 số (Bắt buộc để check)',
+        uidNumericOnly: true,
+        notice: 'Nạp Login HoYoLAB chính thức (không giới hạn 30 ngày), giữ nguyên mốc x2 nạp lần đầu.'
+    },
+    gfl2: {
+        servers: ['Dark Winter (Global)'],
+        loginMethods: ['Sunborn', 'Google', 'Facebook', 'Khác'],
+        accountPlaceholder: 'Email / Tài khoản Sunborn',
+        uidPlaceholder: 'UID hoặc Tên Nhân Vật (Bắt buộc)',
+        uidNumericOnly: false,
+        notice: 'Áp dụng cho server Dark Winter (Global). Hỗ trợ x2 nạp lần đầu.'
+    },
+    endfield: {
+        servers: ['Asia-Americas/Europe'],
+        loginMethods: ['Gryphline', 'Email Gryphline'],
+        accountPlaceholder: 'Email liên kết Gryphline',
+        uidPlaceholder: 'UID hoặc Tên Nhân Vật',
+        uidNumericOnly: false,
+        notice: 'Bắt buộc dùng tài khoản Gryphline (Hypergryph). Nếu dùng Google/Facebook hãy liên kết sang Gryphline trước; chưa hỗ trợ PS5.'
+    },
+    wwm: {
+        servers: ['Global'],
+        loginMethods: ['NetEase', 'Email NetEase'],
+        accountPlaceholder: 'Email hoặc Username NetEase',
+        uidPlaceholder: 'Character ID hoặc Tên Nhân Vật',
+        uidNumericOnly: false,
+        notice: 'Bắt buộc dùng tài khoản NetEase (liên kết Steam/Epic sang NetEase trước). Gói Xếp hàng ưu đãi có thời gian chờ lâu hơn gói Nạp nhanh.'
+    },
+    reverse1999: {
+        servers: ['Global'],
+        loginMethods: ['Bluepoch', 'Google', 'Facebook', 'Apple', 'Khác'],
+        accountPlaceholder: 'Email / Tài khoản Bluepoch',
+        uidPlaceholder: 'UID hoặc Tên Nhân Vật',
+        uidNumericOnly: false,
+        notice: 'Áp dụng cho server Global. Với các gói nạp $ tùy chọn, vui lòng ghi rõ tên gói trong game ở ô Ghi chú.'
+    },
+    nte: {
+        servers: ['SEA', 'Asia', 'America', 'Europe'],
+        loginMethods: ['Email & Mật khẩu', 'Hotta Account'],
+        accountPlaceholder: 'Email tài khoản game',
+        uidPlaceholder: 'UID hoặc Tên Nhân Vật',
+        uidNumericOnly: false,
+        notice: 'Chỉ nhận đăng nhập bằng Email & Mật khẩu (nếu dùng Google/FB hãy liên kết qua Setting -> Account -> User Center -> Password); chưa hỗ trợ PS5.'
+    },
+    daula: {
+        servers: ['Vietnam', 'Global', 'Khác'],
+        loginMethods: ['Funtap', 'Trực tiếp', 'Google', 'Facebook'],
+        accountPlaceholder: 'Tài khoản đăng nhập game',
+        uidPlaceholder: 'UID hoặc Tên Nhân Vật',
+        uidNumericOnly: false,
+        notice: 'Vui lòng ghi rõ tên Server và Quốc gia tạo tài khoản (VN/JP/US...) trong ô Ghi chú để tránh lệch vùng thanh toán.'
+    },
+    umamusume: {
+        servers: ['Steam PC', 'Android', 'iOS'],
+        loginMethods: ['Steam', 'Cygames / Trainer ID', 'Link Code'],
+        accountPlaceholder: 'Tài khoản Steam hoặc Trainer ID',
+        uidPlaceholder: 'Trainer ID (Bắt buộc)',
+        uidNumericOnly: false,
+        notice: 'Nạp qua Steam PC / Login. Lưu ý: Kim cương/Carats nạp ở nền tảng nào chỉ dùng trên nền tảng đó.'
+    }
 };
 
 // ============================================================
-// BẢNG GIÁ CHÍNH THỨC GENSHIN IMPACT (NGUYỄN HOÀNG NAM)
-// Các game khác hiện đang trong trạng thái bảo trì ([]).
+// BẢNG GIÁ CHÍNH THỨC 11 GAME NẠP LOGIN - NAMCUMZ
 // ============================================================
 const GAME_PACKAGES = {
-    // ---------- GENSHIN IMPACT ----------
+    // ---------- 1. GENSHIN IMPACT (GIỮ NGUYÊN GIÁ NAMCUMZ) ----------
     'genshin': [
         { id: '10000000-0000-0000-0000-000000000001', name: 'Không Nguyệt Chúc Phúc (Thẻ Tháng)', price:   85000, img: 'assets/images/games/genshin_welkin_pkg.webp',       tag: 'monthly',    desc: 'Thẻ tháng 30 ngày' },
         { id: '10000000-0000-0000-0000-000000000009', name: 'Nhật Ký Hành Trình Trân Châu',       price:  190000, img: 'assets/images/games/genshin_bp_pearl_pkg.webp',     tag: 'battlepass', desc: 'Nhật Ký Hành Trình' },
@@ -135,13 +246,210 @@ const GAME_PACKAGES = {
     ],
     'genshin-login': 'genshin',
 
-    // ---------- CÁC GAME ĐANG BẢO TRÌ ----------
-    'hsr': [],
+    // ---------- 2. HONKAI STAR RAIL (12 GÓI) ----------
+    'hsr': [
+        { id: '20000000-0000-0000-0000-000000000001', name: 'Thẻ Tháng (Chứng Nhận Tiếp Tế)',          price:  105000, img: 'assets/images/games/pkg/hsr_monthly.webp', tag: 'monthly',    desc: 'Thẻ tháng 30 ngày' },
+        { id: '20000000-0000-0000-0000-000000000008', name: 'Vinh Quang Khách Vô Danh (BP Thường)',     price:  210000, img: 'assets/images/games/pkg/hsr_bp_std.webp',   tag: 'battlepass', desc: 'Battle Pass Thường' },
+        { id: '20000000-0000-0000-0000-000000000009', name: 'Huân Chương Khách Vô Danh (BP VIP)',       price:  440000, img: 'assets/images/games/pkg/hsr_bp_vip.webp',   tag: 'battlepass', desc: 'Battle Pass VIP' },
+        { id: '20000000-0000-0000-0000-000000000002', name: '60 Mộng Ước Viễn Cổ',                      price:   25000, img: 'assets/images/games/pkg/hsr_60.webp',   tag: 'topup',      desc: '' },
+        { id: '20000000-0000-0000-0000-000000000003', name: '300 + 30 Mộng Ước Viễn Cổ',                price:  105000, img: 'assets/images/games/pkg/hsr_300.webp',  tag: 'topup',      desc: '' },
+        { id: '20000000-0000-0000-0000-000000000004', name: '980 + 110 Mộng Ước Viễn Cổ',               price:  320000, img: 'assets/images/games/pkg/hsr_980.webp',  tag: 'topup',      desc: '' },
+        { id: '20000000-0000-0000-0000-000000000005', name: '1980 + 260 Mộng Ước Viễn Cổ',              price:  635000, img: 'assets/images/games/pkg/hsr_1980.webp', tag: 'topup',      desc: '' },
+        { id: '20000000-0000-0000-0000-000000000006', name: '3280 + 600 Mộng Ước Viễn Cổ',              price: 1060000, img: 'assets/images/games/pkg/hsr_3280.webp', tag: 'topup',      desc: '' },
+        { id: '20000000-0000-0000-0000-000000000007', name: '6480 + 1600 Mộng Ước Viễn Cổ',             price: 2100000, img: 'assets/images/games/pkg/hsr_6480.webp', tag: 'topup',      desc: '' },
+        { id: '20000000-0000-0000-0000-000000000010', name: 'Full Combo Tất Cả Gói Mộng Ước Viễn Cổ',   price: 4250000, img: 'assets/images/games/pkg/hsr_full_combo.webp', tag: 'topup',      desc: 'Trọn bộ 60 → 6480' },
+        { id: '20000000-0000-0000-0000-000000000011', name: 'Trợ Giúp Khai Phá + Vé Tàu Ưu Đãi',        price:  135000, img: 'assets/images/games/pkg/hsr_supply_combo.webp', tag: 'topup',      desc: 'Combo Khai Phá' },
+        { id: '20000000-0000-0000-0000-000000000012', name: 'Hộp Quà Ưu Đãi Vé Đặc Biệt',               price:  335000, img: 'assets/images/games/pkg/hsr_special_box.webp',   tag: 'topup',      desc: 'Tối đa 2 gói' }
+    ],
     'hsr-login': 'hsr',
-    'zzz': [],
-    'zzz-login': 'zzz',
-    'wuwa': [],
+
+    // ---------- 3. WUTHERING WAVES (20 GÓI) ----------
+    'wuwa': [
+        { id: '40000000-0000-0000-0000-000000000001', name: 'Lunite Subscription (Thẻ Tháng)',               price:  105000, img: 'assets/images/games/pkg/wuwa_monthly.webp', tag: 'monthly',    desc: 'Thẻ tháng 30 ngày' },
+        { id: '40000000-0000-0000-0000-000000000008', name: 'Insider Channel (BP Thường)',                  price:  210000, img: 'assets/images/games/pkg/wuwa_bp_std.webp', tag: 'battlepass', desc: 'Battle Pass Thường' },
+        { id: '40000000-0000-0000-0000-000000000009', name: 'Connoisseur Channel (BP VIP)',                 price:  420000, img: 'assets/images/games/pkg/wuwa_bp_vip.webp', tag: 'battlepass', desc: 'Battle Pass VIP' },
+        { id: '40000000-0000-0000-0000-000000000012', name: 'Reprise Bounty (BP Event 5$)',                 price:  105000, img: 'assets/images/games/pkg/wuwa_bp_event.webp', tag: 'battlepass', desc: 'BP Sự kiện' },
+        { id: '40000000-0000-0000-0000-000000000002', name: '60 Lunites',                                   price:   25000, img: 'assets/images/games/pkg/wuwa_60.webp',   tag: 'topup',      desc: '' },
+        { id: '40000000-0000-0000-0000-000000000003', name: '300 + 30 Lunites',                             price:  105000, img: 'assets/images/games/pkg/wuwa_300.webp',  tag: 'topup',      desc: '' },
+        { id: '40000000-0000-0000-0000-000000000004', name: '980 + 110 Lunites',                            price:  315000, img: 'assets/images/games/pkg/wuwa_980.webp',  tag: 'topup',      desc: '' },
+        { id: '40000000-0000-0000-0000-000000000005', name: '1980 + 260 Lunites',                           price:  630000, img: 'assets/images/games/pkg/wuwa_1980.webp', tag: 'topup',      desc: '' },
+        { id: '40000000-0000-0000-0000-000000000006', name: '3280 + 600 Lunites',                           price: 1050000, img: 'assets/images/games/pkg/wuwa_3280.webp', tag: 'topup',      desc: '' },
+        { id: '40000000-0000-0000-0000-000000000007', name: '6480 + 1600 Lunites',                          price: 2050000, img: 'assets/images/games/pkg/wuwa_6480.webp', tag: 'topup',      desc: '' },
+        { id: '40000000-0000-0000-0000-000000000010', name: 'Full Combo Tất Cả Các Gói Lunites',            price: 4150000, img: 'assets/images/games/pkg/wuwa_full_combo.webp', tag: 'topup',      desc: 'Trọn bộ 60 → 6480' },
+        { id: '40000000-0000-0000-0000-000000000011', name: 'Flaming Sakura (Skin Hiyuki 4$)',              price:   85000, img: 'assets/images/games/pkg/wuwa_skin_flaming_sakura.webp', tag: 'topup',      desc: 'Bundle / Skin' },
+        { id: '40000000-0000-0000-0000-000000000013', name: "Jade Steed's Radiant Chest (10$)",             price:  215000, img: 'assets/images/games/pkg/wuwa_jade_radiant.webp', tag: 'topup',      desc: 'Bundle 10$' },
+        { id: '40000000-0000-0000-0000-000000000014', name: "Jade Steed's Forging Chest (10$)",             price:  210000, img: 'assets/images/games/pkg/wuwa_jade_forging.webp', tag: 'topup',      desc: 'Bundle 10$' },
+        { id: '40000000-0000-0000-0000-000000000015', name: 'Dawn Upon Thorns (Skin Cánh 10$)',            price:  215000, img: 'assets/images/games/pkg/wuwa_skin_wings.webp', tag: 'topup',      desc: 'Skin Cánh 10$' },
+        { id: '40000000-0000-0000-0000-000000000016', name: "Shaftpost Yard's Monthly Aid (20$)",           price:  420000, img: 'assets/images/games/pkg/wuwa_monthly_aid.webp', tag: 'topup',      desc: 'Bundle 20$' },
+        { id: '40000000-0000-0000-0000-000000000017', name: "Shaftpost Yard's Tuning Collection (20$)",     price:  420000, img: 'assets/images/games/pkg/wuwa_tuning_collection.webp', tag: 'topup',      desc: 'Bundle 20$' },
+        { id: '40000000-0000-0000-0000-000000000018', name: 'Voyaging Star Chassis Set (Skin Xe Aemeath 25$)', price: 525000, img: 'assets/images/games/pkg/wuwa_chassis_voyaging.webp', tag: 'topup',    desc: 'Skin Xe 25$' },
+        { id: '40000000-0000-0000-0000-000000000019', name: 'Crystal Sky Chassis Set (Skin Xe Hiyuki 25$)', price:  525000, img: 'assets/images/games/pkg/wuwa_chassis_crystal.webp', tag: 'topup',      desc: 'Skin Xe 25$' },
+        { id: '40000000-0000-0000-0000-000000000020', name: "Shaftpost Yard's Radiant Chest (30$)",         price:  630000, img: 'assets/images/games/pkg/wuwa_radiant_30.webp', tag: 'topup',      desc: 'Bundle 30$' }
+    ],
     'wuwa-login': 'wuwa',
+
+    // ---------- 4. ZENLESS ZONE ZERO (15 GÓI - HOYOLAB LOGIN) ----------
+    'zzz': [
+        { id: '30000000-0000-0000-0000-000000000001', name: 'Hội Viên Inter-Knot (Thẻ Tháng)',              price:  105000, img: 'assets/images/games/pkg/zzz_monthly.webp', tag: 'monthly',    desc: 'Thẻ tháng 30 ngày' },
+        { id: '30000000-0000-0000-0000-000000000008', name: 'Kế Hoạch Trưởng Thành (BP Thường)',            price:  210000, img: 'assets/images/games/pkg/zzz_bp_std.webp', tag: 'battlepass', desc: 'Battle Pass Thường' },
+        { id: '30000000-0000-0000-0000-000000000009', name: 'Kế Hoạch Cao Cấp (BP VIP)',                    price:  420000, img: 'assets/images/games/pkg/zzz_bp_vip.webp', tag: 'battlepass', desc: 'Battle Pass VIP' },
+        { id: '30000000-0000-0000-0000-000000000002', name: '60 Film Trắng Đen',                            price:   25000, img: 'assets/images/games/pkg/zzz_60.webp',   tag: 'topup',      desc: '' },
+        { id: '30000000-0000-0000-0000-000000000003', name: '300 + 30 Film Trắng Đen',                      price:  105000, img: 'assets/images/games/pkg/zzz_300.webp',  tag: 'topup',      desc: '' },
+        { id: '30000000-0000-0000-0000-000000000004', name: '980 + 110 Film Trắng Đen',                     price:  315000, img: 'assets/images/games/pkg/zzz_980.webp',  tag: 'topup',      desc: '' },
+        { id: '30000000-0000-0000-0000-000000000005', name: '1980 + 260 Film Trắng Đen',                    price:  630000, img: 'assets/images/games/pkg/zzz_1980.webp', tag: 'topup',      desc: '' },
+        { id: '30000000-0000-0000-0000-000000000006', name: '3280 + 600 Film Trắng Đen',                    price: 1050000, img: 'assets/images/games/pkg/zzz_3280.webp', tag: 'topup',      desc: '' },
+        { id: '30000000-0000-0000-0000-000000000007', name: '6480 + 1600 Film Trắng Đen',                   price: 2050000, img: 'assets/images/games/pkg/zzz_6480.webp', tag: 'topup',      desc: '' },
+        { id: '30000000-0000-0000-0000-000000000010', name: 'Full Combo Tất Cả Gói x2 Film Trắng Đen',      price: 4200000, img: 'assets/images/games/pkg/zzz_full_combo.webp', tag: 'topup',      desc: 'Trọn bộ 60 → 6480' },
+        { id: '30000000-0000-0000-0000-000000000011', name: 'Phiếu Thưởng Truy Tìm Ánh Sáng (4$)',          price:   85000, img: 'assets/images/games/pkg/zzz_light_voucher.webp', tag: 'topup',      desc: 'Bundle 4$' },
+        { id: '30000000-0000-0000-0000-000000000012', name: 'Hộp "Lời Mời Chân Thành"',                     price:  105000, img: 'assets/images/games/pkg/zzz_box_chan_thanh.webp', tag: 'topup',      desc: 'Hộp 5$' },
+        { id: '30000000-0000-0000-0000-000000000013', name: 'Hộp "Lời Mời Yêu Thích"',                      price:  210000, img: 'assets/images/games/pkg/zzz_box_yeu_thich.webp', tag: 'topup',      desc: 'Hộp 10$' },
+        { id: '30000000-0000-0000-0000-000000000014', name: 'Hộp "Lời Mời Độc Quyền"',                      price:  315000, img: 'assets/images/games/pkg/zzz_box_doc_quyen.webp', tag: 'topup',      desc: 'Hộp 15$' },
+        { id: '30000000-0000-0000-0000-000000000015', name: 'Lời Mời Thịnh Cảnh (15$)',                     price:  320000, img: 'assets/images/games/pkg/zzz_thinh_canh.webp', tag: 'topup',      desc: 'Bundle 15$' }
+    ],
+    'zzz-login': 'zzz',
+
+    // ---------- 5. GIRLS' FRONTLINE 2: EXILIUM (10 GÓI) ----------
+    'gfl2': [
+        { id: '50000000-0000-0000-0000-000000000001', name: 'Monthly Incremental Contract (2$)',            price:   50000, img: 'assets/images/games/pkg/gfl2_monthly_2.webp', tag: 'monthly',    desc: 'Gói tháng 2$' },
+        { id: '50000000-0000-0000-0000-000000000002', name: 'Monthly Crystal Contract (Thẻ Tháng 5$)',      price:  115000, img: 'assets/images/games/pkg/gfl2_monthly_5.webp', tag: 'monthly',    desc: 'Thẻ tháng 30 ngày' },
+        { id: '50000000-0000-0000-0000-000000000003', name: "Hunter's Path (BP Thường)",                    price:  230000, img: 'assets/images/games/pkg/gfl2_bp_std.webp', tag: 'battlepass', desc: 'Battle Pass Thường' },
+        { id: '50000000-0000-0000-0000-000000000004', name: "Broker's Path (BP VIP)",                       price:  460000, img: 'assets/images/games/pkg/gfl2_bp_vip.webp', tag: 'battlepass', desc: 'Battle Pass VIP' },
+        { id: '50000000-0000-0000-0000-000000000005', name: '60 Credit Token',                              price:   25000, img: 'assets/images/games/pkg/gfl2_60.webp', tag: 'topup',      desc: '' },
+        { id: '50000000-0000-0000-0000-000000000006', name: '300 + 30 Credit Token',                        price:  115000, img: 'assets/images/games/pkg/gfl2_300.webp', tag: 'topup',      desc: '' },
+        { id: '50000000-0000-0000-0000-000000000007', name: '980 + 110 Credit Token',                       price:  345000, img: 'assets/images/games/pkg/gfl2_980.webp', tag: 'topup',      desc: '' },
+        { id: '50000000-0000-0000-0000-000000000008', name: '1980 + 260 Credit Token',                      price:  690000, img: 'assets/images/games/pkg/gfl2_1980.webp', tag: 'topup',      desc: '' },
+        { id: '50000000-0000-0000-0000-000000000009', name: '3280 + 600 Credit Token',                      price: 1150000, img: 'assets/images/games/pkg/gfl2_3280.webp', tag: 'topup',      desc: '' },
+        { id: '50000000-0000-0000-0000-000000000010', name: '6480 + 1600 Credit Token',                     price: 2300000, img: 'assets/images/games/pkg/gfl2_6480.webp', tag: 'topup',      desc: '' }
+    ],
+    'gfl2-login': 'gfl2',
+
+    // ---------- 6. ARKNIGHTS: ENDFIELD (20 GÓI) ----------
+    'endfield': [
+        { id: '60000000-0000-0000-0000-000000000001', name: 'Thẻ Tháng',                                    price:  105000, img: 'assets/images/games/pkg/endfield_monthly.webp', tag: 'monthly',    desc: 'Thẻ tháng 30 ngày' },
+        { id: '60000000-0000-0000-0000-000000000002', name: 'Giao Thức Tuỳ Chỉnh (Battle Pass)',            price:  220000, img: 'assets/images/games/pkg/endfield_bp.webp', tag: 'battlepass', desc: 'Battle Pass' },
+        { id: '60000000-0000-0000-0000-000000000003', name: '6 Origeometry (2$)',                           price:   50000, img: 'assets/images/games/pkg/endfield_6.webp', tag: 'topup',      desc: '' },
+        { id: '60000000-0000-0000-0000-000000000004', name: '21 Origeometry (9$)',                          price:  210000, img: 'assets/images/games/pkg/endfield_21.webp', tag: 'topup',      desc: '' },
+        { id: '60000000-0000-0000-0000-000000000005', name: '34 Origeometry (13$)',                         price:  290000, img: 'assets/images/games/pkg/endfield_34.webp', tag: 'topup',      desc: '' },
+        { id: '60000000-0000-0000-0000-000000000006', name: '57 Origeometry (21$)',                         price:  465000, img: 'assets/images/games/pkg/endfield_57.webp', tag: 'topup',      desc: '' },
+        { id: '60000000-0000-0000-0000-000000000007', name: '92 Origeometry (34$)',                         price:  750000, img: 'assets/images/games/pkg/endfield_92.webp', tag: 'topup',      desc: '' },
+        { id: '60000000-0000-0000-0000-000000000008', name: '194 Origeometry (70$)',                        price: 1550000, img: 'assets/images/games/pkg/endfield_194.webp', tag: 'topup',      desc: '' },
+        { id: '60000000-0000-0000-0000-000000000009', name: 'Kho Vũ Khí Tầm Nhìn Lớn (1$)',                 price:   25000, img: 'assets/images/games/pkg/endfield_arsenal_1.webp', tag: 'topup',      desc: 'Bundle 1$' },
+        { id: '60000000-0000-0000-0000-000000000010', name: 'Gói Sưu Tập (1$)',                             price:   25000, img: 'assets/images/games/pkg/endfield_arsenal_1.webp', tag: 'topup',      desc: 'Bundle 1$' },
+        { id: '60000000-0000-0000-0000-000000000011', name: 'Gói Vật Tư Hàng Tuần (5$)',                    price:  110000, img: 'assets/images/games/pkg/endfield_weekly_5.webp', tag: 'topup',      desc: 'Bundle 5$' },
+        { id: '60000000-0000-0000-0000-000000000012', name: 'Gói Cập Nhật Thông Tin Định Danh (5$)',        price:  110000, img: 'assets/images/games/pkg/endfield_weekly_5.webp', tag: 'topup',      desc: 'Bundle 5$' },
+        { id: '60000000-0000-0000-0000-000000000013', name: 'Gói Phiếu Kho Vũ Khí Giá Trị (14$)',           price:  320000, img: 'assets/images/games/pkg/endfield_arsenal_14.webp', tag: 'topup',      desc: 'Bundle 14$' },
+        { id: '60000000-0000-0000-0000-000000000014', name: 'Gói Hỗ Trợ HR (15$)',                          price:  335000, img: 'assets/images/games/pkg/endfield_hr_15.webp', tag: 'topup',      desc: 'Bundle 15$' },
+        { id: '60000000-0000-0000-0000-000000000015', name: 'Gói Vật Tư Tháng (15$)',                       price:  340000, img: 'assets/images/games/pkg/endfield_monthly_supply_15.webp', tag: 'topup',      desc: 'Bundle 15$' },
+        { id: '60000000-0000-0000-0000-000000000016', name: 'Gói Chiêu Mộ (15$)',                           price:  340000, img: 'assets/images/games/pkg/endfield_recruit_15.webp', tag: 'topup',      desc: 'Bundle 15$' },
+        { id: '60000000-0000-0000-0000-000000000017', name: 'Gói Kho Vũ Khí Lễ Hội Giảm Giá (17$)',         price:  385000, img: 'assets/images/games/pkg/endfield_festival_17.webp', tag: 'topup',      desc: 'Bundle 17$' },
+        { id: '60000000-0000-0000-0000-000000000018', name: 'Gói Đa Năng (20$)',                            price:  450000, img: 'assets/images/games/pkg/endfield_versatile_20.webp', tag: 'topup',      desc: 'Bundle 20$' },
+        { id: '60000000-0000-0000-0000-000000000019', name: 'Gói Dòng Giao Thức (30$)',                     price:  680000, img: 'assets/images/games/pkg/endfield_protocol_30.webp', tag: 'topup',      desc: 'Bundle 30$' },
+        { id: '60000000-0000-0000-0000-000000000020', name: 'Gói Mừng Đồng Hành (45$)',                     price:  990000, img: 'assets/images/games/pkg/endfield_protocol_30.webp', tag: 'topup',      desc: 'Bundle 45$' }
+    ],
+    'endfield-login': 'endfield',
+
+    // ---------- 7. WHERE WINDS MEET (18 GÓI) ----------
+    'wwm': [
+        { id: '70000000-0000-0000-0000-000000000001', name: 'Monthly Pass (Thẻ Tháng)',                     price:   100000, img: 'assets/images/games/pkg/wwm_monthly.webp', tag: 'monthly',    desc: 'Thẻ tháng 30 ngày' },
+        { id: '70000000-0000-0000-0000-000000000002', name: 'Elite Battle Pass (BP Thường)',                price:   205000, img: 'assets/images/games/pkg/wwm_bp_std.webp', tag: 'battlepass', desc: 'Battle Pass Thường' },
+        { id: '70000000-0000-0000-0000-000000000003', name: 'Premium Battle Pass (BP VIP)',                 price:   405000, img: 'assets/images/games/pkg/wwm_bp_vip.webp', tag: 'battlepass', desc: 'Battle Pass VIP' },
+        { id: '70000000-0000-0000-0000-000000000004', name: 'Bộ Ngoại Hình Thanh Ngọc Ấn (10$ - Cần mở BP)',price:   210000, img: 'assets/images/games/pkg/wwm_bp_vip.webp', tag: 'topup',      desc: 'Skin 10$' },
+        { id: '70000000-0000-0000-0000-000000000005', name: '60 Echo Beads',                                price:    25000, img: 'assets/images/games/pkg/wwm_60.webp', tag: 'topup',      desc: '' },
+        { id: '70000000-0000-0000-0000-000000000006', name: '180 Echo Beads',                               price:    65000, img: 'assets/images/games/pkg/wwm_60.webp', tag: 'topup',      desc: '' },
+        { id: '70000000-0000-0000-0000-000000000007', name: '300 + 30 Echo Beads',                          price:   105000, img: 'assets/images/games/pkg/wwm_300.webp', tag: 'topup',      desc: '' },
+        { id: '70000000-0000-0000-0000-000000000008', name: '600 + 68 Echo Beads',                          price:   205000, img: 'assets/images/games/pkg/wwm_600.webp', tag: 'topup',      desc: '' },
+        { id: '70000000-0000-0000-0000-000000000009', name: '900 + 115 Echo Beads',                         price:   305000, img: 'assets/images/games/pkg/wwm_900.webp', tag: 'topup',      desc: '' },
+        { id: '70000000-0000-0000-0000-000000000010', name: '1800 + 268 Echo Beads',                        price:   610000, img: 'assets/images/games/pkg/wwm_1800.webp', tag: 'topup',      desc: '' },
+        { id: '70000000-0000-0000-0000-000000000011', name: '3000 + 458 Echo Beads (Xếp hàng ưu đãi)',     price:   950000, img: 'assets/images/games/pkg/wwm_3000.webp', tag: 'topup',      desc: 'Gói ưu đãi theo hàng đợi' },
+        { id: '70000000-0000-0000-0000-000000000012', name: '3000 + 458 Echo Beads (Nạp nhanh)',            price:  1010000, img: 'assets/images/games/pkg/wwm_3000.webp', tag: 'topup',      desc: 'Xử lý nhanh' },
+        { id: '70000000-0000-0000-0000-000000000013', name: '6000 + 1200 Echo Beads (Xếp hàng ưu đãi)',    price:  1900000, img: 'assets/images/games/pkg/wwm_6000.webp', tag: 'topup',      desc: 'Gói ưu đãi theo hàng đợi' },
+        { id: '70000000-0000-0000-0000-000000000014', name: '6000 + 1200 Echo Beads (Nạp nhanh)',           price:  2020000, img: 'assets/images/games/pkg/wwm_6000.webp', tag: 'topup',      desc: 'Xử lý nhanh' },
+        { id: '70000000-0000-0000-0000-000000000015', name: 'Full Tất Cả Các Gói Echo Beads',               price:  4250000, img: 'assets/images/games/pkg/wwm_full_combo.webp', tag: 'topup',      desc: 'Full Pack' },
+        { id: '70000000-0000-0000-0000-000000000016', name: 'Combo 3 Gói [6000 + 1200] Echo Beads',         price:  5950000, img: 'assets/images/games/pkg/wwm_12000.webp', tag: 'topup',      desc: 'Combo 3 gói' },
+        { id: '70000000-0000-0000-0000-000000000017', name: 'Combo 5 Gói [6000 + 1200] Echo Beads',         price:  9850000, img: 'assets/images/games/pkg/wwm_12000.webp', tag: 'topup',      desc: 'Combo 5 gói' },
+        { id: '70000000-0000-0000-0000-000000000018', name: 'Combo 10 Gói [6000 + 1200] Echo Beads',        price: 19500000, img: 'assets/images/games/pkg/wwm_12000.webp', tag: 'topup',      desc: 'Combo 10 gói' }
+    ],
+    'wwm-login': 'wwm',
+
+    // ---------- 8. REVERSE: 1999 (20 GÓI) ----------
+    'reverse1999': [
+        { id: '80000000-0000-0000-0000-000000000001', name: 'Roaring Month (Thẻ Tháng)',                    price:  115000, img: 'assets/images/games/pkg/r1999_monthly.webp', tag: 'monthly',    desc: 'Thẻ tháng 30 ngày' },
+        { id: '80000000-0000-0000-0000-000000000002', name: "Collector's Edition (BP Thường)",              price:  230000, img: 'assets/images/games/pkg/r1999_bp_std.webp', tag: 'battlepass', desc: 'Battle Pass Thường' },
+        { id: '80000000-0000-0000-0000-000000000003', name: 'Deluxe Edition (BP VIP)',                      price:  345000, img: 'assets/images/games/pkg/r1999_bp_vip.webp', tag: 'battlepass', desc: 'Battle Pass VIP' },
+        { id: '80000000-0000-0000-0000-000000000004', name: 'Skin Brume',                                   price:  230000, img: 'assets/images/games/pkg/r1999_skin_1.webp', tag: 'topup',      desc: 'Trang phục' },
+        { id: '80000000-0000-0000-0000-000000000005', name: 'Skin Enigma',                                  price:  230000, img: 'assets/images/games/pkg/r1999_skin_2.webp', tag: 'topup',      desc: 'Trang phục' },
+        { id: '80000000-0000-0000-0000-000000000006', name: 'Skin Ms.Stranger',                             price:  230000, img: 'assets/images/games/pkg/r1999_skin_3.webp', tag: 'topup',      desc: 'Trang phục' },
+        { id: '80000000-0000-0000-0000-000000000007', name: '60 Crystal Drops',                             price:   25000, img: 'assets/images/games/pkg/r1999_60.webp', tag: 'topup',      desc: '' },
+        { id: '80000000-0000-0000-0000-000000000008', name: '300 + 30 Crystal Drops',                       price:  115000, img: 'assets/images/games/pkg/r1999_300.webp', tag: 'topup',      desc: '' },
+        { id: '80000000-0000-0000-0000-000000000009', name: '980 + 150 Crystal Drops',                      price:  345000, img: 'assets/images/games/pkg/r1999_980.webp', tag: 'topup',      desc: '' },
+        { id: '80000000-0000-0000-0000-000000000010', name: '1980 + 400 Crystal Drops',                     price:  690000, img: 'assets/images/games/pkg/r1999_1980.webp', tag: 'topup',      desc: '' },
+        { id: '80000000-0000-0000-0000-000000000011', name: '3280 + 800 Crystal Drops',                     price: 1150000, img: 'assets/images/games/pkg/r1999_3280.webp', tag: 'topup',      desc: '' },
+        { id: '80000000-0000-0000-0000-000000000012', name: '6480 + 1900 Crystal Drops',                    price: 2250000, img: 'assets/images/games/pkg/r1999_6480.webp', tag: 'topup',      desc: '' },
+        { id: '80000000-0000-0000-0000-000000000013', name: 'Gói nạp 1$ bất kỳ (Ghi tên gói ở ghi chú)',    price:   25000, img: 'assets/images/games/pkg/r1999_pack_small.webp', tag: 'topup',      desc: 'Gói tùy chọn' },
+        { id: '80000000-0000-0000-0000-000000000014', name: 'Gói nạp 3$ bất kỳ (Ghi tên gói ở ghi chú)',    price:   70000, img: 'assets/images/games/pkg/r1999_pack_small.webp', tag: 'topup',      desc: 'Gói tùy chọn' },
+        { id: '80000000-0000-0000-0000-000000000015', name: 'Gói nạp 4$ bất kỳ (Ghi tên gói ở ghi chú)',    price:   95000, img: 'assets/images/games/pkg/r1999_pack_small.webp', tag: 'topup',      desc: 'Gói tùy chọn' },
+        { id: '80000000-0000-0000-0000-000000000016', name: 'Gói nạp 5$ bất kỳ (Ghi tên gói ở ghi chú)',    price:  115000, img: 'assets/images/games/pkg/r1999_pack_small.webp', tag: 'topup',      desc: 'Gói tùy chọn' },
+        { id: '80000000-0000-0000-0000-000000000017', name: 'Gói nạp 9$ bất kỳ (Ghi tên gói ở ghi chú)',    price:  210000, img: 'assets/images/games/pkg/r1999_pack_mid.webp', tag: 'topup',      desc: 'Gói tùy chọn' },
+        { id: '80000000-0000-0000-0000-000000000018', name: 'Gói nạp 10$ bất kỳ (Ghi tên gói ở ghi chú)',   price:  230000, img: 'assets/images/games/pkg/r1999_pack_mid.webp', tag: 'topup',      desc: 'Gói tùy chọn' },
+        { id: '80000000-0000-0000-0000-000000000019', name: 'Gói nạp 11$ bất kỳ (Ghi tên gói ở ghi chú)',   price:  255000, img: 'assets/images/games/pkg/r1999_pack_large.webp', tag: 'topup',      desc: 'Gói tùy chọn' },
+        { id: '80000000-0000-0000-0000-000000000020', name: 'Gói nạp 15$ bất kỳ (Ghi tên gói ở ghi chú)',   price:  330000, img: 'assets/images/games/pkg/r1999_pack_large.webp', tag: 'topup',      desc: 'Gói tùy chọn' }
+    ],
+    'reverse1999-login': 'reverse1999',
+
+    // ---------- 9. NEVERNESS TO EVERNESS (20 GÓI) ----------
+    'nte': [
+        { id: '90000000-0000-0000-0000-000000000001', name: 'Riftcrystal Permit (Thẻ Tháng)',               price:  100000, img: 'assets/images/games/pkg/nte_monthly.webp', tag: 'monthly',    desc: 'Thẻ tháng 30 ngày' },
+        { id: '90000000-0000-0000-0000-000000000002', name: 'Elite Hunter Supplies (Battle Pass 10$)',       price:  200000, img: 'assets/images/games/pkg/nte_bp_std.webp', tag: 'battlepass', desc: 'Battle Pass 10$' },
+        { id: '90000000-0000-0000-0000-000000000003', name: 'Honor Hunter Supplies (Battle Pass 20$)',       price:  400000, img: 'assets/images/games/pkg/nte_bp_vip.webp', tag: 'battlepass', desc: 'Battle Pass 20$' },
+        { id: '90000000-0000-0000-0000-000000000004', name: '60 Riftcrystal',                               price:   25000, img: 'assets/images/games/pkg/nte_60.webp', tag: 'topup',      desc: '' },
+        { id: '90000000-0000-0000-0000-000000000005', name: '300 Riftcrystal',                              price:  100000, img: 'assets/images/games/pkg/nte_300.webp', tag: 'topup',      desc: '' },
+        { id: '90000000-0000-0000-0000-000000000006', name: '980 Riftcrystal',                              price:  300000, img: 'assets/images/games/pkg/nte_980.webp', tag: 'topup',      desc: '' },
+        { id: '90000000-0000-0000-0000-000000000007', name: '1980 Riftcrystal',                             price:  600000, img: 'assets/images/games/pkg/nte_1980.webp', tag: 'topup',      desc: '' },
+        { id: '90000000-0000-0000-0000-000000000008', name: '3280 Riftcrystal',                             price: 1000000, img: 'assets/images/games/pkg/nte_3280.webp', tag: 'topup',      desc: '' },
+        { id: '90000000-0000-0000-0000-000000000009', name: '6480 Riftcrystal',                             price: 1950000, img: 'assets/images/games/pkg/nte_6480.webp', tag: 'topup',      desc: '' },
+        { id: '90000000-0000-0000-0000-000000000010', name: 'Single Roll Bundle (1$)',                      price:   25000, img: 'assets/images/games/pkg/nte_single_roll.webp', tag: 'topup',      desc: 'Bundle 1$' },
+        { id: '90000000-0000-0000-0000-000000000011', name: 'Limited Press Arc Pack (3$)',                  price:   60000, img: 'assets/images/games/pkg/nte_limited_press.webp', tag: 'topup',      desc: 'Bundle 3$' },
+        { id: '90000000-0000-0000-0000-000000000012', name: 'Diversified Assets Pack (5$)',                 price:  100000, img: 'assets/images/games/pkg/nte_diversified.webp', tag: 'topup',      desc: 'Bundle 5$' },
+        { id: '90000000-0000-0000-0000-000000000013', name: 'Connection Bond Bundle (6$)',                  price:  120000, img: 'assets/images/games/pkg/nte_connection_bond.webp', tag: 'topup',      desc: 'Bundle 6$' },
+        { id: '90000000-0000-0000-0000-000000000014', name: 'Treasure Bond Bundle (6$)',                    price:  120000, img: 'assets/images/games/pkg/nte_treasure_bond.webp', tag: 'topup',      desc: 'Bundle 6$' },
+        { id: '90000000-0000-0000-0000-000000000015', name: 'De-noise Sustain Pack (10$)',                  price:  200000, img: 'assets/images/games/pkg/nte_denoise.webp', tag: 'topup',      desc: 'Bundle 10$' },
+        { id: '90000000-0000-0000-0000-000000000016', name: 'Forward Momentum Skin Bundle (10$)',           price:  200000, img: 'assets/images/games/pkg/nte_forward_skin.webp', tag: 'topup',      desc: 'Skin Bundle 10$' },
+        { id: '90000000-0000-0000-0000-000000000017', name: 'Dial Dice Pack (15$)',                         price:  300000, img: 'assets/images/games/pkg/nte_dial_dice.webp', tag: 'topup',      desc: 'Bundle 15$' },
+        { id: '90000000-0000-0000-0000-000000000018', name: 'Echo Research Pack (15$)',                     price:  300000, img: 'assets/images/games/pkg/nte_echo_research.webp', tag: 'topup',      desc: 'Bundle 15$' },
+        { id: '90000000-0000-0000-0000-000000000019', name: 'Resolve Research Pack (15$)',                  price:  300000, img: 'assets/images/games/pkg/nte_resolve_research.webp', tag: 'topup',      desc: 'Bundle 15$' },
+        { id: '90000000-0000-0000-0000-000000000020', name: 'Resolve Dice Pack (15$)',                      price:  300000, img: 'assets/images/games/pkg/nte_resolve_dice.webp', tag: 'topup',      desc: 'Bundle 15$' }
+    ],
+    'nte-login': 'nte',
+
+    // ---------- 10. ĐẤU LA ĐẠI LỤC: THẾ GIỚI SĂN HỒN (15 GÓI) ----------
+    'daula': [
+        { id: 'a0000000-0000-0000-0000-000000000001', name: 'Thẻ Tháng Cổ Điển (5$)',                       price:  120000, img: 'assets/images/games/pkg/daula_monthly.webp', tag: 'monthly',    desc: 'Thẻ tháng' },
+        { id: 'a0000000-0000-0000-0000-000000000002', name: 'Thẻ Tháng Đặc Quyền (10$)',                    price:  240000, img: 'assets/images/games/pkg/daula_monthly.webp', tag: 'monthly',    desc: 'Thẻ tháng đặc quyền' },
+        { id: 'a0000000-0000-0000-0000-000000000003', name: 'Thẻ Vĩnh Viễn (20$)',                          price:  460000, img: 'assets/images/games/pkg/daula_monthly.webp', tag: 'monthly',    desc: 'Thẻ vĩnh viễn' },
+        { id: 'a0000000-0000-0000-0000-000000000004', name: 'Quà Tháng Bậc Linh (6$)',                      price:  145000, img: 'assets/images/games/pkg/daula_monthly.webp', tag: 'battlepass', desc: 'Quà tháng / BP' },
+        { id: 'a0000000-0000-0000-0000-000000000005', name: 'Quà Tháng Bậc Thiên (15$)',                    price:  360000, img: 'assets/images/games/pkg/daula_monthly.webp', tag: 'battlepass', desc: 'Quà tháng / BP' },
+        { id: 'a0000000-0000-0000-0000-000000000006', name: '6 Xu Hải Thần (1$)',                           price:   25000, img: 'assets/images/games/pkg/daula_xu.webp', tag: 'topup',      desc: '' },
+        { id: 'a0000000-0000-0000-0000-000000000007', name: '18 Xu Hải Thần (3$)',                          price:   75000, img: 'assets/images/games/pkg/daula_xu.webp', tag: 'topup',      desc: '' },
+        { id: 'a0000000-0000-0000-0000-000000000008', name: '30 Xu Hải Thần (5$)',                          price:  120000, img: 'assets/images/games/pkg/daula_xu.webp', tag: 'topup',      desc: '' },
+        { id: 'a0000000-0000-0000-0000-000000000009', name: '45 Xu Hải Thần (7$)',                          price:  170000, img: 'assets/images/games/pkg/daula_xu.webp', tag: 'topup',      desc: '' },
+        { id: 'a0000000-0000-0000-0000-000000000010', name: '68 Xu Hải Thần (10$)',                         price:  240000, img: 'assets/images/games/pkg/daula_xu.webp', tag: 'topup',      desc: '' },
+        { id: 'a0000000-0000-0000-0000-000000000011', name: '78 Xu Hải Thần (12$)',                         price:  290000, img: 'assets/images/games/pkg/daula_xu.webp', tag: 'topup',      desc: '' },
+        { id: 'a0000000-0000-0000-0000-000000000012', name: '128 Xu Hải Thần (20$)',                        price:  480000, img: 'assets/images/games/pkg/daula_xu.webp', tag: 'topup',      desc: '' },
+        { id: 'a0000000-0000-0000-0000-000000000013', name: '198 Xu Hải Thần (30$)',                        price:  720000, img: 'assets/images/games/pkg/daula_xu.webp', tag: 'topup',      desc: '' },
+        { id: 'a0000000-0000-0000-0000-000000000014', name: '328 Xu Hải Thần (50$)',                        price: 1200000, img: 'assets/images/games/pkg/daula_xu.webp', tag: 'topup',      desc: '' },
+        { id: 'a0000000-0000-0000-0000-000000000015', name: '648 Xu Hải Thần (100$)',                       price: 2350000, img: 'assets/images/games/pkg/daula_xu.webp', tag: 'topup',      desc: '' }
+    ],
+    'daula-login': 'daula',
+
+    // ---------- 11. UMAMUSUME: PRETTY DERBY (5 GÓI - +15%) ----------
+    'umamusume': [
+        { id: 'b0000000-0000-0000-0000-000000000002', name: 'Daily Carats Pack',                            price:  160000, img: 'assets/images/games/pkg/uma_daily.webp', tag: 'monthly', desc: 'Gói hàng ngày' },
+        { id: 'b0000000-0000-0000-0000-000000000001', name: 'Rookie Starter Pack A',                        price:   90000, img: 'assets/images/games/pkg/uma_rookie.webp', tag: 'topup',   desc: 'Gói tân thủ' },
+        { id: 'b0000000-0000-0000-0000-000000000003', name: '1500 Carats (Limited)',                        price:  310000, img: 'assets/images/games/pkg/uma_1500.webp', tag: 'topup',   desc: 'Giới hạn' },
+        { id: 'b0000000-0000-0000-0000-000000000004', name: 'Any 20.99$ Pack',                              price:  470000, img: 'assets/images/games/pkg/uma_2099.webp', tag: 'topup',   desc: 'Gói 20.99$' },
+        { id: 'b0000000-0000-0000-0000-000000000005', name: '7500 Carats (Limited)',                        price: 1500000, img: 'assets/images/games/pkg/uma_7500.webp', tag: 'topup',   desc: 'Giới hạn' }
+    ],
+    'umamusume-login': 'umamusume',
 
     // ---------- DEFAULT fallback ----------
     'default': []
@@ -189,7 +497,7 @@ async function initCatalogPage() {
     showCatalogMessage('gridFeatured', 'Đang tải danh mục...');
     document.querySelectorAll('a[href*="zalo.me"]').forEach(a => a.href = ZALO_LINK);
 
-    const availableFeatured = GAMES_CATALOG.featured.filter(game => game.id === 'genshin');
+    const availableFeatured = GAMES_CATALOG.featured.slice();
     renderPortrait(availableFeatured);
     if (!availableFeatured.length) showCatalogMessage('gridFeatured', 'Hiện chưa có game nào mở bán.');
 
@@ -330,7 +638,7 @@ async function loadActivePackages(gameName) {
 
 // Build an allowlisted, non-sensitive return URL for the selected top-up package.
 function buildTopupReturnPath(packageId) {
-    const supportedGames = ['genshin', 'genshin-login', 'hsr', 'hsr-login', 'zzz', 'zzz-login', 'wuwa', 'wuwa-login'];
+    const supportedGames = Object.keys(GAME_INFO).filter(k => k !== 'default');
     if (!supportedGames.includes(currentGameId) || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(packageId || '')) return '';
     const params = new URLSearchParams({ game: currentGameId, package: packageId });
     return '/napgame-detail.html?' + params.toString();
@@ -373,8 +681,41 @@ async function initDetailPage() {
     const icon = document.getElementById('detailGameIcon');
     if (icon) { icon.src = gameInfo.icon; icon.alt = gameInfo.name; icon.onerror = () => { icon.src = 'assets/images/logo.jpg'; }; }
     const cover = document.getElementById('detailGameCover');
-    if (cover && GAMES_CATALOG.featured.some(game => game.id === themeGameId)) {
-        cover.style.backgroundImage = "url(assets/images/games/" + themeGameId + "_banner.jpg)";
+    if (cover && gameInfo.card) {
+        cover.style.backgroundImage = "url(" + gameInfo.card + ")";
+    }
+    const priceSheetDetails = document.getElementById('genshinPriceSheetDetails');
+    if (priceSheetDetails) priceSheetDetails.hidden = themeGameId !== 'genshin';
+
+    const formCfg = GAME_FORM_CONFIG[themeGameId] || GAME_FORM_CONFIG.genshin;
+    const serverSel = document.getElementById('formServer');
+    if (serverSel && Array.isArray(formCfg.servers)) {
+        serverSel.innerHTML = formCfg.servers.map((srv, idx) =>
+            `<option value="${srv}"${idx === 0 ? ' selected' : ''}>${srv}</option>`
+        ).join('');
+    }
+    const methodSel = document.getElementById('formLoginMethod');
+    if (methodSel && Array.isArray(formCfg.loginMethods)) {
+        methodSel.innerHTML = formCfg.loginMethods.map((m, idx) =>
+            `<option value="${m}"${idx === 0 ? ' selected' : ''}>${m}</option>`
+        ).join('');
+    }
+    const userInp = document.getElementById('formUsername');
+    if (userInp && formCfg.accountPlaceholder) userInp.placeholder = formCfg.accountPlaceholder;
+    const uidInp = document.getElementById('formUID');
+    if (uidInp && formCfg.uidPlaceholder) {
+        uidInp.placeholder = formCfg.uidPlaceholder;
+        uidInp.inputMode = formCfg.uidNumericOnly ? 'numeric' : 'text';
+    }
+    const noticeBox = document.getElementById('gameLoginNotice');
+    const noticeText = document.getElementById('gameLoginNoticeText');
+    if (noticeBox && noticeText) {
+        if (formCfg.notice) {
+            noticeText.textContent = formCfg.notice;
+            noticeBox.hidden = false;
+        } else {
+            noticeBox.hidden = true;
+        }
     }
     const name = document.getElementById('detailGameName');
     if (name) name.textContent = gameInfo.name;
@@ -619,7 +960,10 @@ async function submitDetailOrder() {
     const password = document.getElementById('formPassword')?.value || '';
     const phone = (document.getElementById('formPhone')?.value || '').trim();
     const rawNotes = (document.getElementById('formNotes')?.value || '').trim();
-    const uidVal = (document.getElementById('formUID')?.value || '').replace(/\s+/g, '');
+    const themeGameId = currentGameId.replace('-login', '');
+    const formCfg = GAME_FORM_CONFIG[themeGameId] || GAME_FORM_CONFIG.genshin;
+    const rawUidVal = (document.getElementById('formUID')?.value || '').trim();
+    const uidVal = formCfg.uidNumericOnly ? rawUidVal.replace(/\s+/g, '') : rawUidVal;
     let notes = rawNotes;
     if (uidVal) {
         notes = `[UID: ${uidVal}] ` + (notes ? notes : '');
@@ -629,8 +973,11 @@ async function submitDetailOrder() {
     }
     let firstInvalid = null;
     if (!account) { setFieldError('formUsername', 'usernameError', 'Vui lòng nhập email hoặc tên đăng nhập.'); firstInvalid ||= 'formUsername'; }
-    if (uidVal && !/^\d{9,10}$/.test(uidVal)) {
-        setFieldError('formUID', 'uidError', 'UID Genshin Impact gồm 9 hoặc 10 chữ số (VD: 812345678).');
+    if (uidVal && formCfg.uidNumericOnly && !/^\d{9,10}$/.test(uidVal)) {
+        setFieldError('formUID', 'uidError', 'UID gồm 9 hoặc 10 chữ số (VD: 812345678).');
+        firstInvalid ||= 'formUID';
+    } else if (uidVal && !formCfg.uidNumericOnly && (uidVal.length < 3 || uidVal.length > 40)) {
+        setFieldError('formUID', 'uidError', 'UID / Tên nhân vật cần từ 3 đến 40 ký tự.');
         firstInvalid ||= 'formUID';
     }
     if (!password) { setFieldError('formPassword', 'passwordError', 'Vui lòng nhập mật khẩu tài khoản game.'); firstInvalid ||= 'formPassword'; }
@@ -671,7 +1018,7 @@ async function submitDetailOrder() {
                 if (!existing || !existing.length) {
                     await client.from('user_game_accounts').insert({
                         user_id: authData.user.id,
-                        game: 'Genshin Impact',
+                        game: (GAME_INFO[currentGameId] || GAME_INFO.default).name,
                         uid: uidVal,
                         server,
                         nickname: account.split('@')[0].slice(0, 40) || 'Traveler',

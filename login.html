@@ -13,7 +13,6 @@
     <link rel="icon" type="image/jpeg" href="/assets/images/logo.jpg">
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
-    <link rel="stylesheet" href="/assets/css/theme-settings.css">
     
     <style>
         :root {
@@ -261,6 +260,7 @@
         }
     </style>
     <link rel="stylesheet" href="assets/css/ui.css?v=20261004-auth-modal6">
+    <link rel="stylesheet" href="/assets/css/unslop-core.css?v=20261206-unslop1">
 <link rel="stylesheet" href="/assets/css/theme-settings.css">
 </head>
 <body class="auth-page">
@@ -330,9 +330,9 @@
 
             <!-- Right Form Column -->
             <div class="auth-form-col">
-                <p class="auth-panel-kicker"><span aria-hidden="true"></span>NAMCUMZ ACCOUNT</p>
-                <h1 class="auth-title">Chào mừng Nhà Lữ Hành</h1>
-                <p class="auth-subtitle" id="authSubtitleText">Đăng nhập để tiếp tục hành trình cùng NAMCUMZ.</p>
+                <p class="auth-panel-kicker">Tài khoản thành viên</p>
+                <h1 class="auth-title">Đăng nhập Namcumz</h1>
+                <p class="auth-subtitle" id="authSubtitleText">Quản lý đơn nạp game, tiến độ cày thuê và số dư ví.</p>
 
                 <!-- Role Tabs -->
                 <div class="auth-tabs-l1" role="tablist">
@@ -377,7 +377,7 @@
                                 </div>
                                 <div id="loginTurnstileSlot" class="auth-turnstile-slot" style="margin: 12px 0;"></div>
                                 <button type="submit" class="auth-btn btn-login" id="loginBtn">
-                                    <span class="btn-text">Đăng nhập</button>
+                                    <span class="btn-text">Đăng nhập</span>
                                 </button>
                             </form>
                             <div class="auth-switch">
@@ -1058,7 +1058,7 @@
             if (nextPath && nextPath.startsWith('/') && !nextPath.startsWith('//') && !nextPath.includes('\\')) {
                 try {
                     const returnUrl = new URL(nextPath, window.location.origin);
-                    const returnGames = ['genshin', 'genshin-login', 'hsr', 'hsr-login', 'zzz', 'zzz-login', 'wuwa', 'wuwa-login'];
+                    const returnGames = ['genshin', 'genshin-login', 'hsr', 'hsr-login', 'zzz', 'zzz-login', 'wuwa', 'wuwa-login', 'gfl2', 'gfl2-login', 'endfield', 'endfield-login', 'wwm', 'wwm-login', 'reverse1999', 'reverse1999-login', 'nte', 'nte-login', 'daula', 'daula-login', 'umamusume', 'umamusume-login'];
                     const returnParams = [...returnUrl.searchParams.entries()];
                     const returnOrder = returnUrl.searchParams.get('order');
                     const returnSection = returnUrl.searchParams.get('section');

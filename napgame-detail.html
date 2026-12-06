@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="assets/css/home-page.css?v=20261107-launch2">
     <link rel="stylesheet" href="assets/css/napgame.css?v=20261010-largepkg1">
     <link rel="stylesheet" href="assets/css/ui.css">
+    <link rel="stylesheet" href="/assets/css/unslop-core.css?v=20261206-unslop2">
 <link rel="stylesheet" href="/assets/css/theme-settings.css">
 </head>
 <body class="ng-page ng-hud-theme">
@@ -36,26 +37,26 @@
         </div>
 
         <ul class="nav-links">
-            <li><a href="/index.html" data-text="Trang Chủ">TRANG CHỦ</a></li>
-            <li><a href="/caythue.html" data-text="Cày Thuê">CÀY THUÊ</a></li>
-            <li><a href="/#recharge-game-list" data-text="Nạp Game" class="active">NẠP GAME</a></li>
-            <li><a href="/profile.html" data-text="Hồ Sơ">HỒ SƠ</a></li>
-            <li><a href="/profile.html?open=deposit" id="nav-deposit" data-text="Nạp Tiền">NẠP TIỀN</a></li>
+            <li><a href="/index.html" data-text="Trang chủ">Trang chủ</a></li>
+            <li><a href="/caythue.html" data-text="Cày thuê">Cày thuê</a></li>
+            <li><a href="/#recharge-game-list" data-text="Nạp game" class="active">Nạp game</a></li>
+            <li><a href="/profile.html" data-text="Đơn hàng">Đơn hàng</a></li>
+            <li><a href="/profile.html?open=deposit" id="nav-deposit" data-text="Nạp ví">Nạp ví</a></li>
             <li class="nav-dropdown">
                 <button type="button" class="nav-dropdown-toggle" onclick="toggleNavDropdown(event, this)" aria-haspopup="true" aria-expanded="false">
-                    HỖ TRỢ <i class="fas fa-chevron-down nav-caret"></i>
+                    Hỗ trợ <i class="fas fa-chevron-down nav-caret"></i>
                 </button>
                 <ul class="nav-submenu">
 
-                    <li><a href="/reviews.html" data-text="Đánh Giá">ĐÁNH GIÁ</a></li>
-                    <li><a href="/privacy.html" data-text="Bảo Mật &amp; Cam Kết">BẢO MẬT &amp; CAM KẾT</a></li>
-                    <li><a href="/luu-y.html" data-text="Lưu Ý">LƯU Ý CẦN BIẾT</a></li>
-                    <li><a href="/faq.html" data-text="Hỏi Đáp">HỎI ĐÁP</a></li>
+                    <li><a href="/reviews.html" data-text="Đánh giá">Đánh giá khách hàng</a></li>
+                    <li><a href="/privacy.html" data-text="Bảo mật">Chính sách bảo mật</a></li>
+                    <li><a href="/luu-y.html" data-text="Lưu ý">Lưu ý trước khi đặt</a></li>
+                    <li><a href="/faq.html" data-text="Hỏi đáp">Câu hỏi thường gặp</a></li>
                 </ul>
             </li>
             <li class="mobile-only-btn" style="padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.08);">
                 <button class="perf-toggle-btn lp-eco-btn" onclick="toggleEcoMode(event)" style="width: 100%; justify-content: center; height: 44px;">
-                    <span class="lp-eco-icon">⚡</span>
+                    <span class="lp-eco-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
                     <span class="perf-toggle-label">Chế độ Mượt mà / Tiết kiệm pin</span>
                 </button>
             </li>
@@ -68,13 +69,12 @@
 
         <div class="nav-account-group">
             <button class="perf-toggle-btn lp-eco-btn" id="lpEcoToggle" onclick="toggleEcoMode(event)" title="Bật/Tắt hiệu ứng mượt mà">
-                <span class="lp-eco-icon">⚡</span>
+                <span class="lp-eco-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
                 <span class="perf-toggle-label">Mượt mà</span>
             </button>
 
-            <a href="/faq.html" class="lp-bell-btn" id="notif-bell-btn" title="Hỗ trợ &amp; Thông báo" aria-label="Hỗ trợ và thông báo">
-                <span class="lp-bell-icon" aria-hidden="true">🔔</span>
-                <span class="lp-bell-badge" aria-hidden="true"></span>
+            <a href="/faq.html" class="lp-bell-btn" id="notif-bell-btn" title="Hỗ trợ &amp; Câu hỏi thường gặp" aria-label="Hỗ trợ và câu hỏi thường gặp">
+                <span class="lp-bell-icon" aria-hidden="true"><i class="fa-regular fa-circle-question"></i></span>
             </a>
 
             <div class="lp-header-actions" id="lpAuthActions">
@@ -106,12 +106,7 @@
 
     <!-- ================= PAGE TITLE ================= -->
     <div class="napgame-header-section">
-        <h1 class="napgame-page-title">NẠP GAME TỐC ĐỘ</h1>
-        <div class="divider-center">
-            <span class="divider-dot"></span>
-            <span class="divider-line"></span>
-            <span class="divider-dot"></span>
-        </div>
+        <h1 class="napgame-page-title">Nạp game trực tiếp</h1>
     </div>
 
     <!-- ================= MAIN 2-COLUMN CONTAINER ================= -->
@@ -124,7 +119,7 @@
                 <!-- 1. CHỌN GÓI NẠP -->
                 <div class="ng-panel-card" id="packageBlock">
                     <div class="ng-panel-header">
-                        <i class="fas fa-gem" style="color: #00f2fe;"></i> CHỌN GÓI NẠP
+                        <i class="fas fa-gem"></i> Chọn gói nạp
                     </div>
                     <div class="ng-pkg-grid" id="pkgGrid" role="radiogroup" aria-label="Chọn gói nạp">
                         <div class="ng-loading-state" role="status">Đang tải gói nạp...</div>
@@ -140,13 +135,13 @@
                     </div>
                     <div class="ng-desc-body">
                         <p class="ng-desc-warn">
-                            <i class="fas fa-triangle-exclamation"></i> <strong>Quan trọng:</strong> Khách yêu trước khi nạp hãy đăng nhập tài khoản trên website để tiến hành theo dõi đơn hàng, lịch sử giao dịch, biến động số dư, hoàn tiền nếu gặp lỗi phát sinh......
+                            <i class="fas fa-triangle-exclamation"></i> <strong>Quan trọng:</strong> Vui lòng đăng nhập tài khoản trên website trước khi đặt nạp để theo dõi đơn hàng, lịch sử giao dịch và xử lý hoàn tiền nếu phát sinh lỗi.
                         </p>
                         <p class="ng-desc-contact">
-                            📌 Chủ Động Inbox Qua Zalo 0763550673 Hoặc <a href="https://zalo.me/0763550673" target="_blank" rel="noopener noreferrer" class="ng-desc-zalo-link">ẤN VÔ ĐÂY</a> Để Có Thể Được Hỗ Trợ Nạp Nhanh Nhất:
+                            Hỗ trợ nhanh qua Zalo 0763.550.673 hoặc <a href="https://zalo.me/0763550673" target="_blank" rel="noopener noreferrer" class="ng-desc-zalo-link">nhắn trực tiếp tại đây</a>.
                         </p>
                         <p class="ng-desc-p">
-                            Đây là Nạp Thủ Công qua LOGIN, được thực hiện bởi chính chủ shop, gói nạp sẽ hoàn thành từ 30 Phút trở lên ( có thể nhanh hơn hoặc chậm hơn, mong khách yêu thông cảm ).
+                            Đơn nạp thủ công qua Login do chính chủ shop thực hiện, thời gian xử lý thông thường 5–15 phút (có thể lâu hơn vào giờ cao điểm).
                         </p>
                         <div class="ng-desc-collapsible" id="descCollapsible" style="display: none;">
                             <p class="ng-desc-p" style="color: rgba(255, 255, 255, 0.4); margin-top: 10px;">
@@ -156,9 +151,9 @@
                                 Thông tin đăng nhập được dùng để xử lý đơn; xem chính sách bảo mật trước khi cung cấp. Không gửi mật khẩu hoặc OTP qua chat hay ghi chú.
                             </p>
                         </div>
-                        <details style="margin-top: 12px; background: rgba(14, 18, 32, 0.65); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 10px; padding: 10px 14px;">
-                            <summary style="cursor: pointer; font-weight: 700; color: #38bdf8; font-size: 0.88rem; user-select: none;">
-                                📋 Xem bảng giá tổng hợp dịch vụ Genshin Impact (Nạp &amp; Cày thuê)
+                        <details id="genshinPriceSheetDetails" style="margin-top: 12px; background: #0e1118; border: 1px solid rgba(238, 240, 245, 0.12); border-radius: 10px; padding: 10px 14px;">
+                            <summary style="cursor: pointer; font-weight: 500; color: #e0bc73; font-size: 0.88rem; user-select: none;">
+                                Xem bảng giá tổng hợp dịch vụ Genshin Impact (Nạp &amp; Cày thuê)
                             </summary>
                             <div style="margin-top: 10px; text-align: center;">
                                 <a href="/assets/images/store/genshin-price-sheet.jpg" target="_blank" rel="noopener">
@@ -178,7 +173,12 @@
             <div class="ng-col-right">
                 <div class="ng-checkout-panel" id="orderInfoBlock">
                     <div class="ng-form-title">
-                        <i class="fas fa-shield-alt"></i> THÔNG TIN NẠP LOGIN
+                        <i class="fas fa-shield-alt"></i> Thông tin nạp Login
+                    </div>
+
+                    <div class="ng-sec-badge" id="gameLoginNotice" hidden style="margin-bottom: 12px; border-color: rgba(224, 188, 115, 0.35); background: rgba(224, 188, 115, 0.08);">
+                        <i class="fas fa-circle-info" style="color: #e0bc73;"></i>
+                        <div class="ng-sec-badge-text" id="gameLoginNoticeText" style="color: #eef0f5;"></div>
                     </div>
 
                     <!-- 1. Chọn tài khoản đã lưu -->
@@ -312,14 +312,14 @@
                     <!-- 12. Buttons -->
                     <div class="ng-cta-row">
                         <button type="button" class="ng-btn-confirm" id="btnSubmitOrder" onclick="submitDetailOrder()" disabled style="width: 100%;">
-                            <i class="fas fa-bolt"></i> XÁC NHẬN NẠP NGAY
+                            Xác nhận nạp ngay
                         </button>
                     </div>
                     <p class="ng-checkout-message" id="checkoutMessage" role="status" tabindex="-1" aria-live="polite" hidden></p>
 
                     <!-- 13. Trust -->
                     <div class="ng-trust-note">
-                        <i class="fas fa-shield-alt" style="color: #00f2fe;"></i> Nạp an toàn, hệ thống ghi nhận tự động!
+                        <i class="fas fa-shield-alt"></i> Giao dịch được ghi nhận và lưu hóa đơn đối chiếu.
                     </div>
 
                 </div>
@@ -337,7 +337,7 @@
         <div class="nc-ai-avatar-wrap" onclick="toggleNamcumzSupportWindow()">
             <img class="nc-ai-avatar" src="/assets/images/logo.webp" alt="NAMCUMZ hỗ trợ khách hàng">
             <span class="nc-ai-online-status-dot"></span>
-            <span class="nc-ai-badge">1</span>
+            
         </div>
     </div>
 
@@ -365,53 +365,53 @@
 
             <!-- Col 2: Services & Policy -->
             <div class="footer-col footer-services">
-                <h3 class="footer-heading" style="border-left: 3px solid var(--neon-cyan); padding-left: 10px;">DỊCH VỤ &amp; CHÍNH SÁCH</h3>
+                <h3 class="footer-heading">Dịch vụ &amp; Chính sách</h3>
                 <ul class="footer-links-list">
-                    <li><a href="/#services"><i class="fas fa-star" style="color: var(--neon-cyan);"></i> Cày Thuê Game Hot</a></li>
-                    <li><a href="/#recharge-game-list"><i class="fas fa-gem" style="color: var(--neon-cyan);"></i> Dịch Vụ Nạp Game</a></li>
-                    <li><a href="/luu-y.html"><i class="fas fa-wrench" style="color: var(--neon-cyan);"></i> Những Điều Cần Lưu Ý</a></li>
-                    <li><a href="/privacy.html"><i class="fas fa-shield-halved" style="color: var(--neon-cyan);"></i> Chính Sách Bảo Mật</a></li>
-                    <li><a href="/faq.html"><i class="fas fa-question-circle" style="color: var(--neon-cyan);"></i> FAQ - Hỏi Đáp</a></li>
-                    <li><a href="https://www.facebook.com/CallMeAzraell" target="_blank" rel="noopener noreferrer"><i class="fas fa-headset" style="color: var(--neon-cyan);"></i> Trung Tâm Hỗ Trợ</a></li>
+                    <li><a href="/caythue.html?game=genshin"><i class="fas fa-compass"></i> Cày thuê Genshin</a></li>
+                    <li><a href="/napgame-detail.html?game=genshin&amp;type=login"><i class="fas fa-gem"></i> Nạp Genshin Impact</a></li>
+                    <li><a href="/luu-y.html"><i class="fas fa-wrench"></i> Lưu ý trước khi đặt</a></li>
+                    <li><a href="/privacy.html"><i class="fas fa-shield-halved"></i> Chính sách bảo mật</a></li>
+                    <li><a href="/faq.html"><i class="fas fa-question-circle"></i> Câu hỏi thường gặp</a></li>
+                    <li><a href="https://www.facebook.com/CallMeAzraell" target="_blank" rel="noopener noreferrer"><i class="fas fa-headset"></i> Nhắn Facebook shop</a></li>
                 </ul>
             </div>
 
-            <!-- Col 3: Contact & Support 24/7 -->
+            <!-- Col 3: Contact & Support -->
             <div class="footer-col footer-contact">
-                <h3 class="footer-heading" style="border-left: 3px solid var(--neon-cyan); padding-left: 10px;">HỖ TRỢ KHÁCH HÀNG</h3>
+                <h3 class="footer-heading">Liên hệ trực tiếp</h3>
                 <div class="contact-box" onclick="window.open('tel:0763550673')" style="cursor: pointer;">
-                    <div class="contact-icon" style="background: rgba(0, 242, 254, 0.15); color: var(--neon-cyan);"><i class="fas fa-phone-alt"></i></div>
+                    <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
                     <div class="contact-info">
-                        <span class="contact-label">HOTLINE HỖ TRỢ</span>
-                        <span class="contact-value" style="font-family: var(--font-hud); font-weight: 800; font-size: 1.1rem; letter-spacing: 0.5px;">0763.550.673</span>
+                        <span class="contact-label">Điện thoại</span>
+                        <span class="contact-value" style="font-weight: 600; font-size: 1rem;">0763.550.673</span>
                     </div>
                 </div>
 
                 <div class="contact-box" onclick="window.open('https://zalo.me/0763550673', '_blank')" style="cursor: pointer;">
-                    <div class="contact-icon" style="background: rgba(247, 37, 133, 0.15); color: var(--neon-pink);"><i class="fas fa-comment-dots"></i></div>
+                    <div class="contact-icon"><i class="fas fa-comment-dots"></i></div>
                     <div class="contact-info">
-                        <span class="contact-label">ZALO TƯ VẤN NHANH</span>
-                        <span class="contact-value" style="font-family: var(--font-hud); font-weight: 800; font-size: 1.1rem; letter-spacing: 0.5px;">0763.550.673</span>
+                        <span class="contact-label">Zalo hỗ trợ</span>
+                        <span class="contact-value" style="font-weight: 600; font-size: 1rem;">0763.550.673</span>
                     </div>
                 </div>
 
                 <div class="contact-box">
-                    <div class="contact-icon" style="background: rgba(0, 242, 254, 0.15); color: var(--neon-cyan);"><i class="fas fa-clock"></i></div>
+                    <div class="contact-icon"><i class="fas fa-clock"></i></div>
                     <div class="contact-info">
-                        <span class="contact-label">GIỜ LÀM VIỆC: 07:00 - 23:00</span>
-                        <span class="contact-status" style="color: #10b981; font-weight: 700; font-size: 0.85rem;"><i class="fas fa-circle" style="font-size: 0.55rem; margin-right: 4px;"></i> ĐANG MỞ CỬA</span>
+                        <span class="contact-label">Giờ mở cửa: 07:00 – 23:00</span>
+                        <span class="contact-status" style="color: #4cc38a; font-weight: 500; font-size: 0.85rem;"><i class="fas fa-circle" style="font-size: 0.45rem; margin-right: 5px;"></i> Đang nhận đơn</span>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Bottom Copyright -->
-        <div class="footer-bottom container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.06);">
-            <p style="margin: 0; color: var(--text-muted); font-size: 0.85rem;">
-                &copy; 2026 <b>NAMCUMZ</b>. All rights reserved.
+        <div class="footer-bottom container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(238, 240, 245, 0.08);">
+            <p style="margin: 0; color: #7a8296; font-size: 0.85rem;">
+                &copy; 2026 <b>Namcumz</b>. All rights reserved.
             </p>
-            <div style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-family: var(--font-hud); color: #10b981;">
-                <i class="fas fa-circle" style="font-size: 0.55rem; box-shadow: 0 0 8px #10b981;"></i> HỆ THỐNG HOẠT ĐỘNG BÌNH THƯỜNG
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: #4cc38a;">
+                <i class="fas fa-circle" style="font-size: 0.45rem;"></i> Hệ thống hoạt động ổn định
             </div>
         </div>
     </footer>
@@ -433,9 +433,9 @@
     <script src="assets/js/landing.js?v=20261010-ecomode1" defer></script>
     <script src="assets/js/home-page.js?v=20261107-launch2" defer></script>
     <script src="assets/js/runtime-config.js"></script>
-    <script src="assets/js/order-api.js"></script>
+    <script src="assets/js/order-api.js?v=20261206-catalog1"></script>
     <script src="assets/js/app.js?v=20261205-avatar2"></script>
-    <script src="assets/js/napgame.js?v=20261107-launch2"></script>
+    <script src="assets/js/napgame.js?v=20261206-catalog1"></script>
 <script src="/assets/js/theme-settings.js" defer></script>
 </body>
 </html>
