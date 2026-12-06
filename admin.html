@@ -230,6 +230,7 @@
         }
     </style>
     <link rel="stylesheet" href="assets/css/ui.css?v=20261004-mobile3">
+    <link rel="stylesheet" href="/assets/css/unslop-core.css?v=20261206-unslop5">
 <link rel="stylesheet" href="/assets/css/theme-settings.css">
 </head>
 <body class="app-page admin-page">
@@ -237,7 +238,7 @@
         <!-- Sidebar -->
         <aside class="sidebar">
             <div class="sidebar-logo">
-                <a href="/" class="logo-text" style="font-size: 1.5rem;"><img src="/assets/images/logo.jpg" alt="NAMCUMZ Logo" style="height: 35px; width: 35px; border-radius: 50%; object-fit: cover;">  NAMCUMZ</a>
+                <a href="/" class="logo-text" style="font-size: 1.5rem;"><img src="/assets/images/logo.jpg" alt="Namcumz Logo" style="height: 35px; width: 35px; border-radius: 50%; object-fit: cover;"> Namcumz</a>
             </div>
             <nav class="sidebar-nav">
                 <a role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="sidebar-link active" onclick="switchTab('orders', this)"><i class="fa-solid fa-list-check"></i> Quản lý đơn</a>
@@ -259,12 +260,12 @@
             <div id="tab-orders" class="tab-content active">
                 <div class="admin-topbar animate-on-load">
                     <div class="admin-title">
-                        <h1>Quản lý Toàn Bộ Đơn Hàng</h1>
+                        <h1>Quản lý đơn hàng</h1>
                         <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;" id="adminRoleText">Đang xác thực quyền quản trị...</p>
                     </div>
                     <div class="admin-profile">
                         <a href="/dashboard.html" class="btn btn-secondary"><i class="fa-solid fa-table-columns"></i> Mở Dashboard</a>
-                        <button class="btn btn-accent" id="openAddModalBtn"><i class="fa-solid fa-plus"></i> Thêm Đơn Thủ Công</button>
+                        <button class="btn btn-accent" id="openAddModalBtn"><i class="fa-solid fa-plus"></i> Thêm đơn thủ công</button>
                         <div class="admin-avatar" id="adminAvatarInitials">AD</div>
                     </div>
                 </div>
@@ -272,20 +273,20 @@
                 <!-- Stats -->
                 <div class="stats-row animate-on-load" style="animation-delay: 0.1s; margin: 0 0 24px 0;">
                     <div class="stat-card">
-                        <div class="stat-lbl">Đơn Nạp Game</div>
-                        <div class="stat-val" style="color: #fbbf24;" id="adm-stat-topup">0</div>
+                        <div class="stat-lbl">Đơn nạp game</div>
+                        <div class="stat-val" id="adm-stat-topup">0</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-lbl">Chờ xử lý</div>
-                        <div class="stat-val" style="color: #a855f7;" id="adm-stat-pending">0</div>
+                        <div class="stat-val" id="adm-stat-pending">0</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-lbl">Đang cày</div>
-                        <div class="stat-val" style="color: var(--status-dang-cay);" id="adm-stat-playing">0</div>
+                        <div class="stat-val" id="adm-stat-playing">0</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-lbl">Hoàn thành</div>
-                        <div class="stat-val" style="color: var(--status-hoan-thanh);" id="adm-stat-done">0</div>
+                        <div class="stat-val" id="adm-stat-done">0</div>
                     </div>
                 </div>
 
@@ -294,9 +295,9 @@
                     <input type="search" id="adminSearchInput" placeholder="Tìm mã đơn, mã CK (NCZ...), khách hàng, nội dung..." aria-label="Tìm kiếm đơn hàng">
                     <select id="adminFilterKind" aria-label="Lọc loại đơn">
                         <option value="all">Tất cả loại đơn</option>
-                        <option value="topup">💎 Đơn Nạp Game</option>
-                        <option value="boost">⚔️ Đơn Cày Thuê</option>
-                        <option value="deposit">💳 Đơn Nạp Ví</option>
+                        <option value="topup">Đơn nạp game</option>
+                        <option value="boost">Đơn cày thuê</option>
+                        <option value="deposit">Đơn nạp ví</option>
                     </select>
                     <select id="adminFilterStatus" aria-label="Lọc trạng thái đơn">
                         <option value="active">Đang hoạt động</option>
@@ -309,7 +310,7 @@
                         <option value="all">Tất cả (gồm đã hủy)</option>
                     </select>
                     <button type="button" class="btn btn-secondary" id="adminRefreshBtn"><i class="fa-solid fa-rotate-right"></i> Tải lại</button>
-                    <button type="button" class="btn btn-primary" id="adminExportCsvBtn"><i class="fa-solid fa-file-csv"></i> Xuất CSV</button>
+                    <button type="button" class="btn btn-secondary" id="adminExportCsvBtn"><i class="fa-solid fa-file-csv"></i> Xuất CSV</button>
                 </div>
 
                 <!-- Table Orders -->
@@ -317,14 +318,14 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>Mã Đơn</th>
+                                <th>Mã đơn</th>
                                 <th>Loại</th>
-                                <th>Khách Hàng</th>
-                                <th>Người Thực Hiện</th>
-                                <th>Nội Dung</th>
-                                <th>Giá / Đã Thu</th>
-                                <th>Trạng Thái</th>
-                                <th>Hành Động</th>
+                                <th>Khách hàng</th>
+                                <th>Người thực hiện</th>
+                                <th>Nội dung</th>
+                                <th>Giá / Đã thu</th>
+                                <th>Trạng thái</th>
+                                <th>Hành động</th>
                             </tr>
                         </thead>
                         <tbody id="adminTableBody">
@@ -338,8 +339,8 @@
             <div id="tab-staff" class="tab-content">
                 <div class="admin-topbar animate-on-load">
                     <div class="admin-title">
-                        <h1>Quản lý Nhân Sự (Super Admin)</h1>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">Thăng cấp / Giáng cấp quyền hạn người dùng</p>
+                        <h1>Quản lý nhân sự</h1>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">Thăng cấp / giáng cấp quyền hạn người dùng</p>
                     </div>
                 </div>
 
@@ -348,10 +349,10 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>Tên Tài Khoản</th>
-                                <th>ID Người Dùng</th>
-                                <th>Quyền Hạn Hiện Tại</th>
-                                <th>Hành Động</th>
+                                <th>Tên tài khoản</th>
+                                <th>ID người dùng</th>
+                                <th>Quyền hạn hiện tại</th>
+                                <th>Hành động</th>
                             </tr>
                         </thead>
                         <tbody id="staffTableBody">
@@ -365,7 +366,7 @@
             <div id="tab-tickets" class="tab-content">
                 <div class="admin-topbar animate-on-load">
                     <div class="admin-title">
-                        <h1>Hỗ Trợ & Khiếu Nại</h1>
+                        <h1>Hỗ trợ &amp; khiếu nại</h1>
                         <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">Tiếp nhận và phản hồi yêu cầu hỗ trợ từ khách hàng</p>
                     </div>
                 </div>
@@ -374,14 +375,14 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>Thời Gian</th>
-                                <th>Mã Đơn</th>
-                                <th>Khách Hàng</th>
-                                <th>Vấn Đề</th>
-                                <th>Nội Dung Chi Tiết</th>
-                                <th>Trạng Thái</th>
-                                <th>Phản Hồi Admin</th>
-                                <th>Thao Tác</th>
+                                <th>Thời gian</th>
+                                <th>Mã đơn</th>
+                                <th>Khách hàng</th>
+                                <th>Vấn đề</th>
+                                <th>Nội dung chi tiết</th>
+                                <th>Trạng thái</th>
+                                <th>Phản hồi admin</th>
+                                <th>Thao tác</th>
                             </tr>
                         </thead>
                         <tbody id="ticketsTableBody">
@@ -397,7 +398,7 @@
     <div class="modal-overlay" id="adminOrderModal">
         <div class="modal-content">
             <button class="modal-close" id="closeAdminModal"><i class="fa-solid fa-xmark"></i></button>
-            <h2 class="modal-title" id="modalTitle" style="color: var(--accent); margin-bottom: 20px;">THÊM/SỬA ĐƠN HÀNG</h2>
+            <h2 class="modal-title" id="modalTitle" style="margin-bottom: 20px;">Thêm / sửa đơn hàng</h2>
             <form id="adminOrderForm">
                 <input type="hidden" id="adminOrderId"> <!-- Hidden ID for Edit -->
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
@@ -436,7 +437,7 @@
                     </label>
                     <input type="file" id="chatImageInput" accept="image/*" style="display: none;">
                 </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">LƯU DỮ LIỆU</button>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Lưu dữ liệu</button>
             </form>
         </div>
     </div>
@@ -446,7 +447,7 @@
     <div class="modal-overlay" id="credModal">
         <div class="modal-content" style="max-width: 500px;">
             <button class="modal-close" onclick="document.getElementById('credModal').classList.remove('active')"><i class="fa-solid fa-xmark"></i></button>
-            <h2 class="modal-title" style="color: #f59e0b; margin-bottom: 20px;"><i class="fa-solid fa-key"></i> THÔNG TIN TÀI KHOẢN NẠP</h2>
+            <h2 class="modal-title" style="margin-bottom: 20px;"><i class="fa-solid fa-key" style="color: var(--nc-accent); margin-right: 6px;"></i> Thông tin tài khoản nạp</h2>
             <div id="credModalBody">Đang tải...</div>
         </div>
     </div>
@@ -455,7 +456,7 @@
     <div class="modal-overlay" id="respondTicketModal">
         <div class="modal-content" style="max-width: 500px;">
             <button class="modal-close" onclick="document.getElementById('respondTicketModal').classList.remove('active')"><i class="fa-solid fa-xmark"></i></button>
-            <h2 class="modal-title" style="color: var(--accent); margin-bottom: 20px;"><i class="fa-solid fa-reply"></i> PHẢN HỒI KHIẾU NẠI</h2>
+            <h2 class="modal-title" style="margin-bottom: 20px;"><i class="fa-solid fa-reply" style="color: var(--nc-accent); margin-right: 6px;"></i> Phản hồi khiếu nại</h2>
             <input type="hidden" id="respondTicketId">
             <div class="form-group" style="margin-bottom: 15px;">
                 <label class="form-label" style="color: #a1a1aa; margin-bottom: 6px; font-weight:700;" for="respondTicketText">Nội dung phản hồi khách hàng:</label>
@@ -551,10 +552,10 @@
             document.getElementById('adminAvatarInitials').textContent = username ? username.substring(0,2) : 'AD';
             
             if (userRole === 'super_admin') {
-                document.getElementById('adminRoleText').textContent = 'Quyền hạn: SUPER ADMIN (Trùm cuối)';
+                document.getElementById('adminRoleText').textContent = 'Quyền hạn: Super Admin';
                 document.getElementById('staffTabLink').style.display = 'flex';
             } else {
-                document.getElementById('adminRoleText').textContent = 'Quyền hạn: ADMIN (Nhân viên)';
+                document.getElementById('adminRoleText').textContent = 'Quyền hạn: Quản trị viên';
             }
 
             const modal = document.getElementById('adminOrderModal');
@@ -562,7 +563,7 @@
 
             // Open Create Modal
             document.getElementById('openAddModalBtn').addEventListener('click', () => {
-                document.getElementById('modalTitle').textContent = 'THÊM ĐƠN THỦ CÔNG';
+                document.getElementById('modalTitle').textContent = 'Thêm đơn thủ công';
                 form.reset();
                 document.getElementById('adminOrderId').value = '';
                 modal.classList.add('active');
@@ -604,13 +605,13 @@
                 return String(order.content || '').includes('[Nạp Game]') ? 'topup' : 'boost';
             };
             const getStatusMeta = order => {
-                if (order.cancelled) return { text: 'Đã hủy', color: '#ef4444' };
-                if (order.status === 'cho_xu_ly') return { text: 'Chờ xử lý', color: '#a855f7' };
-                if (order.status === 'dang_cay') return { text: 'Đang cày', color: 'var(--status-dang-cay)' };
-                if (order.status === 'cho_nghiem_thu') return { text: 'Chờ nghiệm thu', color: '#38bdf8' };
-                if (order.status === 'hoan_thanh') return { text: 'Hoàn thành', color: 'var(--status-hoan-thanh)' };
-                if (order.status === 'tam_dung') return { text: 'Tạm dừng', color: 'var(--status-tam-dung)' };
-                return { text: order.status || '—', color: '#fff' };
+                if (order.cancelled) return { text: 'Đã hủy', color: 'var(--nc-negative)' };
+                if (order.status === 'cho_xu_ly') return { text: 'Chờ xử lý', color: 'var(--nc-warning)' };
+                if (order.status === 'dang_cay') return { text: 'Đang cày', color: 'var(--nc-accent)' };
+                if (order.status === 'cho_nghiem_thu') return { text: 'Chờ nghiệm thu', color: 'var(--nc-text)' };
+                if (order.status === 'hoan_thanh') return { text: 'Hoàn thành', color: 'var(--nc-positive)' };
+                if (order.status === 'tam_dung') return { text: 'Tạm dừng', color: 'var(--nc-negative)' };
+                return { text: order.status || '—', color: 'var(--nc-text)' };
             };
 
             function renderAdminTable() {
@@ -657,10 +658,10 @@
                     const kind = resolveOrderKind(order);
                     const { text: statusText, color } = getStatusMeta(order);
                     const kindBadge = kind === 'topup'
-                        ? '<span class="kind-badge kind-topup"><i class="fa-solid fa-gem"></i> Nạp Game</span>'
+                        ? '<span class="kind-badge kind-topup"><i class="fa-solid fa-gem"></i> Nạp game</span>'
                         : (kind === 'deposit'
-                            ? '<span class="kind-badge kind-deposit"><i class="fa-solid fa-wallet"></i> Nạp Ví</span>'
-                            : '<span class="kind-badge kind-boost"><i class="fa-solid fa-gamepad"></i> Cày Thuê</span>');
+                            ? '<span class="kind-badge kind-deposit"><i class="fa-solid fa-wallet"></i> Nạp ví</span>'
+                            : '<span class="kind-badge kind-boost"><i class="fa-solid fa-gamepad"></i> Cày thuê</span>');
 
                     const payStatus = String(order.payment_status || 'PENDING').toUpperCase();
                     const isPaid = payStatus === 'PAID' || (Number(order.price) > 0 && Number(order.paid_amount) >= Number(order.price));
@@ -701,22 +702,22 @@
                     tr.innerHTML = `
                         <td>
                             <strong style="font-family: monospace; font-size: 0.85rem;">${esc(order.order_code || order.id?.slice(0, 8))}</strong>
-                            ${order.payment_reference ? `<div style="font-size: 0.75rem; color: #fbbf24; font-family: monospace; margin-top: 2px;">Ref: ${esc(order.payment_reference)}</div>` : ''}
+                            ${order.payment_reference ? `<div style="font-size: 0.75rem; color: var(--nc-accent); font-family: monospace; margin-top: 2px;">Ref: ${esc(order.payment_reference)}</div>` : ''}
                             <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">${esc(formatDateTime(order.created_at))}</div>
                         </td>
                         <td>${kindBadge}</td>
                         <td>
-                            <div style="color: var(--accent); font-weight: 600;">${esc(order.renter_name || 'Khách')}</div>
+                            <div style="color: var(--nc-text); font-weight: 600;">${esc(order.renter_name || 'Khách')}</div>
                             ${order.game_server ? `<div style="font-size: 0.76rem; color: var(--text-muted);">Server: ${esc(order.game_server)}</div>` : ''}
                         </td>
                         <td>${esc(order.booster_name || 'Chưa nhận')}</td>
-                        <td><div style="max-width:240px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${esc(order.content || '')}">${esc(order.content || '-')}</div></td>
+                        <td><div style="max-width:190px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${esc(order.content || '')}">${esc(order.content || '-')}</div></td>
                         <td>
-                            <div style="color: var(--status-dang-cay); font-weight:bold;">${esc(formatMoney(order.price))}</div>
+                            <div style="color: var(--nc-text); font-weight:600;">${esc(formatMoney(order.price))}</div>
                             <div style="font-size: 0.78rem; color: var(--text-muted);">Thu: ${esc(Number(order.paid_amount || 0).toLocaleString('vi-VN'))}đ ${payPill}</div>
                         </td>
                         <td style="color: ${color}; font-weight: 600; white-space: nowrap;">${esc(statusText)}</td>
-                        <td class="action-btns">${actionsHtml}</td>
+                        <td class="action-btns"><div class="admin-action-group">${actionsHtml}</div></td>
                     `;
                     tbody.appendChild(tr);
                 });
@@ -817,7 +818,7 @@
                 }
                 const { data, error } = await supabaseClient.from('orders').select('*').eq('id', id).single();
                 if(data) {
-                    document.getElementById('modalTitle').textContent = 'SỬA ĐƠN HÀNG';
+                    document.getElementById('modalTitle').textContent = 'Sửa đơn hàng';
                     document.getElementById('adminOrderId').value = data.id;
                     document.getElementById('adminBooster').value = data.booster_name || '';
                     document.getElementById('adminRenter').value = data.renter_name || '';
@@ -883,22 +884,22 @@
                 data.forEach(user => {
                     let roleDisplay = '';
                     let roleColor = '';
-                    if(user.role === 'super_admin') { roleDisplay = 'Trùm Cuối'; roleColor = 'var(--status-tam-dung)'; }
-                    else if(user.role === 'admin') { roleDisplay = 'Quản trị viên'; roleColor = 'var(--status-dang-cay)'; }
-                    else if(user.role === 'booster') { roleDisplay = 'Booster'; roleColor = 'var(--accent)'; }
-                    else { roleDisplay = 'Khách hàng'; roleColor = 'var(--text-muted)'; }
+                    if(user.role === 'super_admin') { roleDisplay = 'Super Admin'; roleColor = 'var(--nc-accent)'; }
+                    else if(user.role === 'admin') { roleDisplay = 'Quản trị viên'; roleColor = 'var(--nc-text)'; }
+                    else if(user.role === 'booster') { roleDisplay = 'Booster'; roleColor = 'var(--nc-text-secondary)'; }
+                    else { roleDisplay = 'Khách hàng'; roleColor = 'var(--nc-text-muted)'; }
 
                     const tr = document.createElement('tr');
                     tr.innerHTML = `
-                        <td><strong style="color: var(--accent);">${esc(user.username || 'Không xác định')}</strong></td>
+                        <td><strong style="color: var(--nc-text);">${esc(user.username || 'Không xác định')}</strong></td>
                         <td style="font-size: 0.8rem; color: var(--text-muted);">${esc(user.id)}</td>
-                        <td style="color: ${roleColor}; font-weight: bold;">${roleDisplay}</td>
+                        <td style="color: ${roleColor}; font-weight: 600;">${roleDisplay}</td>
                         <td>
-                            <select onchange="updateUserRole('${esc(user.id)}', this.value)" class="form-control" style="padding: 4px; width: auto; font-size: 0.8rem; background: var(--bg-secondary);">
+                            <select onchange="updateUserRole('${esc(user.id)}', this.value)" class="form-control" style="padding: 4px 8px; width: auto; font-size: 0.85rem;">
                                 <option value="customer" ${user.role === 'customer' ? 'selected' : ''}>Khách hàng</option>
                                 <option value="booster" ${user.role === 'booster' ? 'selected' : ''}>Booster</option>
                                 <option value="admin" ${user.role === 'admin' ? 'selected' : ''}>Quản trị viên (Admin)</option>
-                                <option value="super_admin" ${user.role === 'super_admin' ? 'selected' : ''}>Trùm Cuối (Super Admin)</option>
+                                <option value="super_admin" ${user.role === 'super_admin' ? 'selected' : ''}>Super Admin</option>
                             </select>
                         </td>
                     `;
@@ -1018,35 +1019,35 @@
                 credBody.innerHTML = `
                     <div style="display:flex; flex-direction:column; gap:12px;">
                         <div>
-                            <span style="color:#a1a1aa; font-size:12px;">Phương thức đăng nhập:</span>
-                            <div style="font-weight:700; color:#fff;">${esc(data.login_method || 'Hoyoverse')}</div>
+                            <span style="color: var(--nc-text-secondary); font-size:12px;">Phương thức đăng nhập:</span>
+                            <div style="font-weight:600; color: var(--nc-text); margin-top:2px;">${esc(data.login_method || 'Hoyoverse')}</div>
                         </div>
                         <div>
-                            <span style="color:#a1a1aa; font-size:12px;">Tên tài khoản / Email:</span>
+                            <span style="color: var(--nc-text-secondary); font-size:12px;">Tên tài khoản / Email:</span>
                             <div style="display:flex; gap:8px; align-items:center; margin-top:4px;">
-                                <input type="text" readonly value="${esc(data.account_username)}" class="form-control" style="background:#1c1c1e; flex:1;" id="credAcc">
+                                <input type="text" readonly value="${esc(data.account_username)}" class="form-control" style="background: var(--nc-deep); flex:1;" id="credAcc">
                                 <button class="btn-sm btn-edit" data-copy-value="${esc(data.account_username)}" title="Sao chép"><i class="fa-solid fa-copy"></i></button>
                             </div>
                         </div>
                         <div>
-                            <span style="color:#a1a1aa; font-size:12px;">Mật khẩu:</span>
+                            <span style="color: var(--nc-text-secondary); font-size:12px;">Mật khẩu:</span>
                             <div style="display:flex; gap:8px; align-items:center; margin-top:4px;">
-                                <input type="password" readonly value="${esc(data.account_password)}" class="form-control" style="background:#1c1c1e; flex:1;" id="credPass">
+                                <input type="password" readonly value="${esc(data.account_password)}" class="form-control" style="background: var(--nc-deep); flex:1;" id="credPass">
                                 <button class="btn-sm btn-edit" data-toggle-password="credPass" title="Ẩn/Hiện"><i class="fa-solid fa-eye"></i></button>
                                 <button class="btn-sm btn-edit" data-copy-value="${esc(data.account_password)}" title="Sao chép"><i class="fa-solid fa-copy"></i></button>
                             </div>
                         </div>
                         <div>
-                            <span style="color:#a1a1aa; font-size:12px;">SĐT Zalo liên hệ:</span>
+                            <span style="color: var(--nc-text-secondary); font-size:12px;">SĐT Zalo liên hệ:</span>
                             <div style="display:flex; gap:8px; align-items:center; margin-top:4px;">
-                                <span style="font-weight:700; color:#38bdf8; font-size:14px;">${esc(data.contact_phone)}</span>
+                                <span style="font-weight:600; color: var(--nc-accent); font-size:14px; font-variant-numeric: tabular-nums;">${esc(data.contact_phone)}</span>
                                 <a href="https://zalo.me/${encodeURIComponent(data.contact_phone)}" target="_blank" class="btn-sm btn-edit" style="text-decoration:none;"><i class="fa-solid fa-comment-dots"></i> Mở Zalo</a>
                             </div>
                         </div>
                         ${data.notes ? `
                         <div>
-                            <span style="color:#a1a1aa; font-size:12px;">Ghi chú của khách:</span>
-                            <div style="background:rgba(255,255,255,0.05); padding:10px; border-radius:6px; color:#ddd; font-size:13px; margin-top:4px;">${esc(data.notes)}</div>
+                            <span style="color: var(--nc-text-secondary); font-size:12px;">Ghi chú của khách:</span>
+                            <div style="background: var(--nc-deep); border: 1px solid var(--nc-hairline); padding:10px; border-radius:8px; color: var(--nc-text-secondary); font-size:13px; margin-top:4px;">${esc(data.notes)}</div>
                         </div>` : ''}
                     </div>
                 `;
@@ -1170,18 +1171,18 @@
                     adminTicketsMap.set(t.id, t);
                     const isResolved = t.status === 'resolved';
                     const statusHtml = isResolved 
-                        ? '<span style="color:#10b981; font-weight:700;">Đã xử lý</span>' 
-                        : '<span style="color:#f59e0b; font-weight:700;">Đang chờ</span>';
+                        ? '<span style="color: var(--nc-positive); font-weight:600;">Đã xử lý</span>' 
+                        : '<span style="color: var(--nc-warning); font-weight:600;">Đang chờ</span>';
                     const dateStr = t.created_at ? new Date(t.created_at).toLocaleString('vi-VN') : '-';
                     return `
                         <tr>
-                            <td style="font-size: 0.8rem; color: #a1a1aa;">${esc(dateStr)}</td>
+                            <td style="font-size: 0.8rem; color: var(--nc-text-muted);">${esc(dateStr)}</td>
                             <td style="font-family: monospace; font-size: 0.8rem;">${esc(t.order_id ? t.order_id.slice(0,8) + '...' : '-')}</td>
-                            <td style="font-size: 0.8rem; color: #a1a1aa;">${esc(t.user_id ? t.user_id.slice(0,8) + '...' : '-')}</td>
-                            <td><strong style="color:#fff;">${esc(t.issue_type || 'Hỗ trợ')}</strong></td>
-                            <td><div style="max-width:240px; white-space:pre-wrap; font-size:0.85rem; color:#d4d4d8;">${esc(t.description || '')}</div></td>
+                            <td style="font-size: 0.8rem; color: var(--nc-text-muted);">${esc(t.user_id ? t.user_id.slice(0,8) + '...' : '-')}</td>
+                            <td><strong style="color: var(--nc-text);">${esc(t.issue_type || 'Hỗ trợ')}</strong></td>
+                            <td><div style="max-width:240px; white-space:pre-wrap; font-size:0.85rem; color: var(--nc-text-secondary);">${esc(t.description || '')}</div></td>
                             <td>${statusHtml}</td>
-                            <td><div style="max-width:200px; white-space:pre-wrap; font-size:0.85rem; color:#38bdf8;">${esc(t.response || 'Chưa phản hồi')}</div></td>
+                            <td><div style="max-width:200px; white-space:pre-wrap; font-size:0.85rem; color: ${t.response ? 'var(--nc-text-secondary)' : 'var(--nc-text-muted)'};">${esc(t.response || 'Chưa phản hồi')}</div></td>
                             <td>
                                 <button class="btn-sm btn-edit" data-respond-ticket="${esc(t.id)}">
                                     <i class="fa-solid fa-reply"></i> ${isResolved ? 'Sửa' : 'Trả lời'}
