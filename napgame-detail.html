@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="assets/css/home-page.css?v=20261107-launch2">
     <link rel="stylesheet" href="assets/css/napgame.css?v=20261010-largepkg1">
     <link rel="stylesheet" href="assets/css/ui.css">
-    <link rel="stylesheet" href="/assets/css/unslop-core.css?v=20261206-unslop3">
+    <link rel="stylesheet" href="/assets/css/unslop-core.css?v=20261206-unslop4">
 <link rel="stylesheet" href="/assets/css/theme-settings.css">
 </head>
 <body class="ng-page ng-hud-theme">
@@ -204,7 +204,7 @@
                     <div class="ng-field-wrap">
                         <div class="ng-input-pill ng-pill-dark">
                             <i class="fas fa-id-badge ng-pill-icon" style="color: #00f2fe;"></i>
-                            <input type="text" id="formUID" class="ng-pill-input" placeholder="UID Ingame 9-10 số (Bắt Buộc Để Check)" inputmode="numeric">
+                            <input type="text" id="formUID" class="ng-pill-input" placeholder="UID ingame (9–10 số)" inputmode="numeric">
                         </div>
                         <span class="ng-field-error" id="uidError" hidden></span>
                     </div>
@@ -257,7 +257,7 @@
                     <div class="ng-field-wrap">
                         <div class="ng-input-pill ng-pill-dark">
                             <i class="fas fa-comment-dots ng-pill-icon" style="color: #00f2fe;"></i>
-                            <input type="text" id="formNotes" class="ng-pill-input" placeholder="Ghi chú thêm cho Admin (Tên nhân vật, khung giờ onl...)">
+                            <input type="text" id="formNotes" class="ng-pill-input" placeholder="Ghi chú (tên nhân vật, giờ online)">
                         </div>
                     </div>
 
@@ -265,7 +265,7 @@
                     <div class="ng-field-wrap">
                         <div class="ng-input-pill ng-pill-dark">
                             <i class="fas fa-phone ng-pill-icon" style="color: #10b981;"></i>
-                            <input type="tel" id="formPhone" class="ng-pill-input" placeholder="Số Zalo (Để shop xin mã OTP)" autocomplete="tel">
+                            <input type="tel" id="formPhone" class="ng-pill-input" placeholder="Số Zalo nhận mã OTP" autocomplete="tel">
                         </div>
                         <span class="ng-field-error" id="phoneError" hidden></span>
                     </div>
@@ -282,11 +282,11 @@
                         </div>
                     </div>
 
-                    <p style="font-size: 0.78rem; color: #9490b3; margin-top: 4px; margin-bottom: 12px;"><i class="fas fa-shield-halved" style="color: #10b981;"></i> Mỗi đơn nạp áp dụng cho 1 gói để đảm bảo an toàn tài khoản.</p>
+                    <p style="font-size: 0.78rem; color: #7a8296; margin-top: 4px; margin-bottom: 12px;"><i class="fas fa-shield-halved"></i> Mỗi đơn nạp áp dụng cho 1 gói để đảm bảo an toàn tài khoản.</p>
 
                     <!-- 9. Mã giảm giá -->
                     <div class="ng-promo-box">
-                        <input type="text" id="promoInput" class="ng-promo-inp" placeholder="NHẬP MÃ GIẢM GIÁ...">
+                        <input type="text" id="promoInput" class="ng-promo-inp" placeholder="Nhập mã giảm giá">
                         <button type="button" class="ng-promo-submit" onclick="applyPromo()">Áp dụng</button>
                     </div>
                     <p class="ng-field-error" id="promoError" role="alert" hidden></p>
@@ -331,7 +331,7 @@
     <!-- ================= FLOATING CSKH NAMCUMZ WIDGET ================= -->
     <div class="nc-ai-floating-btn" id="nc-ai-btn">
         <div id="namcumz-support-tooltip" class="nc-ai-tooltip">
-            <span>Cần hỗ trợ cày game hoặc nạp tiền? Liên hệ NAMCUMZ nhé!</span>
+            <span>Hỏi giá nạp &amp; cày thuê</span>
             <button type="button" onclick="closeNamcumzSupportTooltip(event)" class="nc-tooltip-close" aria-label="Đóng tin nhắn">&times;</button>
         </div>
         <div class="nc-ai-avatar-wrap" onclick="toggleNamcumzSupportWindow()">

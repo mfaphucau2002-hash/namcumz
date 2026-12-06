@@ -494,11 +494,11 @@
         const statusEls = document.querySelectorAll('.contact-status, #footerWorkingStatus');
         statusEls.forEach(el => {
             if (isOpen) {
-                el.style.color = '#10b981';
-                el.innerHTML = '<i class="fas fa-circle" style="font-size: 0.55rem; margin-right: 4px;"></i> ĐANG MỞ CỬA';
+                el.style.color = '#4cc38a';
+                el.innerHTML = '<i class="fas fa-circle" style="font-size: 0.45rem; margin-right: 5px;"></i> Đang mở cửa';
             } else {
-                el.style.color = '#ef4444';
-                el.innerHTML = '<i class="fas fa-circle" style="font-size: 0.55rem; margin-right: 4px;"></i> ĐÃ ĐÓNG CỬA';
+                el.style.color = '#e5484d';
+                el.innerHTML = '<i class="fas fa-circle" style="font-size: 0.45rem; margin-right: 5px;"></i> Ngoài giờ mở cửa';
             }
         });
     }

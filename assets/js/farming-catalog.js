@@ -2,7 +2,7 @@
   'use strict';
 
   const catalog = {
-    map: { title: 'THÁM HIỂM & BẢN ĐỒ (MAP)', description: 'Chọn khu vực Rush Map 100%, Điểm Dịch Chuyển hoặc Thần Đồng theo bảng giá niêm yết.', items: [
+    map: { title: 'Thám hiểm & Bản đồ', description: 'Chọn khu vực Rush Map 100%, Điểm Dịch Chuyển hoặc Thần Đồng theo bảng giá niêm yết.', items: [
       ['Rush Map Mondstadt — 120.000đ', 'Cày 100% độ khám phá khu vực Mondstadt.'],
       ['Rush Map Long Tích Tuyết Sơn — 50.000đ', 'Cày 100% độ khám phá Long Tích Tuyết Sơn.'],
       ['Rush Map Liyue — 150.000đ', 'Cày 100% độ khám phá khu vực Liyue.'],
@@ -22,7 +22,7 @@
       ['Điểm dịch chuyển lẻ theo quốc gia (25k - 65k)', 'Mondstadt/Liyue/Núi Thánh/Biển Kỷ Nguyên 25k, Inazuma/Nod-Krai/Enkanomiya 30k, Sumeru/Fontaine 65k.'],
       ['Thu thập Thần Đồng & Vật phẩm (30k - 140k)', 'Phong/Cá chép/Mã não/Lưu Minh Thạch 30k, Nham 50k, Lôi 70k, Thủy 90k, Hỏa/Băng 100k, Thảo 140k.']
     ]},
-    quest: { title: 'NHIỆM VỤ (QUEST)', description: 'Chọn loại nhiệm vụ Genshin Impact cần xử lý theo bảng giá.', items: [
+    quest: { title: 'Nhiệm vụ (Quest)', description: 'Chọn loại nhiệm vụ Genshin Impact cần xử lý theo bảng giá.', items: [
       ['Nhiệm vụ Ma Thần (Trước Natlan) — 20.000đ', 'Hoàn thành chương nhiệm vụ Ma Thần các quốc gia trước Natlan.'],
       ['Nhiệm vụ Ma Thần (Từ Natlan trở đi) — 25.000đ', 'Hoàn thành chương nhiệm vụ Ma Thần từ Natlan trở đi.'],
       ['Nhiệm vụ Truyền Thuyết — 10.000đ - 15.000đ/màn', 'Ghi rõ tên nhân vật hoặc chương Truyền Thuyết cần làm.'],
@@ -31,22 +31,22 @@
       ['Chuỗi nhiệm vụ Aranyaka (Full) — 140.000đ', 'Hoàn thành trọn bộ chuỗi nhiệm vụ Aranyaka tại Sumeru.'],
       ['Tìm đủ 76 Aranara — 35.000đ', 'Tìm toàn bộ 76 Aranara trên bản đồ Sumeru.']
     ]},
-    challenge: { title: 'CONTENT GAME / LA HOÀN', description: 'La Hoàn Thâm Cảnh, Nhà Hát Giả Tưởng và Ảo Cảnh Chiến Tâm.', items: [
+    challenge: { title: 'Content game / La Hoàn', description: 'La Hoàn Thâm Cảnh, Nhà Hát Giả Tưởng và Ảo Cảnh Chiến Tâm.', items: [
       ['La Hoàn Tầng 12 — 30.000đ', 'Đánh full sao La Hoàn Thâm Cảnh tầng 12.'],
       ['Nhà Hát Full 12 Tầng — 80.000đ', 'Hoàn thành toàn bộ 12 màn Nhà Hát Giả Tưởng.'],
       ['Ảo Cảnh Diff 6 — 45.000đ', 'Vượt thử thách Ảo Cảnh độ khó 6.'],
       ['Combo toàn bộ Content Game — 130.000đ', 'Trọn gói La Hoàn Tầng 12 + Nhà Hát 12 tầng + Ảo Cảnh Diff 6.']
     ]},
-    events: { title: 'SỰ KIỆN PHIÊN BẢN', description: 'Chọn nội dung sự kiện giới hạn cần hỗ trợ.', items: [
+    events: { title: 'Sự kiện phiên bản', description: 'Chọn nội dung sự kiện giới hạn cần hỗ trợ.', items: [
       ['Hoàn thành sự kiện phiên bản', 'Ghi tên sự kiện và mốc phần thưởng cần lấy.'],
       ['Nhận vũ khí / skin sự kiện', 'Cày full điểm sự kiện để nhận thưởng giới hạn.'],
       ['Nội dung sự kiện khác', 'Mô tả ngắn yêu cầu sự kiện của bạn.']
     ]},
-    daily: { title: 'CHĂM ACC / XẢ NHỰA', description: 'Gói chăm sóc tài khoản định kỳ hàng tháng.', items: [
+    daily: { title: 'Chăm acc / Xả nhựa', description: 'Gói chăm sóc tài khoản định kỳ hàng tháng.', items: [
       ['Daily + Xả nhựa — 140.000đ/tháng', 'Làm ủy thác hàng ngày và xả nhựa theo yêu cầu suốt 30 ngày.'],
       ['Chăm acc ngắn hạn / theo tuần', 'Ghi rõ số ngày và mục tiêu xả nhựa mong muốn.']
     ]},
-    resources: { title: 'NÂNG CẤP & BUILD CHAR', description: 'Nâng cấp nhân vật, vũ khí, thiên phú và tối ưu Thánh Di Vật.', items: [
+    resources: { title: 'Nâng cấp & Build char', description: 'Nâng cấp nhân vật, vũ khí, thiên phú và tối ưu Thánh Di Vật.', items: [
       ['Up Lv90 Nhân Vật — 25.000đ', 'Farm nguyên liệu đột phá và nâng nhân vật lên Lv90.'],
       ['Up Vũ Khí — 15.000đ', 'Farm nguyên liệu đột phá và nâng vũ khí lên Lv90.'],
       ['Nâng Thiên Phú — 40.000đ', 'Farm sách và nguyên liệu nâng cấp thiên phú nhân vật.'],
@@ -59,9 +59,9 @@
   const categories = [
     {
       key: 'map',
-      title: 'RUSH MAP 100%',
+      title: 'Rush map 100%',
       icon: 'fa-map-location-dot',
-      priceHint: 'Từ 50.000đ - 450.000đ',
+      priceHint: 'Từ 50.000đ – 450.000đ',
       description: 'Cày 100% độ khám phá các quốc gia và khu vực mở rộng tại Teyvat (Cam kết cày tay 100%).',
       items: [
         { name: 'Mondstadt', detail: 'Cày 100% độ khám phá khu vực Mondstadt.', price: '120.000đ', preset: 'map' },
@@ -83,9 +83,9 @@
     },
     {
       key: 'waypoints',
-      title: 'ĐIỂM DỊCH CHUYỂN',
+      title: 'Điểm dịch chuyển',
       icon: 'fa-location-crosshairs',
-      priceHint: 'Từ 25.000đ • Full Teyvat 200k',
+      priceHint: 'Từ 25.000đ · Full Teyvat 200.000đ',
       description: 'Mở toàn bộ Thất Thiên Thần Tượng và Điểm Dịch Chuyển từng vùng hoặc trọn gói toàn Teyvat.',
       items: [
         { name: 'Điểm dịch chuyển Mondstadt', detail: 'Mở full điểm dịch chuyển & Thần Tượng khu vực Mondstadt.', price: '25.000đ', preset: 'map' },
@@ -102,9 +102,9 @@
     },
     {
       key: 'oculi',
-      title: 'THẦN ĐỒNG & VẬT PHẨM',
+      title: 'Thần Đồng & Vật phẩm',
       icon: 'fa-compass',
-      priceHint: 'Từ 30.000đ - 140.000đ',
+      priceHint: 'Từ 30.000đ – 140.000đ',
       description: 'Thu thập trọn bộ Thần Đồng các hệ, Cá Chép, Mã Não Đỏ Thẫm và Lưu Minh Thạch.',
       items: [
         { name: 'Phong Thần Đồng', detail: 'Thu thập full 66 Phong Thần Đồng khu vực Mondstadt.', price: '30.000đ', preset: 'map' },
@@ -121,9 +121,9 @@
     },
     {
       key: 'char',
-      title: 'CHAR & BUILD NHÂN VẬT',
+      title: 'Char & Build nhân vật',
       icon: 'fa-user-shield',
-      priceHint: 'Từ 15.000đ - 150.000đ',
+      priceHint: 'Từ 15.000đ – 150.000đ',
       description: 'Nâng cấp Lv90 nhân vật, vũ khí, thiên phú và farm Thánh Di Vật chuẩn chỉ số tốt nghiệp.',
       items: [
         { name: 'Up Lv90 Nhân Vật', detail: 'Farm boss, đặc sản khu vực và nâng nhân vật lên Lv90.', price: '25.000đ', preset: 'resources' },
@@ -135,9 +135,9 @@
     },
     {
       key: 'content',
-      title: 'CONTENT GAME',
+      title: 'Content game',
       icon: 'fa-gamepad',
-      priceHint: 'Từ 30.000đ • Combo 130k',
+      priceHint: 'Từ 30.000đ · Combo 130.000đ',
       description: 'Chinh phục La Hoàn Thâm Cảnh tầng 12, Nhà Hát Giả Tưởng và Ảo Cảnh Diff 6.',
       items: [
         { name: 'La Hoàn Tầng 12', detail: 'Đánh full sao La Hoàn Thâm Cảnh tầng 12.', price: '30.000đ', preset: 'challenge' },
@@ -148,7 +148,7 @@
     },
     {
       key: 'daily',
-      title: 'CHĂM ACC',
+      title: 'Chăm acc',
       icon: 'fa-calendar-check',
       priceHint: '140.000đ / tháng',
       description: 'Dịch vụ chăm sóc tài khoản hàng ngày, làm ủy thác và xả nhựa đều đặn.',
@@ -158,9 +158,9 @@
     },
     {
       key: 'quest',
-      title: 'NHIỆM VỤ (QUEST)',
+      title: 'Nhiệm vụ (Quest)',
       icon: 'fa-scroll',
-      priceHint: 'Từ 5.000đ - 140.000đ',
+      priceHint: 'Từ 5.000đ – 140.000đ',
       description: 'Hoàn thành nhiệm vụ Ma Thần, Truyền Thuyết, Đồng Hành, Thế Giới và chuỗi Aranyaka.',
       items: [
         { name: 'Ma Thần (Trước Natlan)', detail: 'Hoàn thành màn nhiệm vụ Ma Thần tại các quốc gia trước Natlan.', price: '20.000đ', preset: 'quest' },
@@ -243,10 +243,10 @@
       heading.textContent = category.title;
       const note = document.createElement('span');
       note.className = 'farming-category-copy';
-      note.textContent = category.priceHint ? `${category.priceHint} • ${category.items.length} hạng mục` : 'Khám phá các mục dịch vụ bên trong';
+      note.textContent = category.priceHint ? `${category.priceHint} · ${category.items.length} hạng mục` : 'Khám phá các mục dịch vụ bên trong';
       const action = document.createElement('span');
       action.className = 'farming-category-action';
-      action.textContent = 'XEM BẢNG GIÁ';
+      action.textContent = 'Xem bảng giá';
       const arrow = document.createElement('span');
       arrow.setAttribute('aria-hidden', 'true');
       arrow.textContent = '›';

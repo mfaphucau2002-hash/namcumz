@@ -431,11 +431,16 @@ body.landing-page .lp-login:hover {
   animation: none !important;
 }
 
+.nc-sd1-brand-row > div {
+  text-align: left !important;
+}
+
 .nc-sd1-store-title {
   font-size: 20px !important;
   font-weight: 600 !important;
   color: var(--nc-text) !important;
   letter-spacing: -0.01em !important;
+  text-align: left !important;
 }
 
 .nc-sd1-hub-desc {
@@ -455,6 +460,7 @@ body.landing-page .lp-login:hover {
   background: var(--nc-raised) !important;
   border: 1px solid var(--nc-hairline) !important;
   box-shadow: none !important;
+  gap: 12px !important;
 }
 
 .nc-sd1-action-btn.primary {
@@ -495,8 +501,14 @@ body.landing-page .lp-login:hover {
   font-variant-numeric: tabular-nums !important;
 }
 
+.nc-sd1-action-left {
+  min-width: 0 !important;
+  flex: 1 !important;
+}
+
 .nc-sd1-action-arrow {
   color: var(--nc-text-muted) !important;
+  flex-shrink: 0 !important;
 }
 
 .nc-sd1-hub-footer {
@@ -670,9 +682,11 @@ body.landing-page .lp-login:hover {
   gap: 16px !important;
 }
 
-#services .bento-game-card {
+#services .bento-game-card,
+#services .bento-game-card:not(.is-maintenance) {
   background: var(--nc-surface) !important;
   border: 1px solid var(--nc-hairline) !important;
+  border-color: var(--nc-hairline) !important;
   border-radius: 14px !important;
   padding: 12px 16px !important;
   gap: 14px !important;
@@ -825,12 +839,18 @@ body.landing-page .lp-login:hover {
   border-top: 1px solid var(--nc-hairline) !important;
 }
 
+.custom-footer::before {
+  display: none !important;
+}
+
 .custom-footer .footer-heading {
   font-size: 15px !important;
   font-weight: 600 !important;
   color: var(--nc-text) !important;
   border-left: none !important;
   padding-left: 0 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
 }
 
 .custom-footer .footer-links-list i {
@@ -848,12 +868,31 @@ body.landing-page .lp-login:hover {
   color: var(--nc-text-secondary) !important;
 }
 
+.custom-footer .contact-status {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 500 !important;
+}
+
 .custom-footer .footer-trust-pill {
   background: var(--nc-surface) !important;
   border: 1px solid var(--nc-hairline) !important;
+  border-radius: 8px !important;
   color: var(--nc-text-secondary) !important;
   font-weight: 500 !important;
   text-transform: none !important;
+}
+
+.custom-footer .footer-trust-pill i {
+  color: var(--nc-text-muted) !important;
+}
+
+.custom-footer .footer-socials a:hover {
+  background: var(--nc-raised) !important;
+  border-color: var(--nc-accent-hairline) !important;
+  color: var(--nc-text) !important;
+  box-shadow: none !important;
+  transform: none !important;
 }
 
 /* Floating chat widget */
@@ -865,8 +904,19 @@ body.landing-page .lp-login:hover {
 .nc-ai-avatar-wrap {
   width: 48px !important;
   height: 48px !important;
+  background: var(--nc-surface) !important;
+  padding: 0 !important;
   border: 1px solid var(--nc-hairline-strong) !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+.nc-ai-avatar-wrap:hover {
+  transform: none !important;
+  border-color: var(--nc-accent-hairline) !important;
+}
+
+.nc-ai-avatar {
+  border: none !important;
 }
 
 .nc-ai-online-status-dot,
@@ -881,6 +931,22 @@ body.landing-page .lp-login:hover {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
   border-radius: 10px !important;
   font-size: 12.5px !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity var(--nc-dur) var(--nc-ease), visibility var(--nc-dur) var(--nc-ease) !important;
+}
+
+@media (min-width: 769px) {
+  .nc-ai-floating-btn:hover .nc-ai-tooltip {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+}
+
+body.ng-page .nc-ai-tooltip {
+  display: none !important;
 }
 
 /* ================= 4. TOP-UP DETAIL PAGE (napgame-detail.html) ================= */
@@ -1098,10 +1164,26 @@ body.ng-page.ng-hud-theme .ng-pkg-price {
   border: 1px solid rgba(76, 195, 138, 0.22) !important;
 }
 
-.ng-sec-badge i,
+.ng-sec-badge i {
+  color: var(--nc-positive) !important;
+  font-weight: 900 !important;
+}
+
 .ng-sec-badge-text {
   color: var(--nc-positive) !important;
   font-weight: 500 !important;
+}
+
+.ng-qty-lbl i,
+.ng-save-chk-lbl i,
+.ng-trust-note i,
+.ng-checkout-panel p i {
+  color: var(--nc-text-muted) !important;
+}
+
+.ng-desc-toggle-btn {
+  color: var(--nc-accent) !important;
+  text-shadow: none !important;
 }
 
 .ng-qty-stepper {
@@ -1169,12 +1251,16 @@ body.ng-page.ng-hud-theme .ng-pkg-price {
 body.farming-page {
   background-color: var(--nc-bg) !important;
   background-image:
-    linear-gradient(180deg, rgba(11, 13, 20, 0.62) 0%, rgba(11, 13, 20, 0.80) 55%, rgba(11, 13, 20, 0.86) 100%),
+    linear-gradient(180deg, rgba(11, 13, 20, 0.78) 0%, rgba(11, 13, 20, 0.88) 55%, rgba(11, 13, 20, 0.94) 100%),
     url('/assets/images/games/genshin_banner.jpg?v=20261206-v73') !important;
 }
 
 .farming-heading {
   padding: 28px 0 32px !important;
+}
+
+.farming-heading > p:not(.lp-kicker) {
+  color: var(--nc-text-secondary) !important;
 }
 
 .farming-heading .lp-kicker {
@@ -1313,6 +1399,27 @@ body.farming-page {
   border: 1px solid var(--nc-hairline-strong) !important;
   border-radius: 8px !important;
   color: var(--nc-text) !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+.farming-category-copy {
+  font-variant-numeric: tabular-nums !important;
+}
+
+.farming-category-heading .lp-kicker,
+.farming-dialog-header .lp-kicker {
+  text-transform: none !important;
+  letter-spacing: 0.02em !important;
+  color: var(--nc-accent) !important;
+  font-weight: 500 !important;
+}
+
+.farming-custom-label {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--nc-text-secondary) !important;
   font-weight: 500 !important;
 }
 
@@ -1476,6 +1583,19 @@ body.auth-page .support-btn-submit:hover {
 body.auth-page .auth-link {
   color: var(--nc-accent) !important;
   font-weight: 500 !important;
+}
+
+body.auth-page .input-hint,
+body.auth-page .form-hint {
+  color: var(--nc-text-secondary) !important;
+}
+
+.ts-open-btn--float {
+  background: var(--nc-raised) !important;
+  border: 1px solid var(--nc-hairline-strong) !important;
+  color: var(--nc-text-secondary) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
 }
 
 body.auth-page .support-float-btn {
@@ -1680,7 +1800,421 @@ body.member-hub-body {
   background: var(--nc-hover) !important;
 }
 
-/* ================= 8. RESPONSIVE SAFETY ================= */
+/* ================= 8. LEGACY & CONTENT PAGES (reviews, faq, legal, checkscam) ================= */
+body.landing-page:not(.farming-page) {
+  background: var(--nc-bg) !important;
+  background-image: none !important;
+  color: var(--nc-text) !important;
+}
+
+.lp-kicker {
+  color: var(--nc-accent) !important;
+  text-transform: none !important;
+  letter-spacing: 0.02em !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+}
+
+body.landing-page .lp-button-primary {
+  background: var(--nc-accent) !important;
+  color: var(--nc-accent-ink) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+body.landing-page .lp-button-primary:hover {
+  background: var(--nc-accent-hover) !important;
+  color: var(--nc-accent-ink) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+body.landing-page .lp-button-outline,
+body.landing-page .lp-button-quiet {
+  background: var(--nc-raised) !important;
+  border: 1px solid var(--nc-hairline-strong) !important;
+  color: var(--nc-text) !important;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+body.landing-page .lp-button-outline:hover,
+body.landing-page .lp-button-quiet:hover {
+  background: var(--nc-hover) !important;
+  border-color: var(--nc-accent-hairline) !important;
+  color: var(--nc-text) !important;
+  transform: none !important;
+}
+
+.lp-footer {
+  background: var(--nc-deep) !important;
+  border-top: 1px solid var(--nc-hairline) !important;
+}
+
+.lp-footer-columns h2 {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--nc-text) !important;
+}
+
+.lp-footer a {
+  color: var(--nc-text-secondary) !important;
+}
+
+.lp-footer a:hover {
+  color: var(--nc-text) !important;
+}
+
+.lp-support-float {
+  background: var(--nc-raised) !important;
+  border: 1px solid var(--nc-hairline-strong) !important;
+  color: var(--nc-text) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+.lp-support-float:hover {
+  border-color: var(--nc-accent-hairline) !important;
+  background: var(--nc-hover) !important;
+  transform: none !important;
+}
+
+.lp-menu-toggle {
+  background: var(--nc-raised) !important;
+  border: 1px solid var(--nc-hairline-strong) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.lp-mobile-nav {
+  background: var(--nc-surface) !important;
+  border-bottom: 1px solid var(--nc-hairline) !important;
+}
+
+/* Reviews page */
+.reviews-page .reviews-hero::after {
+  display: none !important;
+}
+
+.reviews-page .reviews-hero,
+.reviews-page .reviews-state,
+.reviews-page .lp-contact {
+  background: var(--nc-surface) !important;
+  border: 1px solid var(--nc-hairline) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+.reviews-page .reviews-hero h1 {
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--nc-text) !important;
+}
+
+.reviews-page .reviews-state h2,
+.reviews-page .lp-contact h2 {
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+}
+
+.reviews-page .reviews-state a {
+  color: var(--nc-accent) !important;
+  font-weight: 500 !important;
+}
+
+/* FAQ page */
+body.faq-page {
+  background: var(--nc-bg) !important;
+  background-image: none !important;
+}
+
+.faq-kicker {
+  color: var(--nc-accent) !important;
+  text-transform: none !important;
+  letter-spacing: 0.02em !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+}
+
+.faq-page-title {
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: -0.02em !important;
+  text-shadow: none !important;
+  color: var(--nc-text) !important;
+}
+
+.faq-divider {
+  display: none !important;
+}
+
+.faq-search-input-wrap {
+  background: var(--nc-surface) !important;
+  border: 1px solid var(--nc-hairline-strong) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+.faq-search-input-wrap:focus-within {
+  border-color: var(--nc-accent) !important;
+  box-shadow: none !important;
+  background: var(--nc-surface) !important;
+}
+
+.faq-search-icon {
+  color: var(--nc-text-muted) !important;
+}
+
+.faq-pill-btn {
+  background: var(--nc-surface) !important;
+  border: 1px solid var(--nc-hairline) !important;
+  border-radius: 8px !important;
+  color: var(--nc-text-secondary) !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+.faq-pill-btn:hover {
+  background: var(--nc-raised) !important;
+  border-color: var(--nc-hairline-strong) !important;
+  color: var(--nc-text) !important;
+  transform: none !important;
+}
+
+.faq-pill-btn.active {
+  background: var(--nc-accent) !important;
+  border-color: transparent !important;
+  color: var(--nc-accent-ink) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+.faq-group-bar {
+  width: 3px !important;
+  background: var(--nc-accent) !important;
+  box-shadow: none !important;
+}
+
+.faq-group-kicker {
+  color: var(--nc-accent) !important;
+  text-transform: none !important;
+  letter-spacing: 0.02em !important;
+  font-weight: 500 !important;
+}
+
+.faq-group-title {
+  text-transform: none !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--nc-text) !important;
+}
+
+.faq-item {
+  background: var(--nc-surface) !important;
+  border: 1px solid var(--nc-hairline) !important;
+  border-radius: 14px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.faq-item:hover {
+  background: var(--nc-raised) !important;
+  border-color: var(--nc-hairline-strong) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.faq-item[open] {
+  background: var(--nc-raised) !important;
+  border-color: var(--nc-accent-hairline) !important;
+  box-shadow: none !important;
+}
+
+.faq-q-badge {
+  background: var(--nc-raised) !important;
+  border: 1px solid var(--nc-hairline-strong) !important;
+  color: var(--nc-text-secondary) !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+  box-shadow: none !important;
+}
+
+.faq-item[open] .faq-q-badge {
+  background: var(--nc-accent) !important;
+  border-color: transparent !important;
+  color: var(--nc-accent-ink) !important;
+  box-shadow: none !important;
+}
+
+.faq-question-text,
+.faq-item:hover .faq-question-text {
+  font-weight: 600 !important;
+  color: var(--nc-text) !important;
+}
+
+.faq-item[open] .faq-chevron {
+  color: var(--nc-accent) !important;
+}
+
+.faq-answer a {
+  color: var(--nc-accent) !important;
+  font-weight: 500 !important;
+}
+
+.faq-callout-security {
+  background: rgba(76, 195, 138, 0.08) !important;
+  border-color: rgba(76, 195, 138, 0.24) !important;
+  color: var(--nc-positive) !important;
+}
+
+.faq-callout-security i {
+  color: var(--nc-positive) !important;
+}
+
+.faq-callout-warning {
+  background: rgba(217, 160, 74, 0.08) !important;
+  border-color: rgba(217, 160, 74, 0.28) !important;
+  color: var(--nc-warning) !important;
+}
+
+.faq-callout-warning i {
+  color: var(--nc-warning) !important;
+}
+
+.faq-cta-card {
+  background: var(--nc-surface) !important;
+  border: 1px solid var(--nc-hairline-strong) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+.faq-cta-text h3 {
+  text-transform: none !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.faq-btn-zalo {
+  background: var(--nc-accent) !important;
+  color: var(--nc-accent-ink) !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+}
+
+.faq-btn-zalo:hover {
+  background: var(--nc-accent-hover) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.faq-btn-track {
+  background: var(--nc-raised) !important;
+  border: 1px solid var(--nc-hairline-strong) !important;
+  color: var(--nc-text) !important;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+}
+
+.faq-btn-track:hover {
+  background: var(--nc-hover) !important;
+  border-color: var(--nc-accent-hairline) !important;
+  color: var(--nc-text) !important;
+}
+
+.faq-page .nav-auth-btn {
+  height: 36px !important;
+  padding: 0 16px !important;
+  border-radius: 10px !important;
+  background: var(--nc-accent) !important;
+  color: var(--nc-accent-ink) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.faq-page .nav-bell-btn {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 10px !important;
+  background: var(--nc-raised) !important;
+  border: 1px solid var(--nc-hairline) !important;
+  color: var(--nc-text-secondary) !important;
+  box-shadow: none !important;
+}
+
+.faq-page .nav-bell-badge {
+  display: none !important;
+}
+
+.nc-cskh-float .nc-cskh-bubble {
+  display: none !important;
+}
+
+.nc-cskh-btn {
+  width: 48px !important;
+  height: 48px !important;
+  border: 1px solid var(--nc-hairline-strong) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+.nc-cskh-btn .nc-online-dot,
+.nc-cskh-btn .nc-unread-badge {
+  display: none !important;
+}
+
+/* Legal & Checkscam pages */
+body.legal-page,
+body.cs-page {
+  --ui-bg: var(--nc-bg);
+  --ui-surface: var(--nc-surface);
+  --ui-border: var(--nc-hairline);
+  --ui-text: var(--nc-text);
+  --ui-muted: var(--nc-text-secondary);
+  --ui-accent: var(--nc-accent);
+  --ui-radius: 14px;
+}
+
+.legal-intro h1,
+.legal-content h2,
+.cs-intro h1,
+.cs-heading h2,
+.cs-flow h2,
+.cs-note h2 {
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--nc-text) !important;
+}
+
+.cs-source-label,
+.cs-item > span,
+.cs-snapshot span:first-child {
+  color: var(--nc-accent) !important;
+  text-transform: none !important;
+  letter-spacing: 0.02em !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+.legal-help,
+.legal-owner {
+  background: var(--nc-surface) !important;
+  border: 1px solid var(--nc-hairline) !important;
+  border-radius: 14px !important;
+}
+
+/* ================= 9. RESPONSIVE SAFETY ================= */
 @media (max-width: 1100px) {
   .donate-layout-v2 {
     grid-template-columns: 1fr !important;

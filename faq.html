@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="/assets/css/home-page.css?v=20261010-mobile5">
     <link rel="stylesheet" href="/assets/css/faq.css?v=20261010-mobile2">
     <link rel="stylesheet" href="/assets/css/ui.css">
+    <link rel="stylesheet" href="/assets/css/unslop-core.css?v=20261206-unslop4">
 
     <!-- Supabase & Auth Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous" defer></script>
@@ -45,26 +46,26 @@
         </div>
 
         <ul class="nav-links">
-            <li><a href="/index.html" data-text="Trang Chủ">TRANG CHỦ</a></li>
-            <li><a href="/caythue.html" data-text="Cày Thuê">CÀY THUÊ</a></li>
-            <li><a href="/#recharge-game-list" data-text="Nạp Game">NẠP GAME</a></li>
-            <li><a href="/profile.html" data-text="Hồ Sơ">HỒ SƠ</a></li>
-            <li><a href="/profile.html?open=deposit" id="nav-deposit" data-text="Nạp Tiền">NẠP TIỀN</a></li>
+            <li><a href="/index.html" data-text="Trang chủ">Trang chủ</a></li>
+            <li><a href="/caythue.html" data-text="Cày thuê">Cày thuê</a></li>
+            <li><a href="/#recharge-game-list" data-text="Nạp game">Nạp game</a></li>
+            <li><a href="/profile.html" data-text="Đơn hàng">Đơn hàng</a></li>
+            <li><a href="/profile.html?open=deposit" id="nav-deposit" data-text="Nạp ví">Nạp ví</a></li>
             <li class="nav-dropdown">
                 <button type="button" class="nav-dropdown-toggle active" onclick="toggleNavDropdown(event, this)" aria-haspopup="true" aria-expanded="false">
-                    HỖ TRỢ <i class="fas fa-chevron-down nav-caret"></i>
+                    Hỗ trợ <i class="fas fa-chevron-down nav-caret"></i>
                 </button>
                 <ul class="nav-submenu">
 
-                    <li><a href="/reviews.html" data-text="Đánh Giá">ĐÁNH GIÁ</a></li>
-                    <li><a href="/privacy.html" data-text="Bảo Mật &amp; Cam Kết">BẢO MẬT &amp; CAM KẾT</a></li>
-                    <li><a href="/luu-y.html" data-text="Lưu Ý">LƯU Ý CẦN BIẾT</a></li>
-                    <li><a href="/faq.html" data-text="Hỏi Đáp" class="active" aria-current="page">HỎI ĐÁP</a></li>
+                    <li><a href="/reviews.html" data-text="Đánh giá">Đánh giá khách hàng</a></li>
+                    <li><a href="/privacy.html" data-text="Bảo mật">Chính sách bảo mật</a></li>
+                    <li><a href="/luu-y.html" data-text="Lưu ý">Lưu ý trước khi đặt</a></li>
+                    <li><a href="/faq.html" data-text="Hỏi đáp" class="active" aria-current="page">Câu hỏi thường gặp</a></li>
                 </ul>
             </li>
             <li class="mobile-only-btn" style="padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.08);">
                 <button class="perf-toggle-btn lp-eco-btn" onclick="toggleEcoMode(event)" style="width: 100%; justify-content: center; height: 44px;">
-                    <span class="lp-eco-icon">⚡</span>
+                    <span class="lp-eco-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
                     <span class="perf-toggle-label">Chế độ Mượt mà / Tiết kiệm pin</span>
                 </button>
             </li>
@@ -72,7 +73,7 @@
 
         <div class="nav-actions" id="lpAuthActions">
             <button class="perf-toggle-btn lp-eco-btn desktop-only-btn" onclick="toggleEcoMode(event)" title="Bật/Tắt hiệu ứng nền để tối ưu hiệu năng">
-                <span class="lp-eco-icon">⚡</span>
+                <span class="lp-eco-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
                 <span class="perf-toggle-label">Mượt mà</span>
             </button>
             <a href="/dashboard.html?section=notifications" class="nav-bell-btn desktop-only-btn" aria-label="Thông báo đơn hàng" title="Thông báo">
@@ -100,9 +101,9 @@
         <!-- 1. HERO SECTION -->
         <header class="faq-hero-section">
             <div class="faq-kicker">
-                <i class="fas fa-bolt"></i> KNOWLEDGE BASE • NAMCUMZ GAME STORE
+                Trung tâm hỗ trợ · Namcumz
             </div>
-            <h1 class="faq-page-title">HỎI ĐÁP & HƯỚNG DẪN THAO TÁC</h1>
+            <h1 class="faq-page-title">Hỏi đáp &amp; hướng dẫn thao tác</h1>
             <p class="faq-subtitle">
                 Giải đáp mọi thắc mắc về tài khoản, nạp game tốc độ, quy trình cày thuê an toàn và phương thức thanh toán tự động tại NAMCUMZ.
             </p>
@@ -157,7 +158,7 @@
             <div class="faq-group-header">
                 <span class="faq-group-bar"></span>
                 <div class="faq-group-title-wrap">
-                    <span class="faq-group-kicker">MỤC 01</span>
+                    <span class="faq-group-kicker">Mục 01</span>
                     <h2 class="faq-group-title" id="headingAccount">Tài Khoản &amp; Đăng Nhập</h2>
                 </div>
             </div>
@@ -227,7 +228,7 @@
             <div class="faq-group-header">
                 <span class="faq-group-bar"></span>
                 <div class="faq-group-title-wrap">
-                    <span class="faq-group-kicker">MỤC 02</span>
+                    <span class="faq-group-kicker">Mục 02</span>
                     <h2 class="faq-group-title" id="headingTopup">Nạp Game &amp; Đặt Gói Tốc Độ</h2>
                 </div>
             </div>
@@ -321,7 +322,7 @@
             <div class="faq-group-header">
                 <span class="faq-group-bar"></span>
                 <div class="faq-group-title-wrap">
-                    <span class="faq-group-kicker">MỤC 03</span>
+                    <span class="faq-group-kicker">Mục 03</span>
                     <h2 class="faq-group-title" id="headingService">Dịch Vụ Cày Thuê &amp; Theo Dõi Đơn</h2>
                 </div>
             </div>
@@ -385,7 +386,7 @@
             <div class="faq-group-header">
                 <span class="faq-group-bar"></span>
                 <div class="faq-group-title-wrap">
-                    <span class="faq-group-kicker">MỤC 04</span>
+                    <span class="faq-group-kicker">Mục 04</span>
                     <h2 class="faq-group-title" id="headingSafety">Thanh Toán &amp; Cam Kết An Toàn</h2>
                 </div>
             </div>
@@ -464,7 +465,7 @@
                     <i class="fas fa-comment-dots"></i> Chat Zalo CSKH
                 </a>
                 <a href="/profile.html#orders" class="faq-btn-track">
-                    <i class="fas fa-search"></i> Tra Cứu Đơn Hàng
+                    <i class="fas fa-search"></i> Tra cứu đơn hàng
                 </a>
             </div>
         </section>
@@ -546,7 +547,7 @@
                     &copy; 2026 <b>NAMCUMZ</b>. All rights reserved.
                 </p>
                 <div style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-family: var(--font-hud); color: #10b981;">
-                    <i class="fas fa-circle" style="font-size: 0.55rem; box-shadow: 0 0 8px #10b981;"></i> HỆ THỐNG HOẠT ĐỘNG BÌNH THƯỜNG
+                    <i class="fas fa-circle" style="font-size: 0.45rem;"></i> Hệ thống hoạt động ổn định
                 </div>
             </div>
         </div>
@@ -555,7 +556,7 @@
     <!-- ================= FLOATING CSKH WIDGET ================= -->
     <div class="nc-cskh-float" id="ncCskhFloat" style="position: fixed; bottom: 25px; right: 25px; z-index: 999; display: flex; align-items: center; gap: 10px;">
         <div class="nc-cskh-bubble" id="ncCskhBubble" style="background: rgba(11, 15, 29, 0.95); border: 1px solid rgba(0, 242, 254, 0.35); border-radius: 999px; padding: 8px 16px; color: #fff; font-size: 0.8rem; font-weight: 600; box-shadow: 0 4px 20px rgba(0,0,0,0.5); backdrop-filter: blur(10px); display: flex; align-items: center; gap: 8px;">
-            <span>Cần hỗ trợ cày game hoặc nạp tiền? Liên hệ NAMCUMZ nhé!</span>
+            <span>Hỏi giá nạp &amp; cày thuê</span>
             <button type="button" onclick="document.getElementById('ncCskhBubble').style.display='none'" style="background: transparent; border: none; color: #94a3b8; cursor: pointer; padding: 0; font-size: 0.85rem;">✕</button>
         </div>
         <a href="https://zalo.me/0763550673" target="_blank" rel="noopener noreferrer" class="nc-cskh-btn" style="width: 52px; height: 52px; border-radius: 50%; border: 2px solid #00f2fe; box-shadow: 0 0 20px rgba(0, 242, 254, 0.5); overflow: hidden; display: block; position: relative; cursor: pointer; transition: transform 0.2s;" aria-label="Chat với CSKH NAMCUMZ">
