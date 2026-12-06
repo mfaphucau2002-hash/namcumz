@@ -29,9 +29,12 @@
 }
 
 /* ================= 1. GLOBAL BASE, SCROLLBAR & MOTION ================= */
-html,
-body {
+html {
   background-color: var(--nc-bg);
+}
+
+body {
+  background-color: transparent;
   color: var(--nc-text);
   font-family: var(--nc-font);
   -webkit-font-smoothing: antialiased;
@@ -290,16 +293,15 @@ body.landing-page .lp-login:hover {
 
 /* ================= 3. HOMEPAGE (index.html) ================= */
 .bg-video {
-  opacity: 0.28 !important;
+  opacity: 0.85 !important;
 }
 
 .bg-overlay {
   background: linear-gradient(
     180deg,
-    rgba(11, 13, 20, 0.68) 0%,
-    rgba(11, 13, 20, 0.88) 38%,
-    rgba(11, 13, 20, 0.97) 72%,
-    var(--nc-bg) 100%
+    rgba(11, 13, 20, 0.48) 0%,
+    rgba(11, 13, 20, 0.68) 45%,
+    rgba(11, 13, 20, 0.84) 100%
   ) !important;
 }
 
@@ -884,7 +886,13 @@ body.landing-page .lp-login:hover {
 /* ================= 4. TOP-UP DETAIL PAGE (napgame-detail.html) ================= */
 body.ng-page,
 body.ng-page.ng-hud-theme {
-  background: var(--nc-bg) !important;
+  background-color: var(--nc-bg) !important;
+  background-image:
+    linear-gradient(180deg, rgba(11, 13, 20, 0.62) 0%, rgba(11, 13, 20, 0.82) 100%),
+    url('/assets/images/games/genshin_banner.jpg?v=20261206-v73') !important;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
   color: var(--nc-text) !important;
 }
 
@@ -1161,7 +1169,7 @@ body.ng-page.ng-hud-theme .ng-pkg-price {
 body.farming-page {
   background-color: var(--nc-bg) !important;
   background-image:
-    linear-gradient(180deg, rgba(11, 13, 20, 0.88) 0%, rgba(11, 13, 20, 0.96) 55%, var(--nc-bg) 100%),
+    linear-gradient(180deg, rgba(11, 13, 20, 0.62) 0%, rgba(11, 13, 20, 0.80) 55%, rgba(11, 13, 20, 0.86) 100%),
     url('/assets/images/games/genshin_banner.jpg?v=20261206-v73') !important;
 }
 
@@ -1359,7 +1367,7 @@ body.farming-page {
 body.auth-page {
   background-color: var(--nc-bg) !important;
   background-image:
-    linear-gradient(180deg, rgba(11, 13, 20, 0.88) 0%, rgba(11, 13, 20, 0.96) 100%),
+    linear-gradient(180deg, rgba(11, 13, 20, 0.62) 0%, rgba(11, 13, 20, 0.82) 100%),
     url('/assets/images/games/genshin_banner.jpg?v=20261206-v73') !important;
 }
 
@@ -1483,7 +1491,7 @@ body.auth-page .support-float-btn {
 body.member-hub-body {
   background-color: var(--nc-bg) !important;
   background-image:
-    linear-gradient(rgba(11, 13, 20, 0.90), rgba(11, 13, 20, 0.97)),
+    linear-gradient(rgba(11, 13, 20, 0.64), rgba(11, 13, 20, 0.84)),
     url('/assets/images/games/genshin_banner.jpg?v=20261206-v73') !important;
 }
 
