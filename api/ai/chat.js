@@ -22,10 +22,10 @@ const IP_RATE_WINDOW_MS = 60_000;
 const IP_RATE_MAX_REQUESTS = 8;
 const USER_GEMINI_WINDOW_MS = 60 * 60 * 1000;
 const USER_GEMINI_MAX_REQUESTS = 10;
-const PRODUCTION_ALLOWED_HOSTS = new Set(['namcumz.io.vn', 'www.namcumz.io.vn']);
+const PRODUCTION_ALLOWED_HOSTS = new Set(['gachanhanh.com', 'www.gachanhanh.com']);
 
 const SYSTEM_INSTRUCTION = [
-    'Bạn là Trợ lý AI Namcumz cho website nạp game & cày thuê chính hãng https://namcumz.com.',
+    'Bạn là Trợ lý AI Namcumz cho website nạp game & cày thuê chính hãng https://gachanhanh.com.',
     'Phong cách trả lời: lịch sự, nhiệt tình, ngắn gọn (2-5 câu), rõ ràng theo từng bước.',
     '',
     'THÔNG TIN DỊCH VỤ CHÍNH THỨC TẠI NAMCUMZ:',

@@ -17,5 +17,5 @@ async function probe(name,url,db=false){
  await probe('contract',c.supabaseUrl+'/rest/v1/rpc/app_contract_version',true);
  for(const t of ['orders','order_messages','order_logs','support_tickets','user_roles','notifications','order_credentials','user_wallets','wallet_transactions','user_check_ins','user_game_accounts'])await probe('anon:'+t,c.supabaseUrl+'/rest/v1/'+t+'?select='+(t==='order_credentials'?'order_id':t==='user_wallets'?'user_id':'id')+'&limit=1',true);
  await probe('catalog',c.supabaseUrl+'/rest/v1/packages?select=id&active=eq.true&limit=1',true);
- for(const p of ['/','/robots.txt','/sitemap.xml','/login','/dashboard','/admin','/profile','/checkout','/api/orders/status?orderCode=00000000-0000-0000-0000-000000000000'])await probe('web:'+p,'https://namcumz.io.vn'+p);
+ for(const p of ['/','/robots.txt','/sitemap.xml','/login','/dashboard','/admin','/profile','/checkout','/api/orders/status?orderCode=00000000-0000-0000-0000-000000000000'])await probe('web:'+p,'https://gachanhanh.com'+p);
 })();

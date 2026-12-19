@@ -6,4 +6,4 @@ Disallow: /admin.html
 Disallow: /profile.html
 Disallow: /booster.html
 Disallow: /checkout.html
-Sitemap: https://namcumz.io.vn/sitemap.xml
+Sitemap: https://gachanhanh.com/sitemap.xml

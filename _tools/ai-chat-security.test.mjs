@@ -70,7 +70,7 @@ test('rejects payloads > 4096 bytes with HTTP 413 (pre-parsed object, Content-Le
   const resPreParsed = createMockRes();
   await handler({
     method: 'POST',
-    headers: { origin: 'https://namcumz.io.vn', 'x-forwarded-for': '10.0.0.1' },
+    headers: { origin: 'https://gachanhanh.com', 'x-forwarded-for': '10.0.0.1' },
     body: { message: 'a'.repeat(60 * 1024) }
   }, resPreParsed);
   assert.equal(resPreParsed.statusCode, 413);
@@ -80,7 +80,7 @@ test('rejects payloads > 4096 bytes with HTTP 413 (pre-parsed object, Content-Le
   await handler({
     method: 'POST',
     headers: {
-      origin: 'https://namcumz.io.vn',
+      origin: 'https://gachanhanh.com',
       'content-length': String(60 * 1024),
       'x-forwarded-for': '10.0.0.2'
     },
@@ -92,7 +92,7 @@ test('rejects payloads > 4096 bytes with HTTP 413 (pre-parsed object, Content-Le
   const resString = createMockRes();
   await handler({
     method: 'POST',
-    headers: { origin: 'https://namcumz.io.vn', 'x-forwarded-for': '10.0.0.3' },
+    headers: { origin: 'https://gachanhanh.com', 'x-forwarded-for': '10.0.0.3' },
     body: JSON.stringify({ message: 'b'.repeat(5000) })
   }, resString);
   assert.equal(resString.statusCode, 413);
@@ -100,7 +100,7 @@ test('rejects payloads > 4096 bytes with HTTP 413 (pre-parsed object, Content-Le
   // 4. Streamed request body > 4096 bytes
   const streamReq = new EventEmitter();
   streamReq.method = 'POST';
-  streamReq.headers = { origin: 'https://namcumz.io.vn', 'x-forwarded-for': '10.0.0.4' };
+  streamReq.headers = { origin: 'https://gachanhanh.com', 'x-forwarded-for': '10.0.0.4' };
   const resStream = createMockRes();
   const pending = handler(streamReq, resStream);
   streamReq.emit('data', Buffer.from('{"message":"' + 'c'.repeat(5000) + '"}'));
@@ -196,7 +196,7 @@ test('rejects invalid/oversized inputs with HTTP 400 instead of silently truncat
 test('enforces strict Origin/Referer allowlist per environment (production, preview, local)', async () => {
   const gemini = createMockGeminiFetch();
 
-  // 1. Production environment: ONLY https://namcumz.io.vn and https://www.namcumz.io.vn allowed
+  // 1. Production environment: ONLY https://gachanhanh.com and https://www.gachanhanh.com allowed
   const prodHandler = chatHandler.createHandler({
     geminiApiKey: 'test-gemini-key',
     fetch: gemini.fetchImpl,
@@ -205,8 +205,8 @@ test('enforces strict Origin/Referer allowlist per environment (production, prev
 
   const prodRejectedOrigins = [
     'https://evil.example',
-    'https://namcumz.io.vn.evil.com',
-    'http://namcumz.io.vn',
+    'https://gachanhanh.com.evil.com',
+    'http://gachanhanh.com',
     'https://vercel.app',
     'https://evilvercel.app',
     'https://namcumz.vercel.app',
@@ -235,7 +235,7 @@ test('enforces strict Origin/Referer allowlist per environment (production, prev
   }, resBadReferer);
   assert.equal(resBadReferer.statusCode, 403);
 
-  for (const [idx, allowedOrigin] of ['https://namcumz.io.vn', 'https://www.namcumz.io.vn'].entries()) {
+  for (const [idx, allowedOrigin] of ['https://gachanhanh.com', 'https://www.gachanhanh.com'].entries()) {
     const res = createMockRes();
     await prodHandler({
       method: 'POST',
@@ -302,7 +302,7 @@ test('out-of-scope guest questions get polite scope guidance instead of welcome 
   const resMath = createMockRes();
   await handler({
     method: 'POST',
-    headers: { origin: 'https://namcumz.io.vn', 'x-forwarded-for': '10.2.9.1' },
+    headers: { origin: 'https://gachanhanh.com', 'x-forwarded-for': '10.2.9.1' },
     body: { message: '2 + 2 bằng mấy?' }
   }, resMath);
   assert.equal(resMath.statusCode, 200);
@@ -313,7 +313,7 @@ test('out-of-scope guest questions get polite scope guidance instead of welcome 
   const resGreet = createMockRes();
   await handler({
     method: 'POST',
-    headers: { origin: 'https://namcumz.io.vn', 'x-forwarded-for': '10.2.9.2' },
+    headers: { origin: 'https://gachanhanh.com', 'x-forwarded-for': '10.2.9.2' },
     body: { message: 'Xin chào shop' }
   }, resGreet);
   assert.equal(resGreet.statusCode, 200);
@@ -334,7 +334,7 @@ test('enforces IP rate limit of 8 requests/minute/IP and returns 429 with Retry-
     const res = createMockRes();
     await handler({
       method: 'POST',
-      headers: { origin: 'https://namcumz.io.vn', 'x-forwarded-for': '203.0.113.10' },
+      headers: { origin: 'https://gachanhanh.com', 'x-forwarded-for': '203.0.113.10' },
       body: { message: `câu hỏi ${i}` }
     }, res);
     assert.equal(res.statusCode, 200, `Request ${i} should succeed`);
@@ -344,7 +344,7 @@ test('enforces IP rate limit of 8 requests/minute/IP and returns 429 with Retry-
   const resLimited = createMockRes();
   await handler({
     method: 'POST',
-    headers: { origin: 'https://namcumz.io.vn', 'x-forwarded-for': '203.0.113.10' },
+    headers: { origin: 'https://gachanhanh.com', 'x-forwarded-for': '203.0.113.10' },
     body: { message: 'câu hỏi 9' }
   }, resLimited);
   assert.equal(resLimited.statusCode, 429);
@@ -355,7 +355,7 @@ test('enforces IP rate limit of 8 requests/minute/IP and returns 429 with Retry-
   const resOtherIp = createMockRes();
   await handler({
     method: 'POST',
-    headers: { origin: 'https://namcumz.io.vn', 'x-forwarded-for': '203.0.113.11' },
+    headers: { origin: 'https://gachanhanh.com', 'x-forwarded-for': '203.0.113.11' },
     body: { message: 'câu hỏi khác' }
   }, resOtherIp);
   assert.equal(resOtherIp.statusCode, 200);
@@ -365,7 +365,7 @@ test('enforces IP rate limit of 8 requests/minute/IP and returns 429 with Retry-
   const resRecovered = createMockRes();
   await handler({
     method: 'POST',
-    headers: { origin: 'https://namcumz.io.vn', 'x-forwarded-for': '203.0.113.10' },
+    headers: { origin: 'https://gachanhanh.com', 'x-forwarded-for': '203.0.113.10' },
     body: { message: 'câu hỏi sau 1 phút' }
   }, resRecovered);
   assert.equal(resRecovered.statusCode, 200);
@@ -386,7 +386,7 @@ test('guest and invalid-JWT requests return Smart KB ($0) without calling Gemini
   const resGuest = createMockRes();
   await handler({
     method: 'POST',
-    headers: { origin: 'https://namcumz.io.vn', 'x-forwarded-for': '198.51.100.1' },
+    headers: { origin: 'https://gachanhanh.com', 'x-forwarded-for': '198.51.100.1' },
     body: { message: 'Bảng giá nạp Genshin Impact' }
   }, resGuest);
   assert.equal(resGuest.statusCode, 200);
@@ -403,7 +403,7 @@ test('guest and invalid-JWT requests return Smart KB ($0) without calling Gemini
   await handler({
     method: 'POST',
     headers: {
-      origin: 'https://namcumz.io.vn',
+      origin: 'https://gachanhanh.com',
       authorization: 'Bearer forged-jwt',
       'x-forwarded-for': '198.51.100.2'
     },
@@ -439,7 +439,7 @@ test('authenticated Supabase user calls Gemini and respects 10 requests/hour/use
     await handler({
       method: 'POST',
       headers: {
-        origin: 'https://namcumz.io.vn',
+        origin: 'https://gachanhanh.com',
         authorization: 'Bearer jwt-alice',
         'x-forwarded-for': '198.51.100.20'
       },
@@ -460,7 +460,7 @@ test('authenticated Supabase user calls Gemini and respects 10 requests/hour/use
     await handler({
       method: 'POST',
       headers: {
-        origin: 'https://namcumz.io.vn',
+        origin: 'https://gachanhanh.com',
         authorization: 'Bearer jwt-alice',
         'x-forwarded-for': '198.51.100.20'
       },
@@ -476,7 +476,7 @@ test('authenticated Supabase user calls Gemini and respects 10 requests/hour/use
   await handler({
     method: 'POST',
     headers: {
-      origin: 'https://namcumz.io.vn',
+      origin: 'https://gachanhanh.com',
       authorization: 'Bearer jwt-alice',
       'x-forwarded-for': '198.51.100.21'
     },
@@ -492,7 +492,7 @@ test('authenticated Supabase user calls Gemini and respects 10 requests/hour/use
   await handler({
     method: 'POST',
     headers: {
-      origin: 'https://namcumz.io.vn',
+      origin: 'https://gachanhanh.com',
       authorization: 'Bearer jwt-bob',
       'x-forwarded-for': '198.51.100.22'
     },
@@ -508,7 +508,7 @@ test('authenticated Supabase user calls Gemini and respects 10 requests/hour/use
   await handler({
     method: 'POST',
     headers: {
-      origin: 'https://namcumz.io.vn',
+      origin: 'https://gachanhanh.com',
       authorization: 'Bearer jwt-alice',
       'x-forwarded-for': '198.51.100.20'
     },
@@ -530,7 +530,7 @@ test('authenticated Supabase user calls Gemini and respects 10 requests/hour/use
   await failingHandler({
     method: 'POST',
     headers: {
-      origin: 'https://namcumz.io.vn',
+      origin: 'https://gachanhanh.com',
       authorization: 'Bearer jwt-alice',
       'x-forwarded-for': '198.51.100.23'
     },

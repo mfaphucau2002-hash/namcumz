@@ -39,7 +39,7 @@ test('guest service links open login and return to order creation', () => {
   const h = harness();
   h.listeners['namcumz-auth-updated']();
   for (const link of h.orders) {
-    const url = new URL(link.href, 'https://namcumz.io.vn');
+    const url = new URL(link.href, 'https://gachanhanh.com');
     assert.equal(url.pathname, '/login.html');
     assert.equal(url.searchParams.get('form'), 'login');
     assert.equal(url.searchParams.get('next'), '/dashboard?action=create-order');
@@ -57,7 +57,7 @@ test('verified session sends service links directly to order creation', () => {
   assert.equal(h.actions.accountLink.href, '/profile.html#orders');
   h.context.window.NAMCUMZ_PUBLIC_USER = null;
   h.listeners['namcumz-auth-updated']();
-  assert.equal(new URL(h.orders[0].href, 'https://namcumz.io.vn').searchParams.get('next'), '/dashboard?action=create-order');
+  assert.equal(new URL(h.orders[0].href, 'https://gachanhanh.com').searchParams.get('next'), '/dashboard?action=create-order');
 });
 test('public account label uses the same actor-scoped profile name as dashboard', () => {
   const h = harness();

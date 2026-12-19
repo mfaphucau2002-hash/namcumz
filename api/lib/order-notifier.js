@@ -28,7 +28,7 @@ const SAFE_ORDER_SELECT = [
   'paid_at'
 ].join(', ');
 
-const DEFAULT_SITE_URL = 'https://namcumz.io.vn';
+const DEFAULT_SITE_URL = 'https://gachanhanh.com';
 const DEFAULT_DEDUPE_TTL_MS = 10 * 60 * 1000;
 const MAX_DEDUPE_ENTRIES = 1000;
 

@@ -179,7 +179,7 @@
       }
 
       if (isPreviewParam && (!session || !session.user)) {
-        state.user = { id: '00000000-0000-0000-0000-000000000121', email: 'member@namcumz.io.vn' };
+        state.user = { id: '00000000-0000-0000-0000-000000000121', email: 'member@gachanhanh.com' };
         window.profileUserId = state.user.id;
         initNavigation();
         initEventListeners();
@@ -222,7 +222,7 @@
       role: 'customer',
       avatar_url: DEFAULT_AVATAR_URL,
       bio: 'Nhà lữ hành cấp 60',
-      email: 'member@namcumz.io.vn',
+      email: 'member@gachanhanh.com',
       phone: '',
       user_number: 121,
       created_at: '2026-07-19T00:00:00Z'

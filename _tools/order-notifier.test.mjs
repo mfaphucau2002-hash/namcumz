@@ -74,13 +74,13 @@ test('formatOrderTelegramHtml renders all order types safely and never leaks sen
     account_password_ciphertext: 'CIPHER_TEXT_DO_NOT_LEAK',
     secret_code: 'NAM-SECRET',
     created_at: new Date().toISOString()
-  }, { siteBaseUrl: 'https://namcumz.io.vn' });
+  }, { siteBaseUrl: 'https://gachanhanh.com' });
 
   assert.ok(topupText.includes('ĐƠN NẠP GAME MỚI'));
   assert.ok(topupText.includes('DH-TOPUP-01'));
   assert.ok(topupText.includes('&lt;b&gt;NAMCUM&lt;/b&gt;'));
   assert.ok(topupText.includes('NCZABC1234'));
-  assert.ok(topupText.includes('https://namcumz.io.vn/admin.html'));
+  assert.ok(topupText.includes('https://gachanhanh.com/admin.html'));
   assert.ok(!topupText.includes('SUPER_SECRET_PASSWORD_DO_NOT_LEAK'));
   assert.ok(!topupText.includes('CIPHER_TEXT_DO_NOT_LEAK'));
   assert.ok(!topupText.includes('NAM-SECRET'));
